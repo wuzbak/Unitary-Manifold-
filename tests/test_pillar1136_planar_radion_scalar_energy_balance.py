@@ -12,6 +12,7 @@ from src.core.pillar1136_planar_radion_scalar_energy_balance import (
     PILLAR_STATUS,
     planar_radion_scalar_energy_balance_certificate,
 )
+import src.physics.planar_radion.derivation as derivation
 from src.physics.planar_radion.derivation import scalar_energy_balance_residual
 from src.physics.planar_radion.evolution import (
     PlanarRadionState,
@@ -43,6 +44,32 @@ def test_energy_budget_matches_homogeneous_exact_solution():
     assert budget["radion_work_rate"] == pytest.approx(-np.pi * charge**2 / t**2)
 
 
+def test_energy_budget_includes_periodic_gradient_and_positive_radion_work():
+    n, amplitude, radius, radius_rate = 16, 0.4, 2.0, 0.3
+    dx = 2.0 * np.pi / n
+    x = dx * np.arange(n)
+    zeros = np.zeros(n)
+    state = PlanarRadionState(
+        t=0.7,
+        dx=dx,
+        r=np.full(n, radius),
+        sigma=zeros,
+        psi=amplitude * np.sin(x),
+        r_t=np.full(n, radius_rate),
+        sigma_t=zeros,
+        psi_t=zeros,
+    )
+    gradient_integral = np.pi * amplitude**2 * (np.sin(dx) / dx)**2
+
+    budget = planar_scalar_energy_budget(state)
+    assert budget["energy"] == pytest.approx(0.5 * radius**2 * gradient_integral)
+    assert budget["radion_work_rate"] == pytest.approx(
+        radius * radius_rate * gradient_integral
+    )
+    assert budget["energy"] > 0
+    assert budget["radion_work_rate"] > 0
+
+
 def test_energy_budget_rejects_nonfinite_arithmetic():
     n = 8
     state = PlanarRadionState(
@@ -59,7 +86,7 @@ def test_energy_budget_rejects_nonfinite_arithmetic():
         planar_scalar_energy_budget(state)
 
 
-def test_pillar_certificate_is_scoped_and_fails_closed():
+def test_pillar_certificate_is_scoped_and_verified():
     packet = planar_radion_scalar_energy_balance_certificate()
     assert PILLAR_NUMBER == 1136
     assert NEXT_PILLAR_SLOT == 1137
@@ -68,3 +95,13 @@ def test_pillar_certificate_is_scoped_and_fails_closed():
     assert packet["local_balance_residual"] == "0"
     assert packet["framework_closure_earned"] is False
     assert any("not a conservation law" in item for item in packet["does_not_establish"])
+
+
+def test_pillar_certificate_rejects_nonzero_symbolic_residual(monkeypatch):
+    monkeypatch.setattr(derivation, "scalar_energy_balance_residual", lambda: (1, "wave"))
+
+    packet = planar_radion_scalar_energy_balance_certificate()
+    assert packet["verified"] is False
+    assert packet["status"] == "PLANAR_RADION_SCALAR_ENERGY_BALANCE_NOT_VERIFIED"
+    assert packet["local_balance_residual"] == "1"
+    assert packet["framework_closure_earned"] is False
