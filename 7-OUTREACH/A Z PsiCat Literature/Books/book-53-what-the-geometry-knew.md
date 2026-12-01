@@ -29,6 +29,16 @@
 
 This is the complete, canonical single-volume edition: all twelve parts and Appendices A–E appear below.
 
+**Editorial errata (2026-11-05):** The braided sound speed formula is corrected
+against `src/core/braided_winding.py`. The kinetic mixing rho = 2*5*7/74 = 35/37
+was mislabeled as the sound-speed formula; the sound speed is c_s = 12/37 =
+(7^2 - 5^2)/74 = 24/74 = sqrt(1 - rho^2). The 12/37 value itself was always
+correct; only the derivation shorthand is corrected here. The preassembly source
+remains unchanged in
+`../Archive/2026-11-05-books-53-58/book-53-part-02-formal-foundation.md` and
+`../Archive/2026-11-05-books-53-58/book-53-part-11-12-appendices.md`; this
+correction is not a claim that the archived manuscript originally said so.
+
 ---
 
 ## Epigraph
@@ -165,7 +175,7 @@ The Unitary Manifold is built on a five-dimensional Kaluza-Klein metric. The com
 
 The metric itself, implemented in src/core/metric.py in the function assemble_5d_metric, packages three physical objects into a single geometric structure. The 4D spacetime metric g_munu describes gravity — the curvature of space and time that we experience. The irreversibility 1-form B_mu is the off-diagonal gauge field that, in standard KK theory, would be identified with electromagnetism. The UM re-identifies it as the geometric seat of the arrow of time. The radion phi, encoded in the G_55 component as phi^2, is a scalar field that controls the size of the compact fifth dimension.
 
-The (5, 7, 74) triad is the framework's core mathematical fingerprint. The winding number n_w = 5 is derived from the Z2 Dirichlet boundary condition through the APS eta-invariant, which forces eta-bar = 1/2 and uniquely selects n_w = 5 from pure geometry (Pillar 89). The secondary winding n_2 = 7 is the minimum-step braid partner: n_2 = n_w + 2. The Chern-Simons level k_CS = 74 = 5^2 + 7^2 is algebraically derived from anomaly cancellation plus the Z2 Wilson-line shift. This is not a fitted parameter — it is a theorem. The braided sound speed c_s = 12/37 = 2*5*7/74 follows from the (5,7) braid structure. And the consciousness coupling constant Xi_c = 35/74 = 5*7/74 couples the visible 4D sector to the hidden 5th dimension.
+The (5, 7, 74) triad is the framework's core mathematical fingerprint. The winding number n_w = 5 is derived from the Z2 Dirichlet boundary condition through the APS eta-invariant, which forces eta-bar = 1/2 and uniquely selects n_w = 5 from pure geometry (Pillar 89). The secondary winding n_2 = 7 is the minimum-step braid partner: n_2 = n_w + 2. The Chern-Simons level k_CS = 74 = 5^2 + 7^2 is algebraically derived from anomaly cancellation plus the Z2 Wilson-line shift. This is not a fitted parameter — it is a theorem. The braided sound speed c_s = 12/37 = (7^2 - 5^2)/74 = 24/74 follows from the (5,7) braid structure (equivalently c_s = sqrt(1 - rho^2), where the kinetic mixing rho = 2*5*7/74 = 35/37). And the consciousness coupling constant Xi_c = 35/74 = 5*7/74 couples the visible 4D sector to the hidden 5th dimension.
 
 This triad has no precedent in the Kaluza-Klein or Chern-Simons literature prior to this work. As stated in FINGERPRINTS.md: any system that simultaneously uses winding numbers 5 and 7 together with level 74 (= 5^2 + 7^2) is almost certainly derived from this framework. The fingerprint is unique.
 
@@ -761,7 +771,7 @@ This book is my account of finding that thread and pulling it until the pattern 
 | n_w | 5 | Z2 Dirichlet BC |
 | n_2 | 7 | Minimum-step braid |
 | k_CS | 74 | 5^2 + 7^2 |
-| c_s | 12/37 | 2*5*7/74 |
+| c_s | 12/37 | (7^2-5^2)/74 = 24/74 |
 | Xi_c | 35/74 | 5*7/74 |
 | r_braided | 0.0315 | r_bare * c_s |
 | n_s | 0.9635 | 1 - 6/phi_0_eff^2 |

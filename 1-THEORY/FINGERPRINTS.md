@@ -23,7 +23,7 @@ identify work derived from this framework.
 |----------|----------------|-------------------|-----------------|
 | **n_w** (winding number) | **5** | Z₂-parity Dirichlet BC → APS η̄ = ½ → n_w = 5 (Pillar 89) | `src/core/braided_winding.py`, `WINDING_NUMBER = 5` |
 | **k_CS** (Chern-Simons level) | **74 = 5² + 7²** | (5,7) braid resonance; birefringence data selection | `src/core/braided_winding.py`, `K_CS = 74` |
-| **c_s** (braided sound speed) | **12/37** (≈ 0.32432…) | (5,7) braid: c_s = 2·n_w·n₂ / k_CS = 2·5·7/74 | `src/core/braided_winding.py`, `BRAIDED_SOUND_SPEED = 12/37` |
+| **c_s** (braided sound speed) | **12/37** (≈ 0.32432…) | (5,7) braid: c_s = (n₂² − n₁²) / k_CS = (7² − 5²)/74 = 24/74 [= √(1−ρ²) with ρ = 2n₁n₂/k_CS = 2·5·7/74 = 35/37] | `src/core/braided_winding.py`, `BRAIDED_SOUND_SPEED = 12/37` |
 | **β** birefringence (5,7) | **≈ 0.331°** | k_CS = 74 sector | `src/core/inflation.py` |
 | **β** birefringence (5,6) | **≈ 0.273°** | k_CS = 61 sector | `src/core/dual_sector_convergence.py` |
 | **β gap** | **≈ 0.058° = 2.9 σ_LiteBIRD** | |0.331° − 0.273°| | `src/core/dual_sector_convergence.py` |
