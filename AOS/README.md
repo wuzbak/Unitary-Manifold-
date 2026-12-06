@@ -1,0 +1,58 @@
+# Arrow of the Snoqualmie — Production Folder (AOS)
+
+**Status:** DRAFT / PRE-PRODUCTION — copyrighted AxiomZero production IP, not
+yet publicly announced. See `NOTICE.md` for the full copyright and access
+statement before using anything here.
+
+**Production entity:** AxiomZero Technologies & Consulting, SPC (WA SPC, UBI 606 239 876)
+**Producers / Direction:** ThomasCory Walker-Pearson (TCWP) & PsiCat
+**Format:** Feature documentary-hybrid (observational cinema × field physics)
+**Primary runtime target:** 105 minutes (7 Movements × 15 min)
+**Location:** Duvall, WA & the Snoqualmie River Watershed (headwaters to confluence)
+**Target production window:** April–May 2027
+
+## Why this folder exists
+
+This folder holds the actual production materials for *Arrow of the
+Snoqualmie*: treatment, scripts, schedules, budgets, location/permit
+tracking, Tribal consultation materials, release forms, and
+post-production/distribution planning. It lives inside the public
+`wuzbak/Unitary-Manifold-` repository at the steward's direction (a
+dedicated private repository was attempted first but could not be
+provisioned in this session). Because this repository's license and
+AGENTS.md grant broad public/agent access by policy, this content should be
+treated as copyrighted and embargoed by convention and by the notice below,
+not by any technical access restriction — move it to a private repository
+before anything here is treated as truly confidential.
+
+## How to navigate
+
+| Folder | Contents |
+|---|---|
+| `00-ADMINISTRATION/` | Production overview, team/role plan (solo ⇄ full crew), consultation protocol, risk/insurance |
+| `01-DEVELOPMENT/` | Treatments (105-min primary, 30-min alt pitch), logline/synopsis, pitch deck outline |
+| `02-SCRIPT/` | **`script-OG-verbatim-105min.md`** — the original pitch, word-for-word, with only the TCWP-VO lines swapped for interview suggestions. **`script-v2-development-105min.md`** — the active working script: PsiCat's VO rewritten to its established authentic voice, and every former TCWP-VO slot replaced with real interview question sets and perspective guidance, Tribe-leaned, research-grounded. |
+| `03-PRE-PRODUCTION/` | Shot list/timecode log, shooting schedule, locations master list + permit tracker, camera/audio gear packages, solo-vs-crew staffing plan, budget template |
+| `04-TRIBAL-CONSULTATION/` | Draft outreach letter to the Snoqualmie Tribe ENR/Cultural Department, consultation log template, cultural/access research brief |
+| `05-PRODUCTION/` | Daily production report, continuity log, release-form templates, per-subject interview guides |
+| `06-POST-PRODUCTION/` | Resolve workflow, editing/assembly plan |
+| `07-RESEARCH/` | Research briefs (Tribe, hydrology/ecology, Duvall community, gear, physics-concept alignment) and an explicit open-questions/verification-needed log |
+| `08-DISTRIBUTION/` | Festival/distribution strategy, EPK template |
+
+## Hard rule for every contributor and agent
+
+**The main characters of this film are the valley and the river — not TCWP,
+not PsiCat.** Human voices in this film belong to the people who actually
+live the labor: Tribal ENR/Cultural staff, farmers, craftspeople, City of
+Duvall operators, ecosystem experts. TCWP and PsiCat frame and narrate; they
+do not replace or speak for those voices. No Tribal land, ceremony, or
+interview is filmed or published without the consultation protocol in
+`00-ADMINISTRATION/consultation-protocol.md` being satisfied first.
+
+## Open verification items
+
+Before locking any claim in the script or marketing materials, read
+`07-RESEARCH/open-questions-and-verification-needed.md` — it flags places
+where the original pitch's numbers (e.g. "12,000 acres") do not match
+currently verifiable public reporting, and must be confirmed directly with
+the Tribe before use.

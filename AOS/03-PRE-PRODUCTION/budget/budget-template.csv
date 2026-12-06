@@ -1,0 +1,19 @@
+Category,Line Item,Estimate (USD),Notes
+Camera,2x Blackmagic Pocket Cinema Camera 6K G2 (purchase or rental),TBD,Confirm purchase vs rental cost based on shoot duration
+Camera,Lens kit (24mm/35mm/50mm cine primes + 100mm f/2.8 macro + circular polarizer),TBD,
+Camera,Gimbal (Ronin-class) + fluid-head tripod x2,TBD,
+Camera,Field media (4TB NVMe/CFast) + 24TB RAID-5 master archive,TBD,
+Audio,Zoom H6 + capsule set (EXH-6/SSH-6/XYH-6) + lavs + contact mics + hydrophone,TBD,
+Audio,Backup recorder (secondary H-series or equivalent),TBD,
+Post-production,DaVinci Resolve Studio license,TBD,One-time license cost
+Post-production,Editor/colorist/sound mixer (if staffed beyond solo),TBD,See 00-ADMINISTRATION/team-and-roles.md staffing triggers
+Travel/Lodging,Local Duvall-area lodging or travel (if not local),TBD,Likely minimal if production is Duvall-based
+Insurance,General liability insurance,TBD,See 00-ADMINISTRATION/risk-and-insurance.md
+Insurance,Equipment insurance,TBD,
+Insurance,Errors & Omissions (E&O) insurance,TBD,Needed before festival/distributor acquisition
+Permits,Location/filming permits (parks, bridge/public works coordination),TBD,See 03-PRE-PRODUCTION/locations/permits-and-access-tracker.csv
+Legal,Release forms / consultation legal review,TBD,
+Legal,Tribal consultation process costs (travel, honoraria for interviewees if applicable),TBD,Confirm Tribal preference on honoraria/compensation norms during consultation
+Distribution,Festival submission fees,TBD,See 08-DISTRIBUTION/festival-and-distribution-strategy.md
+Distribution,EPK production (stills, trailer cut, press kit),TBD,
+Contingency,10-15% contingency on total budget,TBD,Standard documentary production practice
