@@ -62,7 +62,8 @@ appropriate to the document) is used in:
 - `00-ADMINISTRATION/production-overview.md`, `risk-and-insurance.md`
 - `01-DEVELOPMENT/pitch-deck-outline.md`
 - `04-TRIBAL-CONSULTATION/snoqualmie-tribe-outreach-letter-draft.md`, `consultation-log-template.md`
-- `05-PRODUCTION/release-forms/talent-release-template.md`, `interview-consent-and-release-template.md`
+- `09-RELEASES-AND-CLEARANCES/01-people/talent-and-appearance-release.md`, `interview-consent-and-release.md`, `minor-and-guardian-consent-release.md`, `crew-and-volunteer-release-and-waiver.md`
+- `09-RELEASES-AND-CLEARANCES/02-locations/location-filming-release-and-permission-agreement.md`, `drone-aerial-filming-waiver-and-faa-part-107-brief.md`
 - `08-DISTRIBUTION/epk-template.md`
 
 Keep this list current if the block is added to additional documents.

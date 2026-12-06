@@ -48,7 +48,7 @@
   lock" as reached until that review is complete.
 - Before locking any cut containing a named interview subject, give them
   the opportunity to review their own segment (per the release forms in
-  `05-PRODUCTION/release-forms/`).
+  `09-RELEASES-AND-CLEARANCES/01-people/`).
 
 ## Deliverables checklist (fill in as the project nears completion)
 

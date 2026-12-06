@@ -23,4 +23,4 @@ risk of river-bottom farming — not a poeticized version of it.
 - Shoot the interview on-site, ideally mid-task, so the conversation can
   reference what's physically happening around them.
 - Get a signed location release and talent release before filming (see
-  `../release-forms/`).
+  `../../09-RELEASES-AND-CLEARANCES/`).

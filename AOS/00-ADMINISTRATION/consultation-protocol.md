@@ -47,7 +47,7 @@ that paragraph operational and checklist-driven.
    filmed, what may not, and who has review rights over the cut, signed
    before any Tribal-land shoot day is put on the schedule.
 4. **Interview consent** — each Tribal interviewee signs
-   `05-PRODUCTION/release-forms/interview-consent-and-release-template.md`
+   `09-RELEASES-AND-CLEARANCES/01-people/interview-consent-and-release.md`
    (or a Tribe-provided equivalent if they require their own form — defer
    to theirs).
 5. **Cultural Department cut review** — before any public release, the
@@ -61,7 +61,8 @@ The same spirit applies at a lighter weight: get informed consent, use
 their actual words (not invented dialogue), let them review their own
 segment before lock, and don't misrepresent their labor or views for
 narrative convenience. See `05-PRODUCTION/interview-guides/` for per-subject
-guides and `05-PRODUCTION/release-forms/` for consent/release templates.
+guides and `09-RELEASES-AND-CLEARANCES/` for consent/release/location/
+copyright clearance templates.
 
 ## What this means for the script right now
 
