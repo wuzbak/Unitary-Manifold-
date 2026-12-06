@@ -1,4 +1,4 @@
-# Talent / Location Release — Template
+# Talent / Appearance Release — Template
 
 ```
 AxiomZero Technologies & Consulting, SPC
@@ -31,20 +31,12 @@ Signature: ______________________  Date: ______________________
 Printed name: ______________________
 Contact (phone/email): ______________________
 
-## Location Release
-
-I, _______________________, as owner/authorized representative of the
-property located at ______________________, grant Producer permission to
-film at this location on [date(s)] ______________________ for the purposes
-described above.
-
-Signature: ______________________  Date: ______________________
-Printed name / role: ______________________
-
 ---
 
 **Note:** this is a general template, not a substitute for legal review.
 Have an attorney review before use, and use the Tribe's own preferred
 consent/release form for any Tribal participant if they have one, per
-`00-ADMINISTRATION/consultation-protocol.md`. Questions about this form:
-cpo@axiomzerospc.org.
+`00-ADMINISTRATION/consultation-protocol.md`. For filming at a specific
+property, use
+`09-RELEASES-AND-CLEARANCES/02-locations/location-filming-release-and-permission-agreement.md`
+instead/in addition. Questions about this form: cpo@axiomzerospc.org.

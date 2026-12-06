@@ -26,9 +26,7 @@ The genuinely useful and buildable system this folder proposes is a
 2. Runs a defined, documented (not mysterious or "emergent") mapping
    function from that data stream to a lighting-output pattern — e.g.
    sensor value → hue, rate-of-change → animation speed, threshold
-   crossing → a discrete color/pattern change — in the same generative,
-   signal-driven visual tradition described in
-   `01-noisefold-external-review.md`, but implemented as **physical
+   crossing → a discrete color/pattern change — implemented as **physical
    addressable-LED or DMX fixture control**, not video/projection content.
 3. Outputs over DMX512/Art-Net/sACN to standard lighting fixtures, or over
    a WS2812B/SK6812/APA102-class protocol to an addressable LED matrix or
@@ -38,7 +36,7 @@ The genuinely useful and buildable system this folder proposes is a
 
 - **Use case A — AOS documentary production lighting.** The repository
   already contains a feature-length documentary production packet
-  (`arrow-of-the-snoqualmie/05-PRODUCTION/`). A DMX/Art-Net-controlled
+  (`AOS/05-PRODUCTION/`). A DMX/Art-Net-controlled
   lighting rig for interview and B-roll setups is a real, standard,
   professional production need (not novel in itself — professional
   lighting control is a mature field), and this folder's generative-mapping

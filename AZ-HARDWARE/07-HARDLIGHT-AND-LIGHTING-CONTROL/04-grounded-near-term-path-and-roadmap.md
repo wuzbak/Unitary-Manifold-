@@ -7,7 +7,7 @@ immediately.
 
 The user's framing — "currently solutions are NOT novel, ours are" — is
 tested here against the evidence gathered in
-`01-noisefold-external-review.md` and
+`01-external-prior-art-review-acoustic-and-metasurface-displays.md` and
 `02-why-holographic-and-volumetric-displays-have-failed.md`, rather than
 simply asserted.
 
@@ -15,14 +15,17 @@ simply asserted.
 anyone else found in this research pass) close to solving the three
 structural bottlenecks of true volumetric/holographic display (space-
 bandwidth product, coherent-illumination speckle, and the compute/
-data-rate cost of real-time 3D light-field calculation). Claiming
+data-rate cost of real-time 3D light-field calculation). The acoustic-trap
+display and metasurface-holography prior art reviewed in
+`01-external-prior-art-review-acoustic-and-metasurface-displays.md` are
+real, peer-reviewed attempts at exactly these bottlenecks, and neither has
+fully solved them either (see that file's "known limits" notes). Claiming
 otherwise here would repeat exactly the confabulation pattern this program
 exists to prevent (the same pattern already flagged in
 `03-COMPUTATIONAL-CHIPS/what-doesnt-work-and-why.md`).
 
-**What genuinely is a defensible, different niche:** combining (a) the
-real-time, data-driven **generative-visual software tradition**
-NoiseFold's own description situates itself in, with (b) **physical,
+**What genuinely is a defensible, different niche:** combining (a) a
+real-time, data-driven **generative mapping layer** with (b) **physical,
 standard lighting-control hardware** (DMX/Art-Net/addressable LED) driven
 directly by live telemetry from this program's own real instruments —
 rather than from an abstract/artistic data source. This specific
@@ -39,7 +42,7 @@ none is claimed here.
 | Phase | TRL target | Scope | Gate to next phase |
 |---|---|---|---|
 | **Phase 0** | TRL 1–2 | Software prototype: a small addressable-LED matrix (e.g. an 8×8 or 16×16 WS2812B panel) driven by a documented mapping function from one real telemetry source (e.g. a logged temperature channel from an existing device track, or synthetic test data clearly labeled as synthetic during development) | Mapping function is documented (LITE-R2) and the system runs stably for a defined test period without a custom PCB |
-| **Phase 1** | TRL 2–3 | Physical rig for `arrow-of-the-snoqualmie/` production use (Use Case A): a small DMX/Art-Net-controlled fixture set with the generative-cue layer integrated into the actual production's cue sheet / timecode workflow | A real production session (rehearsal or shoot day) actually uses the rig and the result is documented (what worked, what did not) |
+| **Phase 1** | TRL 2–3 | Physical rig for `AOS/` production use (Use Case A): a small DMX/Art-Net-controlled fixture set with the generative-cue layer integrated into the actual production's cue sheet / timecode workflow | A real production session (rehearsal or shoot day) actually uses the rig and the result is documented (what worked, what did not) |
 | **Phase 2** | TRL 1 (research literacy only, not a product claim) | A bounded, explicitly-scoped literature/technique study of structured-light and swept-volume techniques (building directly on `02-why-holographic-and-volumetric-displays-have-failed.md`'s review) to maintain genuine technical literacy in the field — explicitly **not** proposed as leading to a competing holographic product in this roadmap | N/A — this phase is a standing literacy practice, not a build, and has no completion gate |
 
 Phase 2 exists so that this program keeps the review in
