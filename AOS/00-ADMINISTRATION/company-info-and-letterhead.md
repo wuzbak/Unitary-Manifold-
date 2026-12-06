@@ -59,9 +59,10 @@ This block (in full, letterhead, signature, or short-form variant as
 appropriate to the document) is used in:
 
 - `README.md`, `NOTICE.md`
-- `00-ADMINISTRATION/production-overview.md`, `risk-and-insurance.md`
+- `00-ADMINISTRATION/production-overview.md`, `risk-and-insurance.md`, `producer-background-and-credentials.md`, `crew-deal-memo-and-engagement-agreement-template.md`
 - `01-DEVELOPMENT/pitch-deck-outline.md`
 - `04-TRIBAL-CONSULTATION/snoqualmie-tribe-outreach-letter-draft.md`, `consultation-log-template.md`
+- `05-PRODUCTION/call-sheets/call-sheet-template.md`, `call-sheets/README.md`, `daily-production-report-guide.md`, `camera-department/README.md`, `sound-department/README.md`, `art-department/README.md`, `art-department/art-department-daily-report-template.md`, `grip-and-electric/grip-and-electric-equipment-and-safety-checklist-template.md`, `production-office/README.md`, `production-office/next-day-advance-and-wrap-notice-template.md`
 - `09-RELEASES-AND-CLEARANCES/01-people/talent-and-appearance-release.md`, `interview-consent-and-release.md`, `minor-and-guardian-consent-release.md`, `crew-and-volunteer-release-and-waiver.md`
 - `09-RELEASES-AND-CLEARANCES/02-locations/location-filming-release-and-permission-agreement.md`, `drone-aerial-filming-waiver-and-faa-part-107-brief.md`
 - `08-DISTRIBUTION/epk-template.md`
