@@ -38,14 +38,14 @@ before anything here is treated as truly confidential.
 | Folder | Contents |
 |---|---|
 | `00-ADMINISTRATION/` | Production overview, **company info & letterhead (canonical corporate identity/contact block)**, team/role plan (solo ⇄ full crew), consultation protocol, risk/insurance, producer background/credentials, crew deal memo template, **PsiCat sovereign navigator briefing** |
-| `01-DEVELOPMENT/` | Treatments (105-min primary, 30-min alt pitch), logline/synopsis, pitch deck outline |
+| `01-DEVELOPMENT/` | Treatments (105-min primary, 30-min alt pitch), logline/synopsis, pitch deck outline + full narrative text, investor prospectus & financing plan |
 | `02-SCRIPT/` | **`script-OG-verbatim-105min.md`** — the original pitch, word-for-word, with only the TCWP-VO lines swapped for interview suggestions. **`script-v2-development-105min.md`** — the active working script: PsiCat's VO rewritten to its established authentic voice, and every former TCWP-VO slot replaced with real interview question sets and perspective guidance, Tribe-leaned, research-grounded. **`psicat-vo-script-v1.md`** — PsiCat's full voiceover, written in-character with craft/iteration notes; the canonical source the v2 script's PsiCat lines are drawn from. |
 | `03-PRE-PRODUCTION/` | Shot list/timecode log, shooting schedule, locations master list + permit tracker, camera/audio gear packages, solo-vs-crew staffing plan, budget template |
 | `04-TRIBAL-CONSULTATION/` | Draft outreach letter to the Snoqualmie Tribe ENR/Cultural Department, consultation log template, cultural/access research brief |
 | `05-PRODUCTION/` | Daily production report, continuity log, per-subject interview guides |
 | `06-POST-PRODUCTION/` | Resolve workflow, editing/assembly plan |
 | `07-RESEARCH/` | Exhaustive, growing valley/river research archive: `01-HISTORICAL/`, `02-MUNICIPAL/` (Duvall, Carnation, Snoqualmie), `03-WATERSHED/`, `04-INDIGENOUS/`, `05-LABOR-AND-OVERLOOKED-HISTORY/`, `06-LOCAL-BUSINESSES-AND-ALIGNED-WORK/`, `07-SYNTHESIS/` — plus the living open-questions/verification-needed log |
-| `08-DISTRIBUTION/` | Festival/distribution strategy, EPK template |
+| `08-DISTRIBUTION/` | Festival/distribution strategy, EPK template, grassroots-to-global marketing & audience campaign |
 | `09-RELEASES-AND-CLEARANCES/` | **People, locations, crowd/public-space, and copyright/chain-of-title releases and trackers** — talent/interview/minor/crew releases, location & drone/FAA waivers, the Washington recording-law brief, and the music/archival-footage license tracker and chain-of-title report needed before any festival or distribution step |
 
 ## Hard rule for every contributor and agent

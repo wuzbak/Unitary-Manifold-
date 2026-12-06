@@ -1,5 +1,17 @@
 name: Mutation Hard Gate
 
+# Path-scoping policy (documented in .github/workflows/README-path-scoping.md):
+# this job always runs and always reports a status (so it remains usable as
+# a required check), but it SKIPS the actual mutation run — deterministically,
+# based on the PR's real changed-file list, not on branch/folder naming alone —
+# when every changed file is a documentation/non-functional file that cannot
+# affect src/core/inflation.py or the tests that exercise it. Any change
+# outside that safe set runs the full gate exactly as before. This exists
+# because long-running, high-cost gates like this one are "self-imposed
+# bottlenecks" the project explicitly wants reserved for changes that can
+# actually carry physics/code risk — not spent on AOS production documents,
+# README updates, or other text-only changes.
+
 on:
   pull_request:
     branches: ["**"]
@@ -14,15 +26,69 @@ jobs:
       MUTATION_KILL_RATE_MIN: "0.80"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine whether this change can affect mutation-tested code
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Deterministic, path-based scoping. If BASE_SHA/HEAD_SHA aren't
+          # both present (e.g. workflow_dispatch with no PR context), fail
+          # safe by running the full gate.
+          if [ -z "${BASE_SHA}" ] || [ -z "${HEAD_SHA}" ]; then
+            echo "No PR base/head SHA available (not a pull_request event) — running full gate."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "${BASE_SHA}" "${HEAD_SHA}" >/dev/null 2>&1 || true
+          CHANGED="$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}")"
+          echo "Changed files:"
+          echo "${CHANGED}"
+          SKIP=true
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              AOS/*) : ;;                                   # production/documentary folder — non-functional, embargoed
+              COMPACTIFICATION/monorepo_map.json) : ;;      # generated inventory, deterministically regenerated, not hand-edited logic
+              *.md) : ;;                                    # any Markdown documentation file, anywhere in the repo
+              *)
+                SKIP=false
+                ;;
+            esac
+          done <<< "${CHANGED}"
+          if [ -z "${CHANGED}" ]; then
+            SKIP=false   # no diff detected is suspicious/unexpected — fail safe to full run
+          fi
+          echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
+          if [ "${SKIP}" = "true" ]; then
+            echo "All changed files are documentation/non-functional (AOS/**, *.md, generated monorepo map) — skipping mutation run."
+          else
+            echo "At least one changed file can affect tested behavior — running full mutation gate."
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: Install dependencies
+        if: steps.scope.outputs.skip != 'true'
         run: pip install -r requirements.txt "mutmut<3"
 
+      - name: Mutation run skipped — documentation/non-functional change only
+        if: steps.scope.outputs.skip == 'true'
+        run: |
+          echo "Skipping mutation testing: every changed file in this PR is"
+          echo "documentation or a generated, non-functional artifact (see"
+          echo ".github/workflows/README-path-scoping.md). This step passes"
+          echo "deterministically; it is not a waiver of the gate for any"
+          echo "future PR that touches src/core/inflation.py or its tests."
+
       - name: Run mutation testing (focused inflation invariants)
+        if: steps.scope.outputs.skip != 'true'
         run: |
           # mutmut exit codes: 0 = all mutants killed, 1 = hard error, 2 = some mutants survived.
           # Exit code 2 is the NORMAL outcome (kill rate < 100%).  We must NOT fail the step on
@@ -45,6 +111,7 @@ jobs:
           fi
 
       - name: Check surviving mutants
+        if: steps.scope.outputs.skip != 'true'
         run: |
           python3 - <<'PY'
           import subprocess, sys, re, os

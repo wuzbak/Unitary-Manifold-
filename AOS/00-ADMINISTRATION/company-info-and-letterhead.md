@@ -68,5 +68,8 @@ appropriate to the document) is used in:
 - `07-RESEARCH/` (all research documents — historical, municipal,
   watershed, indigenous, labor, local-businesses, and synthesis)
 - `00-ADMINISTRATION/psicat-sovereign-navigator-briefing.md`
+- `01-DEVELOPMENT/investor-prospectus-and-financing-plan.md`,
+  `investor-pitch-deck-full-text.md`
+- `08-DISTRIBUTION/grassroots-to-global-marketing-campaign.md`
 
 Keep this list current if the block is added to additional documents.

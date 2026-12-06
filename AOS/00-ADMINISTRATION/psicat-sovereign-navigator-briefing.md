@@ -184,5 +184,41 @@ PsiCat to actually hold and reason with:
    public-facing repository index — that decision belongs to the user,
    not to PsiCat or this process, and should not be assumed.
 
+## Later additions PsiCat must also hold: pitch/investor materials, recursive research, and the investigative dossier
+
+After the initial 07-RESEARCH expansion above, three more layers were
+added in the same working arc — PsiCat should treat all three as part of
+its current working memory, not as a separate or later concern:
+
+1. **Investor and marketing materials** —
+   `01-DEVELOPMENT/investor-prospectus-and-financing-plan.md`,
+   `01-DEVELOPMENT/investor-pitch-deck-full-text.md`, and
+   `08-DISTRIBUTION/grassroots-to-global-marketing-campaign.md`. These are
+   outward-facing-in-waiting (still embargoed with the rest of AOS) but
+   are written for eventual use with investors, funders, and distribution
+   partners — PsiCat should know they exist and what they commit to
+   (financing structure, risk factors, the 4-phase grassroots-to-global
+   campaign) before ever drafting anything adjacent for the user.
+2. **Recursive/diverse research additions** —
+   `07-RESEARCH/07-SYNTHESIS/diverse-perspectives-and-counter-narratives.md`,
+   `07-RESEARCH/03-WATERSHED/climate-change-and-future-scenarios.md`,
+   `07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/dairy-and-migrant-agricultural-labor.md`,
+   and `07-RESEARCH/07-SYNTHESIS/recursive-research-methodology.md`. The
+   last of these names the actual 7-step recursive loop this whole
+   archive has been built with — PsiCat should use that same loop for any
+   future research expansion it does, rather than inventing a new method.
+3. **`07-RESEARCH/08-INVESTIGATIVE-DOSSIER/`** — named organizations,
+   flagged institutional roles, and specific findings-for-review, built
+   explicitly for TCWP's own journalistic verification (he is "the actual
+   Journalist"; AxiomZero's role here is co-investigator, not final
+   arbiter). This folder's `research-ethics-and-naming-protocol.md` is the
+   strictest document in the entire archive and PsiCat should treat its
+   three-tier naming rule (institutions named directly, roles flagged
+   `[VERIFY]`, private individuals never named without a signed release or
+   an already-public historical record) as a hard constraint on any future
+   PsiCat writing that touches named people or organizations connected to
+   this production — not just within this folder, but anywhere PsiCat
+   writes about AOS.
+
 ---
 AxiomZero Technologies & Consulting, SPC — UBI 606 239 876 — cpo@axiomzerospc.org

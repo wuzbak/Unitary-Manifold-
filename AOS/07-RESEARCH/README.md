@@ -51,6 +51,7 @@ to either CONFIRMED (with source) or CORRECTED.**
 | `05-LABOR-AND-OVERLOOKED-HISTORY/` | Japanese American farming families and WWII incarceration, logging labor, dairy labor, migrant/immigrant agricultural labor — the valley's overlooked and erased labor history |
 | `06-LOCAL-BUSINESSES-AND-ALIGNED-WORK/` | Currently-operating businesses/organizations in Snoqualmie, Carnation, and Duvall whose work aligns with river/watershed stewardship, sustainable agriculture, Indigenous history, craft culture, or community resilience |
 | `07-SYNTHESIS/` | Cross-cutting synthesis: emerging patterns, the Valley/River's voice, physics-concept alignment, and the living open-questions log |
+| `08-INVESTIGATIVE-DOSSIER/` | Named organizations, flagged institutional roles, and specific findings-for-review, scoped for TCWP's own journalistic verification and reporting judgment — see its own `research-ethics-and-naming-protocol.md` before using anything in this folder |
 
 ## Why this structure, and why now
 

@@ -92,6 +92,37 @@ mark them RESOLVED with the date and source so there's an audit trail.
     limitation still applies; if tools are working, prioritize items
     11–14 above immediately.**
 
+## New items from the 08-INVESTIGATIVE-DOSSIER pass (named organizations and findings-for-review)
+
+21. **Current FERC docket/project number and relicensing contact for the
+    Snoqualmie Falls Hydroelectric Project** — not confirmed. **Status:
+    UNRESOLVED, highest priority in this batch.** See
+    `08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md`
+    §1.
+22. **Current named officeholders** (Snoqualmie Tribal Council Chair and
+    press contact; mayors, council members, and public-works directors
+    for the City of Snoqualmie, City of Carnation, and City of Duvall;
+    relevant King County Flood Control District program manager; relevant
+    WA Department of Ecology regional contact) — all explicitly
+    **[VERIFY]**, none guessed or assumed. **Status: UNRESOLVED — confirm
+    only from each organization's own current public-facing source, close
+    to production, per `08-INVESTIGATIVE-DOSSIER/research-ethics-and-naming-protocol.md`.**
+23. **King County Flood Control District's current capital-improvement
+    plan for the Snoqualmie River** — not yet pulled. **Status:
+    UNRESOLVED.** See
+    `08-INVESTIGATIVE-DOSSIER/specific-findings-for-review.md` Finding 4.
+24. **Valley-specific sourcing for Weyerhaeuser/logging-era operations**
+    (specific mill locations, specific labor conditions, specific
+    environmental legacy tied to this specific valley, not just the
+    general regional pattern) — not yet confirmed. **Status: UNRESOLVED.**
+    See `08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md`
+    §5.
+25. **This entire 08-INVESTIGATIVE-DOSSIER pass requires TCWP's own
+    journalistic review before any item in it is treated as more than a
+    research lead** — by explicit design (see that folder's README). This
+    item does not resolve; it is the standing instruction governing every
+    item above it in this section.
+
 ## Creative/structural items intentionally left open for you to decide
 
 9. Whether TCWP retains a short personal on-camera/VO moment in Movement

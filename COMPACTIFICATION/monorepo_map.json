@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8848,
+  "file_count": 8860,
   "lanes": {
     "az_ip": 2697,
     "compactification": 9,
-    "other": 5726,
+    "other": 5738,
     "psicat_articles": 357,
     "psicat_books": 59
   },
@@ -16,7 +16,7 @@
     ".dvc": 1,
     ".firebaserc": 1,
     ".gitattributes": 1,
-    ".github": 57,
+    ".github": 58,
     ".gitignore": 1,
     ".pre-commit-config.yaml": 1,
     ".zenodo.json": 1,
@@ -34,7 +34,7 @@
     "9-INFRASTRUCTURE": 268,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
-    "AOS": 64,
+    "AOS": 75,
     "ARCHIVE": 26,
     "AUDIT_TOOLS.py": 1,
     "AXIOMZERO_DBA.md": 1,
@@ -3440,6 +3440,12 @@
     },
     {
       "path": ".github/topics.yml",
+      "top_level": ".github",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": ".github/workflows/README-path-scoping.md",
       "top_level": ".github",
       "kind": "file",
       "lane": "other"
@@ -31927,6 +31933,18 @@
       "lane": "other"
     },
     {
+      "path": "AOS/01-DEVELOPMENT/investor-pitch-deck-full-text.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/investor-prospectus-and-financing-plan.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/01-DEVELOPMENT/logline-and-synopsis.md",
       "top_level": "AOS",
       "kind": "file",
@@ -32101,6 +32119,12 @@
       "lane": "other"
     },
     {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/climate-change-and-future-scenarios.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/07-RESEARCH/03-WATERSHED/flooding-history-and-watershed-management.md",
       "top_level": "AOS",
       "kind": "file",
@@ -32131,6 +32155,12 @@
       "lane": "other"
     },
     {
+      "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/dairy-and-migrant-agricultural-labor.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/japanese-american-farming-and-incarceration.md",
       "top_level": "AOS",
       "kind": "file",
@@ -32149,6 +32179,12 @@
       "lane": "other"
     },
     {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/diverse-perspectives-and-counter-narratives.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/07-RESEARCH/07-SYNTHESIS/emerging-patterns-and-recursive-outcomes.md",
       "top_level": "AOS",
       "kind": "file",
@@ -32161,7 +32197,37 @@
       "lane": "other"
     },
     {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/recursive-research-methodology.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/07-RESEARCH/07-SYNTHESIS/valley-and-river-voice-synthesis.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/research-ethics-and-naming-protocol.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/specific-findings-for-review.md",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
@@ -32186,6 +32252,12 @@
     },
     {
       "path": "AOS/08-DISTRIBUTION/festival-and-distribution-strategy.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/08-DISTRIBUTION/grassroots-to-global-marketing-campaign.md",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
