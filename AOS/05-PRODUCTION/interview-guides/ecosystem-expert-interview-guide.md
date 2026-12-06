@@ -24,6 +24,6 @@ temperature.
   the Tribal consultation process) or a regional agency/nonprofit — note
   which, and apply the appropriate consent process.
 - Do not let this interview's findings be pre-scripted in the main script —
-  see `../../07-RESEARCH/research-brief-hydrology-and-ecology.md` for why
+  see `../../07-RESEARCH/03-WATERSHED/research-brief-hydrology-and-ecology.md` for why
   specific ecological claims should come from this interview, not desk
   research.

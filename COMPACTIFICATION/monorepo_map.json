@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8724,
+  "file_count": 8848,
   "lanes": {
     "az_ip": 2697,
     "compactification": 9,
-    "other": 5602,
+    "other": 5726,
     "psicat_articles": 357,
     "psicat_books": 59
   },
@@ -34,10 +34,12 @@
     "9-INFRASTRUCTURE": 268,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
+    "AOS": 64,
     "ARCHIVE": 26,
     "AUDIT_TOOLS.py": 1,
     "AXIOMZERO_DBA.md": 1,
     "AXIOMZERO_SPC.md": 1,
+    "AZ-HARDWARE": 60,
     "BUILD.bazel": 1,
     "CITATION.cff": 1,
     "COMMERCIAL_TERMS.md": 1,
@@ -31889,6 +31891,390 @@
       "lane": "other"
     },
     {
+      "path": "AOS/00-ADMINISTRATION/company-info-and-letterhead.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/00-ADMINISTRATION/consultation-protocol.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/00-ADMINISTRATION/production-overview.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/00-ADMINISTRATION/psicat-sovereign-navigator-briefing.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/00-ADMINISTRATION/risk-and-insurance.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/00-ADMINISTRATION/team-and-roles.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/logline-and-synopsis.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/pitch-deck-outline.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/treatment-arrow-of-the-river-30min-alt.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/treatment-arrow-of-the-snoqualmie-105min.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/02-SCRIPT/psicat-vo-script-v1.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/02-SCRIPT/script-OG-verbatim-105min.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/02-SCRIPT/script-v2-development-105min.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/budget/budget-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/crew-and-equipment/audio-package.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/crew-and-equipment/camera-package.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/locations/locations-master-list.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/locations/permits-and-access-tracker.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/shooting-schedule-spring-2027.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/03-PRE-PRODUCTION/shot-list-and-timecode-log.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/04-TRIBAL-CONSULTATION/consultation-log-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/04-TRIBAL-CONSULTATION/cultural-and-access-research-brief.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/04-TRIBAL-CONSULTATION/snoqualmie-tribe-outreach-letter-draft.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/continuity-log-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/daily-production-report-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/interview-guides/city-waterworks-interview-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/interview-guides/craftsperson-interview-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/interview-guides/ecosystem-expert-interview-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/interview-guides/farmer-interview-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/interview-guides/tribe-enr-cultural-interview-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/06-POST-PRODUCTION/resolve-workflow-and-assembly-plan.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/01-HISTORICAL/historical-timeline-overview.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/02-MUNICIPAL/carnation-washington.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/02-MUNICIPAL/city-of-snoqualmie.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/02-MUNICIPAL/research-brief-duvall-community.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/flooding-history-and-watershed-management.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/research-brief-hydrology-and-ecology.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/snoqualmie-falls-and-hydro-history.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/04-INDIGENOUS/federal-recognition-and-treaty-history.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/japanese-american-farming-and-incarceration.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/logging-labor.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/06-LOCAL-BUSINESSES-AND-ALIGNED-WORK/business-directory-and-research-notes.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/emerging-patterns-and-recursive-outcomes.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/physics-concept-alignment-brief.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/valley-and-river-voice-synthesis.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/open-questions-and-verification-needed.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/08-DISTRIBUTION/epk-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/08-DISTRIBUTION/festival-and-distribution-strategy.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/01-people/crew-and-volunteer-release-and-waiver.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/01-people/interview-consent-and-release.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/01-people/minor-and-guardian-consent-release.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/01-people/talent-and-appearance-release.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/02-locations/drone-aerial-filming-waiver-and-faa-part-107-brief.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/02-locations/location-filming-release-and-permission-agreement.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/03-crowd-and-public-space/crowd-and-public-space-filming-notice-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/03-crowd-and-public-space/washington-filming-and-recording-law-brief.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/04-copyright-and-chain-of-title/copyright-chain-of-title-report-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/04-copyright-and-chain-of-title/music-sync-and-archival-footage-license-tracker.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/04-copyright-and-chain-of-title/quoted-material-and-fair-use-log.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/09-RELEASES-AND-CLEARANCES/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/NOTICE.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "ARCHIVE/README.md",
       "top_level": "ARCHIVE",
       "kind": "file",
@@ -32059,6 +32445,366 @@
     {
       "path": "AXIOMZERO_SPC.md",
       "top_level": "AXIOMZERO_SPC.md",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/00-FOUNDATIONS/constants-and-shared-reference.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/00-FOUNDATIONS/epistemic-status-and-trl-ladder.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/00-FOUNDATIONS/grounding-sources-and-anchors.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/00-FOUNDATIONS/safety-dual-use-and-export-awareness.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/00-FOUNDATIONS/systems-engineering-standards.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/01-ROADMAP/bridges-to-next-gen-hardware.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/01-ROADMAP/existing-tech-to-modify.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/01-ROADMAP/master-hardware-roadmap.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/01-braided-qubit-coupling-testbed/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/01-braided-qubit-coupling-testbed/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/02-polariton-photonic-vortex-testbed/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/02-polariton-photonic-vortex-testbed/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/03-calorimetry-cold-fusion-falsifier-rig/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/03-calorimetry-cold-fusion-falsifier-rig/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/04-cmb-birefringence-precursor-and-partnership-path/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/04-cmb-birefringence-precursor-and-partnership-path/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/05-braided-lattice-materials-screening-bench/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/02-DEVICE-TRACKS/05-braided-lattice-materials-screening-bench/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/03-COMPUTATIONAL-CHIPS/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/03-COMPUTATIONAL-CHIPS/grounded-concept-and-near-term-path.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/03-COMPUTATIONAL-CHIPS/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/03-COMPUTATIONAL-CHIPS/what-doesnt-work-and-why.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/04-EXISTING-TECH-SURVEY/fpga-reconfigurable-logic.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/04-EXISTING-TECH-SURVEY/neuromorphic-unconventional-computing.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/04-EXISTING-TECH-SURVEY/photonics-optomechanics.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/04-EXISTING-TECH-SURVEY/sensors-calorimetry-metrology.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/04-EXISTING-TECH-SURVEY/superconducting-trapped-ion-qubits.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/01-analog-era-restoration-and-reuse.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/02-80s-90s-computing-restoration-and-reuse.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/03-forgotten-lab-and-telecom-equipment.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/04-sustainability-case-and-metrics.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/05-safety-and-recapping-protocols.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/05-LEGACY-HARDWARE-RESTORATION/roadmap.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/06-AUTOMOTIVE-APPLICATIONS/01-2006-suburban-k2500-6.0l-vortec-case-study.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/06-AUTOMOTIVE-APPLICATIONS/02-fleet-diagnostics-and-sensor-retrofit.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/06-AUTOMOTIVE-APPLICATIONS/03-motorcycle-and-light-vehicle-extension.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/06-AUTOMOTIVE-APPLICATIONS/04-sustainability-and-fleet-case.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/06-AUTOMOTIVE-APPLICATIONS/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/06-AUTOMOTIVE-APPLICATIONS/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/07-HARDLIGHT-AND-LIGHTING-CONTROL/01-external-prior-art-review-acoustic-and-metasurface-displays.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/07-HARDLIGHT-AND-LIGHTING-CONTROL/02-why-holographic-and-volumetric-displays-have-failed.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/07-HARDLIGHT-AND-LIGHTING-CONTROL/03-lighting-control-grounded-applications.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/07-HARDLIGHT-AND-LIGHTING-CONTROL/04-grounded-near-term-path-and-roadmap.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/07-HARDLIGHT-AND-LIGHTING-CONTROL/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/07-HARDLIGHT-AND-LIGHTING-CONTROL/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/08-POWER-GRID-RESILIENCE/01-self-healing-grid-technology-survey.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/08-POWER-GRID-RESILIENCE/02-microgrids-and-distributed-resilience.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/08-POWER-GRID-RESILIENCE/03-grounded-axiomzero-contribution-and-partnership-path.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/08-POWER-GRID-RESILIENCE/04-legacy-grid-equipment-overlap.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/08-POWER-GRID-RESILIENCE/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/08-POWER-GRID-RESILIENCE/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/09-ACOUSTIC-AND-AUDIO-SYSTEMS/01-gibberlink-dedicated-acoustic-node.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/09-ACOUSTIC-AND-AUDIO-SYSTEMS/02-ultrasonic-phased-array-and-acoustic-levitation-bench.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/09-ACOUSTIC-AND-AUDIO-SYSTEMS/03-mems-microphone-array-and-beamforming.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/09-ACOUSTIC-AND-AUDIO-SYSTEMS/04-what-the-manifold-framework-actually-adds.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/09-ACOUSTIC-AND-AUDIO-SYSTEMS/README.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/09-ACOUSTIC-AND-AUDIO-SYSTEMS/schematic-and-block-diagram.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/NOTICE.md",
+      "top_level": "AZ-HARDWARE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AZ-HARDWARE/README.md",
+      "top_level": "AZ-HARDWARE",
       "kind": "file",
       "lane": "other"
     },

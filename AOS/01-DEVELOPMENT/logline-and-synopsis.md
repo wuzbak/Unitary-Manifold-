@@ -29,7 +29,7 @@ voice belongs to the valley.
 ## Why this film, why now
 
 The Snoqualmie Tribe's active reacquisition and restoration of ancestral
-forestland (2026 Tokul-area purchases; see `07-RESEARCH/research-brief-snoqualmie-tribe.md`)
+forestland (2026 Tokul-area purchases; see `07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md`)
 is a live, ongoing story — not a historical footnote — and gives the film
 a present-tense throughline: sovereignty and stewardship as daily practice,
 not a prologue to a "modern" story about farms and civic infrastructure.

@@ -49,7 +49,7 @@ also not claiming less.
   below sits at a movement boundary, before or after the human material,
   never underneath it.
 - No cue below claims a specific, unverified ecological or historical fact
-  as settled (see `07-RESEARCH/physics-concept-alignment-brief.md` and
+  as settled (see `07-RESEARCH/07-SYNTHESIS/physics-concept-alignment-brief.md` and
   `07-RESEARCH/open-questions-and-verification-needed.md`). Where PsiCat
   references the valley's specifics, it stays at the level of structure
   and process, not contested numbers.
@@ -314,7 +314,7 @@ woodstove ember cooling from orange to grey ash on the other.*
 - **v3+ (planned):** After a full rough assembly exists, confirm the ≤18%
   total-runtime ceiling against the actual cut, not the planning estimate,
   and revise any line whose claim no longer matches
-  `07-RESEARCH/physics-concept-alignment-brief.md` or has been
+  `07-RESEARCH/07-SYNTHESIS/physics-concept-alignment-brief.md` or has been
   superseded by confirmed research in `07-RESEARCH/`.
 
 Record every future revision here with a date and what changed, so the

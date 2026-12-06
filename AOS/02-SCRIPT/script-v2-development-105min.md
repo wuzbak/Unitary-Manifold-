@@ -3,7 +3,7 @@
 Status: active working script. This is the version to actually shoot from.
 PsiCat's voiceover is rewritten toward its established voice (precise,
 evidence-led, dry, never sentimental, never claiming false certainty — see
-`07-RESEARCH/physics-concept-alignment-brief.md` for how this traces back
+`07-RESEARCH/07-SYNTHESIS/physics-concept-alignment-brief.md` for how this traces back
 to PsiCat's documented persona). Every former TCWP-VO slot is now a
 Valley Voice segment: a specific real interviewee role, the true ground
 the segment must cover, and interview prompts — never invented dialogue.
@@ -46,7 +46,7 @@ account, Moon the Transformer turned a fish weir into Snoqualmie Falls,
 declaring it a source of life for the people — the Falls are understood as
 the Tribe's birthplace, and the rising mist is described as carrying
 prayers between worlds (publicly documented account; see
-`07-RESEARCH/research-brief-snoqualmie-tribe.md` for sourcing, including
+`07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md` for sourcing, including
 Tribal Elder Lois Sweet Dorman's public description of the falls' "pounding
 of the water" as "a sacred cycle"). **This passage must be spoken by the
 Tribe, not paraphrased by a non-Tribal narrator**, and only after
@@ -84,7 +84,7 @@ planting native understory among second-growth stumps.
 Ground truth: the Tribe's 2026 forestland purchases near Fall City
 (reported publicly as a 602-acre "Tokul East" acquisition by the Tribe,
 alongside a separate 475-acre "Tokul West" purchase by King County — see
-`07-RESEARCH/research-brief-snoqualmie-tribe.md`) as active, present-tense
+`07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md`) as active, present-tense
 sovereignty work, not a historical footnote. **[VERIFY]** do not state any
 specific acreage on camera or in the cut without the Tribe's current,
 confirmed figure — public reporting here may already be outdated by the
