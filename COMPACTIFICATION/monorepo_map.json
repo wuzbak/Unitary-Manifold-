@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8835,
+  "file_count": 8853,
   "lanes": {
     "az_ip": 2697,
     "compactification": 9,
-    "other": 5713,
+    "other": 5731,
     "psicat_articles": 357,
     "psicat_books": 59
   },
@@ -34,7 +34,7 @@
     "9-INFRASTRUCTURE": 268,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
-    "AOS": 51,
+    "AOS": 69,
     "ARCHIVE": 26,
     "AUDIT_TOOLS.py": 1,
     "AXIOMZERO_DBA.md": 1,
@@ -31903,6 +31903,18 @@
       "lane": "other"
     },
     {
+      "path": "AOS/00-ADMINISTRATION/crew-deal-memo-and-engagement-agreement-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/00-ADMINISTRATION/producer-background-and-credentials.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/00-ADMINISTRATION/production-overview.md",
       "top_level": "AOS",
       "kind": "file",
@@ -32023,13 +32035,73 @@
       "lane": "other"
     },
     {
+      "path": "AOS/05-PRODUCTION/art-department/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/art-department/art-department-daily-report-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/art-department/set-dressing-and-props-continuity-log-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/call-sheets/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/call-sheets/call-sheet-data-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/call-sheets/call-sheet-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/camera-department/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/camera-department/camera-report-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/05-PRODUCTION/continuity-log-template.csv",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
     },
     {
+      "path": "AOS/05-PRODUCTION/daily-production-report-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/05-PRODUCTION/daily-production-report-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/grip-and-electric/grip-and-electric-equipment-and-safety-checklist-template.md",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
@@ -32060,6 +32132,42 @@
     },
     {
       "path": "AOS/05-PRODUCTION/interview-guides/tribe-enr-cultural-interview-guide.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/production-office/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/production-office/crew-contact-sheet-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/production-office/next-day-advance-and-wrap-notice-template.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/production-office/petty-cash-and-expense-log-template.csv",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/sound-department/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/05-PRODUCTION/sound-department/sound-report-template.csv",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
