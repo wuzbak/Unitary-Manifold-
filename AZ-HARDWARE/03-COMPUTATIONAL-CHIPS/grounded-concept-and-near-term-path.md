@@ -147,6 +147,34 @@ being read and cited directly.
 - Committing to any of the $35k–$450k+ prototype budget figures as a real
   funding ask.
 
+## Systems Engineering Summary (Steps 1–2 only)
+
+Per `00-FOUNDATIONS/systems-engineering-standards.md`. Step 3 (literature
+survey) and the deferred items remain TRL 0–1 narrative; no requirements
+table is imposed on pure literature review.
+
+**Requirements**
+
+| ID | Requirement | Rationale | Verification method |
+|---|---|---|---|
+| CHIP-R1 | NoC simulator models Product 44's actual producer/consumer graph, not an invented workload | Keeps the simulation honest about what it tests | Inspection (graph extracted from Product 44 source, not hand-written) |
+| CHIP-R2 | Torus-vs-mesh comparison reports both topologies' results, including if mesh wins | Prevents a foregone conclusion | Analysis |
+| CHIP-R3 | Existing VQE cloud run (Step 2) reuses Product 31's export unmodified | Tests the real artifact, not a new one | Demonstration |
+
+**Interfaces**
+
+- Software: Product 44 scheduler graph → NoC simulator input format
+  (`[INTERFACE TBD]` until the simulator is written).
+- Software: Product 31 export → cloud QPU provider API (same interface as
+  Track 01's TRK-01 entry).
+
+**Risk register**
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| CHIP-RISK1 | NoC simulation shows no meaningful difference between topologies | M | L | A null result is a valid, reportable outcome — not a reason to keep tuning until torus "wins" |
+| CHIP-RISK2 | Literature survey (Step 3) drifts back toward unearned institutional-alignment language | L | H | Every draft reviewed against `what-doesnt-work-and-why.md` Pattern 4 before any external use |
+
 ## One follow-up recommendation outside this folder's scope
 
 `docs/TOPOLOGICAL_HARDWARE_ALIGNMENT.md` would benefit from the same

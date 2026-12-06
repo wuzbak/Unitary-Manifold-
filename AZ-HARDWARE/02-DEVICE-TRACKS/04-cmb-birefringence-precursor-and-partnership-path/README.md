@@ -31,6 +31,29 @@ released (~2032 target per `STATUS.md`).
 None beyond ongoing literature monitoring; this track has no procurement
 gate because no procurement is proposed.
 
+## Systems Engineering Summary
+
+Per `00-FOUNDATIONS/systems-engineering-standards.md`. Reduced form, since
+this track has no hardware deliverable.
+
+**Requirements**
+
+| ID | Requirement | Rationale | Verification method |
+|---|---|---|---|
+| TRK-04-R1 | LiteBIRD-related publications are logged within a stated review cadence (e.g. quarterly) | Keeps monitoring active rather than aspirational | Inspection (log entries with dates) |
+| TRK-04-R2 | Any comparison of published LiteBIRD data to this repo's β prediction states the published measurement's own uncertainty alongside the prediction | Prevents overclaiming precision | Analysis |
+
+**Interfaces**
+
+- Data only: external publication → AxiomZero tracking log (format
+  matching `3-FALSIFICATION/OBSERVATION_TRACKER.md` conventions).
+
+**Risk register**
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| TRK-04-RISK1 | Monitoring lapses over the long (~2032) timeline | M | M | Fixed review cadence with a dated log, not an informal "watch for it" |
+
 ## Safety
 
 Not applicable — no physical build.

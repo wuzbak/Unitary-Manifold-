@@ -45,11 +45,12 @@ as exactly that.
 
 | Folder | Contents |
 |---|---|
-| [`00-FOUNDATIONS/`](00-FOUNDATIONS/) | The TRL ladder this whole folder is held to, where every hardware idea here anchors back into the actual repo (file-by-file), the shared constants table, and the safety/dual-use/export-awareness baseline. **Read this first.** |
+| [`00-FOUNDATIONS/`](00-FOUNDATIONS/) | The TRL ladder this whole folder is held to, where every hardware idea here anchors back into the actual repo (file-by-file), the shared constants table, the systems-engineering standard (requirements/interfaces/V&V/risk, applied once a track reaches TRL 2), and the safety/dual-use/export-awareness baseline. **Read this first.** |
 | [`01-ROADMAP/`](01-ROADMAP/) | The master phased roadmap, a survey of existing commercial/lab technology this program would modify rather than invent from scratch, and an honest "bridges to next-gen hardware" narrative. |
-| [`02-DEVICE-TRACKS/`](02-DEVICE-TRACKS/) | One well-organized, specific folder per individual hardware effort currently in planning (braided-qubit coupling testbed, polariton/photonic vortex testbed, a calorimetry rig for the existing cold-fusion COP falsifier, a CMB-birefringence benchtop/partnership path, and a braided-lattice materials-screening bench). |
+| [`02-DEVICE-TRACKS/`](02-DEVICE-TRACKS/) | One well-organized, specific folder per individual hardware effort currently in planning (braided-qubit coupling testbed, polariton/photonic vortex testbed, a calorimetry rig for the existing cold-fusion COP falsifier, a CMB-birefringence benchtop/partnership path, and a braided-lattice materials-screening bench). Each track includes a Systems Engineering Summary (requirements, interfaces, risk register). |
 | [`03-COMPUTATIONAL-CHIPS/`](03-COMPUTATIONAL-CHIPS/) | A dedicated, harder-scrutiny track for computation-substrate concepts (the "what if we built a computing device whose architecture is shaped by this geometry" question). This track exists specifically to separate real, buildable engineering from numerology and overreach — see that folder's `README.md` for the method. |
 | [`04-EXISTING-TECH-SURVEY/`](04-EXISTING-TECH-SURVEY/) | Plain surveys of the current state of the art (FPGAs, photonics, superconducting/trapped-ion qubits, neuromorphic/unconventional computing, precision sensors and calorimetry) that every device track and the chip track must cite against before claiming anything novel. |
+| [`05-LEGACY-HARDWARE-RESTORATION/`](05-LEGACY-HARDWARE-RESTORATION/) | A dedicated program for restoring and adapting old hardware — analog test gear, 1980s–90s computing and lab equipment, and otherwise-forgotten instruments — into AxiomZero's real device tracks and daily operations, grounded in real e-waste/embodied-carbon/right-to-repair evidence, with exhaustive era-by-era use cases. |
 
 ## Governing rules (do not relax these)
 
@@ -80,6 +81,11 @@ as exactly that.
    this folder was created under. Repeat it in every device track's
    epistemic-status line, because it is the single most important sentence
    in this folder.
+6. **Proportionate systems engineering, applied not just claimed.** Any
+   track at TRL 2 or above states its requirements, interfaces,
+   verification method per requirement, and risk register per
+   `00-FOUNDATIONS/systems-engineering-standards.md` — not only prose
+   describing intent.
 
 ## Relationship to the rest of the repository
 

@@ -35,6 +35,31 @@ Gated behind Phase 0 software validation and, for anything beyond classical
 OAM-beam optics, an actual university optics-lab or semiconductor-growth
 partnership (see `01-ROADMAP/bridges-to-next-gen-hardware.md` Bridge 2).
 
+## Systems Engineering Summary
+
+Per `00-FOUNDATIONS/systems-engineering-standards.md`.
+
+**Requirements**
+
+| ID | Requirement | Rationale | Verification method |
+|---|---|---|---|
+| TRK-02-R1 | Bench generates a detectable optical vortex beam with measurable topological charge | Establishes the bench actually produces the classical phenomenon under test | Test (camera-captured interference pattern, charge counted against known phase-plate spec) |
+| TRK-02-R2 | Product 29 software output is compared against the measured beam profile and the comparison is reported regardless of outcome | Converts Product 29 from untested software to a validated-or-not tool | Analysis (software output vs. measured profile) |
+
+**Interfaces**
+
+- Optical: laser → vortex phase plate/SLM → camera (free-space optical
+  path; beam alignment tolerances `[INTERFACE TBD]` until a specific
+  phase-plate part is selected).
+- Data: camera frame capture → Product 29 software input format.
+
+**Risk register**
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| TRK-02-RISK1 | Laser eye exposure during alignment | M | H | Enclosed beam path, laser safety goggles rated to the specific wavelength/class, written alignment procedure before first power-on |
+| TRK-02-RISK2 | SLM/phase-plate vendor lead time | M | L | Order early in Phase 3; do not block Phase 0/1 software work on it |
+
 ## Safety
 
 Laser safety applies even at the "basic bench" stage — eye protection,

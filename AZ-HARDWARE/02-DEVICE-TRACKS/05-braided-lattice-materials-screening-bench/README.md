@@ -31,6 +31,33 @@ Depends on Product 30 producing an actual candidate list and on access to
 basic characterization equipment (university core facility or owned
 four-point probe).
 
+## Systems Engineering Summary
+
+Per `00-FOUNDATIONS/systems-engineering-standards.md`.
+
+**Requirements**
+
+| ID | Requirement | Rationale | Verification method |
+|---|---|---|---|
+| TRK-05-R1 | Candidate samples are sourced/prepared with a documented provenance (supplier, batch, prep method) | Materials measurements are meaningless without sample provenance | Inspection (sample log) |
+| TRK-05-R2 | Four-point-probe measurement uncertainty is stated alongside every resistivity result | A number without uncertainty cannot be compared to Product 30's prediction | Test |
+| TRK-05-R3 | Comparison between Product 30's prediction and the measured result is reported regardless of agreement | Prevents selective reporting | Inspection |
+
+**Interfaces**
+
+- Physical: candidate sample → four-point probe fixture → data acquisition
+  (specific probe spacing/fixture `[INTERFACE TBD]` until equipment access
+  is confirmed).
+- Data: Product 30 candidate list (software) → sample procurement list
+  (manual, human-reviewed step, not automated).
+
+**Risk register**
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| TRK-05-RISK1 | Core-facility access cost/scheduling | M | M | Scope to the minimum sample count needed for a meaningful comparison before booking time |
+| TRK-05-RISK2 | Fine-powder/annealing-dust handling | M | M | Standard materials-lab PPE and fume handling per `00-FOUNDATIONS/safety-dual-use-and-export-awareness.md` |
+
 ## Safety
 
 Standard materials-lab practice (fine-powder handling, furnace/annealing

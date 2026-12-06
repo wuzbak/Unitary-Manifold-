@@ -40,6 +40,34 @@ as "Planned."
   partnership (see `01-ROADMAP/bridges-to-next-gen-hardware.md` Bridge 1).
   This track does not propose building qubit hardware independently.
 
+## Systems Engineering Summary
+
+Per `00-FOUNDATIONS/systems-engineering-standards.md`. This track is at
+TRL 1–2 for the cloud-QPU step only; the table below covers that step.
+
+**Requirements**
+
+| ID | Requirement | Rationale | Verification method |
+|---|---|---|---|
+| TRK-01-R1 | Product 31 ansatz export must execute on a real cloud QPU without modification to its gate list | Confirms the export is hardware-ready, not just internally self-consistent | Demonstration (submit job, confirm execution) |
+| TRK-01-R2 | Measured circuit result is reported alongside the classical-simulated expectation, including any disagreement | Prevents selective reporting | Inspection (compare two numbers, publish both) |
+| TRK-01-R3 | No report from this track states or implies a cosmological (LiteBIRD) verification claim | Enforces the epistemic boundary stated in `03-COMPUTATIONAL-CHIPS/README.md` | Inspection (review report language before publication) |
+
+**Interfaces**
+
+- Data: Product 31's JSON/OpenQASM 2.0 export → cloud QPU provider's job
+  submission API (provider-specific; `[INTERFACE TBD]` until a specific
+  provider account is active).
+- No power or mechanical interface at this TRL (cloud-hosted execution
+  only).
+
+**Risk register**
+
+| ID | Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|---|
+| TRK-01-RISK1 | Free-tier QPU queue time delays result | M | L | Budget schedule slack; do not treat delay as a negative result |
+| TRK-01-RISK2 | Real-hardware noise makes result uninterpretable at 3-qubit depth | M | M | Report raw result regardless; do not retry until a "clean" result appears (that would be selective reporting) |
+
 ## Safety
 
 No physical-safety concerns at the cloud-QPU-run stage (no lab hazards).
