@@ -1,12 +1,18 @@
 # Snoqualmie Tribe ENR / Cultural Department — Consultation & Collaboration Letter (Draft)
 
-**Status:** DRAFT — requires review before sending. Replace bracketed
-placeholders with final details. This letter should go out from TCWP
-directly, on AxiomZero Technologies & Consulting, SPC letterhead, addressed
-to the Tribal government and copied to the Environmental & Natural
-Resources (ENR) Department and Cultural Department specifically.
+**Status:** DRAFT — requires review before sending. Replace the remaining
+bracketed placeholders ([Date], [Mailing address]) with final details. This
+letter should go out from TCWP directly, on AxiomZero Technologies &
+Consulting, SPC letterhead below, addressed to the Tribal government and
+copied to the Environmental & Natural Resources (ENR) Department and
+Cultural Department specifically.
 
 ---
+
+AxiomZero Technologies & Consulting, SPC
+Washington UBI: 606 239 876 · Federal EIN: [TBD]
+ThomasCory Walker-Pearson, Producer
+cpo@axiomzerospc.org
 
 [Date]
 
@@ -74,7 +80,7 @@ Respectfully,
 ThomasCory Walker-Pearson
 Producer, *Arrow of the Snoqualmie*
 AxiomZero Technologies & Consulting, SPC
-[Contact information]
+cpo@axiomzerospc.org
 
 ---
 

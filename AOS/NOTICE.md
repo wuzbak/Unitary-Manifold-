@@ -1,10 +1,16 @@
 # NOTICE — Copyright, Embargo, and Access
 
-**© AxiomZero Technologies & Consulting, SPC (WA SPC, UBI 606 239 876). All
-rights reserved.** This repository and everything in it — treatment, script,
-shot lists, schedules, budgets, correspondence, interview materials, footage,
-stills, and any derivative notes — is proprietary production IP for the
-feature documentary *Arrow of the Snoqualmie*.
+**© AxiomZero Technologies & Consulting, SPC. All rights reserved.** This
+repository and everything in it — treatment, script, shot lists, schedules,
+budgets, correspondence, interview materials, footage, stills, and any
+derivative notes — is proprietary production IP for the feature documentary
+*Arrow of the Snoqualmie*, owned by:
+
+> AxiomZero Technologies & Consulting, SPC
+> Washington Social Purpose Corporation — UBI 606 239 876
+> Federal EIN: [TBD — see `00-ADMINISTRATION/company-info-and-letterhead.md`]
+> Registered agent / authorized signatory: ThomasCory Walker-Pearson
+> Primary contact: cpo@axiomzerospc.org
 
 This content is **not** covered by the Defensive Public Commons License
 v1.0 that governs the rest of the `wuzbak/Unitary-Manifold-` repository.

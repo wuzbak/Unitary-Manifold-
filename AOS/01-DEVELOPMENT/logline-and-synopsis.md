@@ -33,3 +33,11 @@ forestland (2026 Tokul-area purchases; see `07-RESEARCH/research-brief-snoqualmi
 is a live, ongoing story — not a historical footnote — and gives the film
 a present-tense throughline: sovereignty and stewardship as daily practice,
 not a prologue to a "modern" story about farms and civic infrastructure.
+
+
+---
+
+© AxiomZero Technologies & Consulting, SPC — Washington UBI 606 239 876.
+Unpublished draft material for *Arrow of the Snoqualmie*; see `../NOTICE.md`
+for full copyright and access terms. Contact: ThomasCory Walker-Pearson,
+cpo@axiomzerospc.org.

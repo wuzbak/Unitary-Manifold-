@@ -18,6 +18,10 @@ reviews are complete — not before.
 
 ## 7. Full credits
 
+Production entity: AxiomZero Technologies & Consulting, SPC (Washington
+SPC, UBI 606 239 876). Producers/Direction: ThomasCory Walker-Pearson &
+PsiCat.
+
 ## 8. Participant bios (only with their consent on what to include)
 - Snoqualmie Tribe ENR / Cultural Department participants (per Tribal
   review of how they're represented)
@@ -33,6 +37,13 @@ reviews are complete — not before.
 ## 10. Festival/award history (fill in as it happens)
 
 ## 11. Contact / press contact info
+
+```
+AxiomZero Technologies & Consulting, SPC
+Washington UBI: 606 239 876 · Federal EIN: [TBD]
+ThomasCory Walker-Pearson, Producer
+cpo@axiomzerospc.org
+```
 
 ## 12. Acknowledgments
 - Snoqualmie Indian Tribe (sdukʷalbixʷ) — per their preferred language

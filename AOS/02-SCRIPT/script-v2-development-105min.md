@@ -17,6 +17,13 @@ Full interview question sets referenced below live in
 `07-RESEARCH/`. Anything not yet verified is marked **[VERIFY]** and logged
 in `07-RESEARCH/open-questions-and-verification-needed.md`.
 
+**PsiCat's full voiceover, written in PsiCat's own voice with craft/iteration
+notes, lives as its own document at `psicat-vo-script-v1.md`** — that is the
+canonical version-1 source for every PsiCat line; the lines integrated below
+are the shoot-ready placement of that same material alongside Valley Voice
+segments. Update `psicat-vo-script-v1.md`'s iteration log first when PsiCat's
+lines change, then sync this file.
+
 ---
 
 ## MOVEMENT I — HEADWATERS & MIST (00:00–15:00)
@@ -228,3 +235,11 @@ tone — no voiceover — per the original pacing spec.)*
   voices with zero PsiCat/TCWP framing overtop.
 - Movements III (35:00–41:30), IV (50:30–56:30), and V (65:30–70:30) give
   uninterrupted space to farmers, craftspeople, and municipal operators.
+
+
+---
+
+© AxiomZero Technologies & Consulting, SPC — Washington UBI 606 239 876.
+Unpublished draft material for *Arrow of the Snoqualmie*; see `../NOTICE.md`
+for full copyright and access terms. Contact: ThomasCory Walker-Pearson,
+cpo@axiomzerospc.org.

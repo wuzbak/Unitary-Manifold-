@@ -63,3 +63,10 @@ specific solo-mode limitation:
 4. **Line producer / local fixer** — speeds up permits, scheduling, and
    Tribal/City logistics; valuable at any crew size, most valuable before
    Phase 1 scouting locks.
+
+## Production contact
+
+All crew/vendor inquiries route through the producer: ThomasCory
+Walker-Pearson, cpo@axiomzerospc.org, on behalf of AxiomZero Technologies
+& Consulting, SPC. See `company-info-and-letterhead.md` for the full
+corporate-identity block.

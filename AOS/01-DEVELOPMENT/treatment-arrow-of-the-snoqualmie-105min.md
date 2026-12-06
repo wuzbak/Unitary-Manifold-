@@ -111,4 +111,12 @@ voices.
 - **Data footprint:** ~21 hours of raw BRAW across two bodies at a 12:1
   shooting ratio for a 105-minute cut; plan for 4 TB of field media and a
   24 TB archive, edited in DaVinci Resolve Studio. See
-  `06-POST-PRODUCTION/post-workflow-davinci-resolve.md`.
+  `06-POST-PRODUCTION/resolve-workflow-and-assembly-plan.md`.
+
+
+---
+
+© AxiomZero Technologies & Consulting, SPC — Washington UBI 606 239 876.
+Unpublished draft material for *Arrow of the Snoqualmie*; see `../NOTICE.md`
+for full copyright and access terms. Contact: ThomasCory Walker-Pearson,
+cpo@axiomzerospc.org.

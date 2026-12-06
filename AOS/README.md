@@ -4,12 +4,20 @@
 yet publicly announced. See `NOTICE.md` for the full copyright and access
 statement before using anything here.
 
-**Production entity:** AxiomZero Technologies & Consulting, SPC (WA SPC, UBI 606 239 876)
+**Production entity:** AxiomZero Technologies & Consulting, SPC — Washington
+Social Purpose Corporation, UBI 606 239 876, Federal EIN [TBD — see
+`00-ADMINISTRATION/company-info-and-letterhead.md`]
 **Producers / Direction:** ThomasCory Walker-Pearson (TCWP) & PsiCat
+**Primary production contact:** cpo@axiomzerospc.org
 **Format:** Feature documentary-hybrid (observational cinema × field physics)
 **Primary runtime target:** 105 minutes (7 Movements × 15 min)
 **Location:** Duvall, WA & the Snoqualmie River Watershed (headwaters to confluence)
 **Target production window:** April–May 2027
+
+See `00-ADMINISTRATION/company-info-and-letterhead.md` for the canonical
+corporate-identity block used across every outbound letter, release form,
+and credit in this packet — update that file first if any of these details
+change.
 
 ## Why this folder exists
 
@@ -29,9 +37,9 @@ before anything here is treated as truly confidential.
 
 | Folder | Contents |
 |---|---|
-| `00-ADMINISTRATION/` | Production overview, team/role plan (solo ⇄ full crew), consultation protocol, risk/insurance |
+| `00-ADMINISTRATION/` | Production overview, **company info & letterhead (canonical corporate identity/contact block)**, team/role plan (solo ⇄ full crew), consultation protocol, risk/insurance |
 | `01-DEVELOPMENT/` | Treatments (105-min primary, 30-min alt pitch), logline/synopsis, pitch deck outline |
-| `02-SCRIPT/` | **`script-OG-verbatim-105min.md`** — the original pitch, word-for-word, with only the TCWP-VO lines swapped for interview suggestions. **`script-v2-development-105min.md`** — the active working script: PsiCat's VO rewritten to its established authentic voice, and every former TCWP-VO slot replaced with real interview question sets and perspective guidance, Tribe-leaned, research-grounded. |
+| `02-SCRIPT/` | **`script-OG-verbatim-105min.md`** — the original pitch, word-for-word, with only the TCWP-VO lines swapped for interview suggestions. **`script-v2-development-105min.md`** — the active working script: PsiCat's VO rewritten to its established authentic voice, and every former TCWP-VO slot replaced with real interview question sets and perspective guidance, Tribe-leaned, research-grounded. **`psicat-vo-script-v1.md`** — PsiCat's full voiceover, written in-character with craft/iteration notes; the canonical source the v2 script's PsiCat lines are drawn from. |
 | `03-PRE-PRODUCTION/` | Shot list/timecode log, shooting schedule, locations master list + permit tracker, camera/audio gear packages, solo-vs-crew staffing plan, budget template |
 | `04-TRIBAL-CONSULTATION/` | Draft outreach letter to the Snoqualmie Tribe ENR/Cultural Department, consultation log template, cultural/access research brief |
 | `05-PRODUCTION/` | Daily production report, continuity log, release-form templates, per-subject interview guides |

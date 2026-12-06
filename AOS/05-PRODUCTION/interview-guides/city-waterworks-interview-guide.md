@@ -21,5 +21,5 @@ together.
 - Coordinate directly with City of Duvall Public Works before scheduling;
   confirm any site-specific safety requirements for bridge/traffic-adjacent
   filming (high-visibility gear, traffic control if needed).
-- See `../../03-PRE-PRODUCTION/locations/permits-and-access-tracker.csv`
+- See `../../03-PRE-PRODUCTION/locations/permits-and-access-tracker.md`
   for the bridge/waterworks access line items.

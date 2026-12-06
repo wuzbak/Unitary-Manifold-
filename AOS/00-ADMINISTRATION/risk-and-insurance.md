@@ -14,6 +14,10 @@
 
 ## Insurance and paperwork to secure before Phase 1
 
+Every policy below should be named to the exact legal entity (not "TCWP"
+or a DBA): **AxiomZero Technologies & Consulting, SPC**, Washington UBI
+606 239 876, Federal EIN [TBD — see `company-info-and-letterhead.md`].
+
 - **General liability insurance** for the production entity (AxiomZero
   Technologies & Consulting, SPC), sized to cover third-party claims during
   location shoots.

@@ -1,4 +1,5 @@
 Category,Line Item,Estimate (USD),Notes
+Production Entity,AxiomZero Technologies & Consulting SPC (UBI 606 239 876),,Contact: cpo@axiomzerospc.org (ThomasCory Walker-Pearson)
 Camera,2x Blackmagic Pocket Cinema Camera 6K G2 (purchase or rental),TBD,Confirm purchase vs rental cost based on shoot duration
 Camera,Lens kit (24mm/35mm/50mm cine primes + 100mm f/2.8 macro + circular polarizer),TBD,
 Camera,Gimbal (Ronin-class) + fluid-head tripod x2,TBD,
@@ -11,7 +12,7 @@ Travel/Lodging,Local Duvall-area lodging or travel (if not local),TBD,Likely min
 Insurance,General liability insurance,TBD,See 00-ADMINISTRATION/risk-and-insurance.md
 Insurance,Equipment insurance,TBD,
 Insurance,Errors & Omissions (E&O) insurance,TBD,Needed before festival/distributor acquisition
-Permits,Location/filming permits (parks, bridge/public works coordination),TBD,See 03-PRE-PRODUCTION/locations/permits-and-access-tracker.csv
+Permits,Location/filming permits (parks, bridge/public works coordination),TBD,See 03-PRE-PRODUCTION/locations/permits-and-access-tracker.md
 Legal,Release forms / consultation legal review,TBD,
 Legal,Tribal consultation process costs (travel, honoraria for interviewees if applicable),TBD,Confirm Tribal preference on honoraria/compensation norms during consultation
 Distribution,Festival submission fees,TBD,See 08-DISTRIBUTION/festival-and-distribution-strategy.md

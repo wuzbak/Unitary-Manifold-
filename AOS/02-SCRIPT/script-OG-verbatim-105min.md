@@ -263,3 +263,11 @@ tone until cut to black at 105:00.)
   and Movement V (65:30-70:30) similarly give uninterrupted space to local
   farmers, craftspeople, and municipal operators speaking plainly about
   their tools and routines.
+
+
+---
+
+© AxiomZero Technologies & Consulting, SPC — Washington UBI 606 239 876.
+Unpublished draft material for *Arrow of the Snoqualmie*; see `../NOTICE.md`
+for full copyright and access terms. Contact: ThomasCory Walker-Pearson,
+cpo@axiomzerospc.org.

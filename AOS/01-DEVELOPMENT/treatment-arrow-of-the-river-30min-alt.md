@@ -51,3 +51,11 @@ in timber homes against cold blue fog. Final sequence: a 3-minute unbroken
 dual-frame closing shot — Cam A holds wide on the river moving silently
 toward the Sound; Cam B holds macro on a candle or woodstove ember cooling
 to ash, settling into equilibrium.
+
+
+---
+
+© AxiomZero Technologies & Consulting, SPC — Washington UBI 606 239 876.
+Unpublished draft material for *Arrow of the Snoqualmie*; see `../NOTICE.md`
+for full copyright and access terms. Contact: ThomasCory Walker-Pearson,
+cpo@axiomzerospc.org.

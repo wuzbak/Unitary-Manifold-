@@ -13,7 +13,10 @@ and civic maintenance.
 | | |
 |---|---|
 | Title | *Arrow of the Snoqualmie* |
-| Production entity | AxiomZero Technologies & Consulting, SPC |
+| Production entity | AxiomZero Technologies & Consulting, SPC (Washington SPC) |
+| Washington UBI | 606 239 876 |
+| Federal EIN | [TBD — see `company-info-and-letterhead.md`] |
+| Primary production contact | cpo@axiomzerospc.org (ThomasCory Walker-Pearson) |
 | Producers / Direction | ThomasCory Walker-Pearson (TCWP) & PsiCat |
 | Format | Feature documentary-hybrid (observational cinema × field physics framing) |
 | Runtime | 105 minutes — 7 Movements × 15 minutes |
@@ -34,6 +37,10 @@ ecologists.
 
 ## Governing documents in this folder
 
+- `company-info-and-letterhead.md` — canonical corporate identity (legal
+  name, UBI, EIN field, authorized signatory, and contact block) used
+  consistently across every outbound letter, release form, and credit in
+  this packet.
 - `team-and-roles.md` — who does what, solo-mode workflow, and what adding
   crew changes.
 - `consultation-protocol.md` — the non-extractive, consent-first protocol

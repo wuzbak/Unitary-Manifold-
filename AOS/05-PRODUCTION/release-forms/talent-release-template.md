@@ -1,5 +1,11 @@
 # Talent / Location Release — Template
 
+```
+AxiomZero Technologies & Consulting, SPC
+Washington UBI: 606 239 876 · Federal EIN: [TBD]
+ThomasCory Walker-Pearson, Producer · cpo@axiomzerospc.org
+```
+
 **Production:** Arrow of the Snoqualmie
 **Production entity:** AxiomZero Technologies & Consulting, SPC
 
@@ -40,4 +46,5 @@ Printed name / role: ______________________
 **Note:** this is a general template, not a substitute for legal review.
 Have an attorney review before use, and use the Tribe's own preferred
 consent/release form for any Tribal participant if they have one, per
-`00-ADMINISTRATION/consultation-protocol.md`.
+`00-ADMINISTRATION/consultation-protocol.md`. Questions about this form:
+cpo@axiomzerospc.org.

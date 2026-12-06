@@ -17,8 +17,9 @@
 
 - Sync Camera A / Camera B / Zoom H6 audio using the shared timecode jam
   (see `03-PRE-PRODUCTION/crew-and-equipment/camera-package.md` and
-  `audio-package.md` for the field sync protocol) or, if timecode jam
-  sync is unavailable on a given day, a hand-clap/slate sync per take.
+  `03-PRE-PRODUCTION/crew-and-equipment/audio-package.md` for the field
+  sync protocol) or, if timecode jam sync is unavailable on a given day, a
+  hand-clap/slate sync per take.
 - Build bins by Movement (I–VII), matching the 7-movement structure, with
   a dedicated "Tribal Voices" and "Valley Voices" bin for interview
   selects, consistent with `02-SCRIPT/script-v2-development-105min.md`.

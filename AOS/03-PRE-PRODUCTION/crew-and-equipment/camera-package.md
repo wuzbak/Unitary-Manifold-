@@ -33,7 +33,7 @@ current product page):
 - Field media: plan 4 TB of NVMe/CFast capacity, with a same-day backup
   workflow (never leave a shoot day's only copy on the capture card).
 - Master archive: 24 TB RAID-5, edited in DaVinci Resolve Studio (see
-  `06-POST-PRODUCTION/post-workflow-davinci-resolve.md`).
+  `06-POST-PRODUCTION/resolve-workflow-and-assembly-plan.md`).
 
 ## Solo-mode gear note
 

@@ -1,6 +1,8 @@
 # Pitch Deck Outline
 
-1. **Title card** — *Arrow of the Snoqualmie* / AxiomZero Technologies & Consulting, SPC
+1. **Title card** — *Arrow of the Snoqualmie* / AxiomZero Technologies &
+   Consulting, SPC (Washington SPC, UBI 606 239 876) / Produced by
+   ThomasCory Walker-Pearson & PsiCat / cpo@axiomzerospc.org
 2. **Logline** (see `logline-and-synopsis.md`)
 3. **Why this film / why now** — the Tribe's active, present-tense land
    reacquisition and restoration work; Duvall as a working valley, not a
