@@ -128,12 +128,19 @@ mark them RESOLVED with the date and source so there's an audit trail.
 24. **Valley-specific sourcing for Weyerhaeuser/logging-era operations**
     (specific mill locations, specific labor conditions, specific
     environmental legacy tied to this specific valley, not just the
-    general regional pattern) — not yet confirmed; this session's
-    `web_search` pass prioritized the Falls/flood/Tribe/municipal threads
-    and did not reach this item. **Status: still UNRESOLVED — highest
-    remaining priority for the next research session.** See
-    `08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md`
-    §5.
+    general regional pattern) — **Status: RESOLVED (timeline/company
+    history) 2026-12, via web_search, sourced to the City of Snoqualmie's
+    own official history page and the Seattle Times archive** — confirmed
+    timeline: first mill at mouth of Tokul Creek c. 1872 (Watson Allen);
+    twelve logging operations by 1877; 140-man camps by 1886; Snoqualmie
+    Falls Lumber Co. mill built 1916-1918 under wartime strategic-
+    materials protection; last logging camp closed 1947; merged into
+    Weyerhaeuser 1948; Mill No. 2 closed 1961; Mill No. 1 closed 1989.
+    See `05-LABOR-AND-OVERLOOKED-HISTORY/logging-labor.md`. **Still
+    UNRESOLVED:** specific labor conditions, wages, injuries, and
+    organizing history within this confirmed timeline — contact the
+    Northwest Railway Museum, Tolt Historical Society, and Snoqualmie
+    Valley Museum directly.
 25. **This entire 08-INVESTIGATIVE-DOSSIER pass requires TCWP's own
     journalistic review before any item in it is treated as more than a
     research lead** — by explicit design (see that folder's README). This
@@ -160,6 +167,32 @@ mark them RESOLVED with the date and source so there's an audit trail.
     named individual and farm before any of this is used in the film
     itself (existing public reporting is sufficient for this research
     archive, not for production use).
+
+## New items from this session's third verification pass (production review and synthesis)
+
+27. **Japanese American farming families in the Snoqualmie Valley
+    specifically** — **Status: STILL UNRESOLVED, but now with a
+    confirmed negative-search result and two named, reachable
+    institutions to contact directly** (not further search-engine
+    querying) — the **Tolt Historical Society** (Hjertoos House,
+    Carnation Tree Farm, SR 203) and the **Snoqualmie Valley Museum**
+    (operator of the Snoqualmie Valley Heritage Trail) are both confirmed
+    real, operating organizations whose physical collections were not
+    searchable via `web_search`. See
+    `05-LABOR-AND-OVERLOOKED-HISTORY/japanese-american-farming-and-incarceration.md`.
+    This remains the archive's single highest-priority unresolved
+    research gap.
+28. **Producer background credentials (IMDb `nm2239881` / "Cory
+    Pearson")** — **Status: RECONFIRMED 2026-12, via web_search** — the
+    four headline credits in
+    `../00-ADMINISTRATION/producer-background-and-credentials.md`
+    (*Thor*, *The Avengers*, *Cowboys & Aliens*, *The Lone Ranger*) were
+    independently reconfirmed via a fresh IMDb biography-page search
+    snippet this session, matching the existing table exactly. No new
+    credits surfaced. `web_fetch` is still blocked for imdb.com, so a
+    full filmography page read (which might surface additional
+    non-headline credits) remains **[VERIFY — still open]**.
+
 
 ## Creative/structural items intentionally left open for you to decide
 
