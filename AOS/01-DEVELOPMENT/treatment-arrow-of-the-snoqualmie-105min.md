@@ -26,7 +26,7 @@ from the film's underlying geometry:
 *Framing note: this geometric derivation is a structural/poetic device for
 the film's pacing, not a physics claim — keep it labeled as such in any
 press or EPK material, consistent with how AxiomZero separates physics
-claims from applied/creative framing elsewhere (see `07-RESEARCH/physics-concept-alignment-brief.md`).*
+claims from applied/creative framing elsewhere (see `07-RESEARCH/07-SYNTHESIS/physics-concept-alignment-brief.md`).*
 
 ## 2. Ethical & Narrative Anchor: The Snoqualmie Indian Tribe (sdukʷalbixʷ)
 
@@ -42,7 +42,7 @@ industrial extraction.
 - **The sacred mist & hydrology:** beginning at Snoqualmie Falls — the
   Tribe's own creation account identifies the Falls as the birthplace of
   the Snoqualmie people, with the rising mist carrying prayers between
-  worlds (Moon the Transformer; see `07-RESEARCH/research-brief-snoqualmie-tribe.md`
+  worlds (Moon the Transformer; see `07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md`
   for sourcing) — the film traces water as the valley's original highway
   and living memory, moving downstream through Tolt (Carnation) and Duvall.
 - **Ecological reacquisition & restoration:** documenting contemporary

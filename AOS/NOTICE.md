@@ -44,7 +44,7 @@ or cut as cleared for public release.
    attributed to real people or the Tribe are not, per
    `00-ADMINISTRATION/consultation-protocol.md`.
 3. No Tribal land, ceremony, closed-access parcel (e.g. Tokul East/Tokul
-   West trail closures — see `07-RESEARCH/research-brief-snoqualmie-tribe.md`),
+   West trail closures — see `07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md`),
    or cultural material may be filmed, scouted, or represented without
    completed Tribal government and Cultural/ENR Department consultation.
 4. Keep the distinction between verified fact (cited), reasonable

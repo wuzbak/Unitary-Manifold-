@@ -66,5 +66,11 @@ appropriate to the document) is used in:
 - `09-RELEASES-AND-CLEARANCES/01-people/talent-and-appearance-release.md`, `interview-consent-and-release.md`, `minor-and-guardian-consent-release.md`, `crew-and-volunteer-release-and-waiver.md`
 - `09-RELEASES-AND-CLEARANCES/02-locations/location-filming-release-and-permission-agreement.md`, `drone-aerial-filming-waiver-and-faa-part-107-brief.md`
 - `08-DISTRIBUTION/epk-template.md`
+- `07-RESEARCH/` (all research documents — historical, municipal,
+  watershed, indigenous, labor, local-businesses, and synthesis)
+- `00-ADMINISTRATION/psicat-sovereign-navigator-briefing.md`
+- `01-DEVELOPMENT/investor-prospectus-and-financing-plan.md`,
+  `investor-pitch-deck-full-text.md`
+- `08-DISTRIBUTION/grassroots-to-global-marketing-campaign.md`
 
 Keep this list current if the block is added to additional documents.

@@ -19,7 +19,7 @@ that paragraph operational and checklist-driven.
    reporting indicates Tribal-held parcels near Fall City (referred to in
    the original pitch as part of "Tokul East") have closed approximately
    seven miles of trail to public access following the Tribe's 2026
-   acquisition (see `07-RESEARCH/research-brief-snoqualmie-tribe.md` for
+   acquisition (see `07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md` for
    sourcing). Treat any such parcel as off-limits by default until the
    Tribe grants specific access.
 4. **No invented dialogue attributed to the Tribe, named individuals, or

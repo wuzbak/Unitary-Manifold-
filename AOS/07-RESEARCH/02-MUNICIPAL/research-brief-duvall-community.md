@@ -24,6 +24,21 @@ upgrade anything here to "confirmed fact" without that pass.
   Valley Rd farm corridor, useful grounding for the farmer interviews in
   Movement III.
 
+## Founding and name origin (added — still unverified)
+
+- Duvall is widely understood to be named for an early settler family
+  (commonly cited as the Duvall family, with a first name such as
+  "James" or "Francis" attached in various general sources).
+  **[VERIFY]** the exact founder's full name, settlement date, and the
+  town's incorporation year directly against a primary source (City of
+  Duvall, Duvall Historical Society, or HistoryLink-type regional history
+  resource) before using in any script or EPK copy.
+- Duvall's riverside location has made SR 203 bridge integrity and
+  periodic Snoqualmie River flooding a recurring theme in the town's
+  modern history. **[VERIFY]** specific past flood events and their
+  impact on the bridge/town for grounding in
+  `../03-WATERSHED/flooding-history-and-watershed-management.md`.
+
 ## Working assumption for the script (hold loosely)
 
 Duvall is treated in the script as a small Snoqualmie Valley town whose

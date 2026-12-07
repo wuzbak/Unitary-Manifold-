@@ -11,7 +11,7 @@ consultation sequence in `00-ADMINISTRATION/consultation-protocol.md`.
   handheld/tripod gear — confirm current commercial-filming policy before
   the shoot (parking, tripod/commercial-use restrictions change over time).
 - The Falls themselves and surrounding land carry deep Tribal cultural
-  significance (birthplace account; see `07-RESEARCH/research-brief-snoqualmie-tribe.md`).
+  significance (birthplace account; see `07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md`).
   Any framing beyond generic scenic b-roll (e.g. anything presented as
   cultural interpretation) requires Tribal consultation first.
 

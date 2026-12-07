@@ -21,6 +21,11 @@
 10. **Team** — TCWP & PsiCat (producers/direction); staffing plan in
     `00-ADMINISTRATION/team-and-roles.md`
 11. **Distribution intent** — see `08-DISTRIBUTION/festival-and-distribution-strategy.md`
+    and `08-DISTRIBUTION/grassroots-to-global-marketing-campaign.md`
+
+See `investor-prospectus-and-financing-plan.md` for the full financing
+structure/risk-factor discussion and `investor-pitch-deck-full-text.md`
+for complete slide-by-slide narrative copy expanding this outline.
 
 Note: do not include any Tribal imagery, quotes, or specifics in an external
 pitch deck until the consultation protocol (`00-ADMINISTRATION/consultation-protocol.md`)

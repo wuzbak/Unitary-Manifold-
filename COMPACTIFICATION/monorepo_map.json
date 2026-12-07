@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8853,
+  "file_count": 8878,
   "lanes": {
     "az_ip": 2697,
     "compactification": 9,
-    "other": 5731,
+    "other": 5756,
     "psicat_articles": 357,
     "psicat_books": 59
   },
@@ -16,7 +16,7 @@
     ".dvc": 1,
     ".firebaserc": 1,
     ".gitattributes": 1,
-    ".github": 57,
+    ".github": 58,
     ".gitignore": 1,
     ".pre-commit-config.yaml": 1,
     ".zenodo.json": 1,
@@ -34,7 +34,7 @@
     "9-INFRASTRUCTURE": 268,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
-    "AOS": 69,
+    "AOS": 93,
     "ARCHIVE": 26,
     "AUDIT_TOOLS.py": 1,
     "AXIOMZERO_DBA.md": 1,
@@ -3440,6 +3440,12 @@
     },
     {
       "path": ".github/topics.yml",
+      "top_level": ".github",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": ".github/workflows/README-path-scoping.md",
       "top_level": ".github",
       "kind": "file",
       "lane": "other"
@@ -31921,6 +31927,12 @@
       "lane": "other"
     },
     {
+      "path": "AOS/00-ADMINISTRATION/psicat-sovereign-navigator-briefing.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/00-ADMINISTRATION/risk-and-insurance.md",
       "top_level": "AOS",
       "kind": "file",
@@ -31928,6 +31940,18 @@
     },
     {
       "path": "AOS/00-ADMINISTRATION/team-and-roles.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/investor-pitch-deck-full-text.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/01-DEVELOPMENT/investor-prospectus-and-financing-plan.md",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
@@ -32179,31 +32203,151 @@
       "lane": "other"
     },
     {
+      "path": "AOS/07-RESEARCH/01-HISTORICAL/historical-timeline-overview.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/02-MUNICIPAL/carnation-washington.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/02-MUNICIPAL/city-of-snoqualmie.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/02-MUNICIPAL/research-brief-duvall-community.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/climate-change-and-future-scenarios.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/flooding-history-and-watershed-management.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/research-brief-hydrology-and-ecology.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/03-WATERSHED/snoqualmie-falls-and-hydro-history.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/04-INDIGENOUS/federal-recognition-and-treaty-history.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/dairy-and-migrant-agricultural-labor.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/japanese-american-farming-and-incarceration.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/05-LABOR-AND-OVERLOOKED-HISTORY/logging-labor.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/06-LOCAL-BUSINESSES-AND-ALIGNED-WORK/business-directory-and-research-notes.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/diverse-perspectives-and-counter-narratives.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/emerging-patterns-and-recursive-outcomes.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/physics-concept-alignment-brief.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/recursive-research-methodology.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/07-SYNTHESIS/valley-and-river-voice-synthesis.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/research-ethics-and-naming-protocol.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/08-INVESTIGATIVE-DOSSIER/specific-findings-for-review.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/07-RESEARCH/README.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "AOS/07-RESEARCH/open-questions-and-verification-needed.md",
-      "top_level": "AOS",
-      "kind": "file",
-      "lane": "other"
-    },
-    {
-      "path": "AOS/07-RESEARCH/physics-concept-alignment-brief.md",
-      "top_level": "AOS",
-      "kind": "file",
-      "lane": "other"
-    },
-    {
-      "path": "AOS/07-RESEARCH/research-brief-duvall-community.md",
-      "top_level": "AOS",
-      "kind": "file",
-      "lane": "other"
-    },
-    {
-      "path": "AOS/07-RESEARCH/research-brief-hydrology-and-ecology.md",
-      "top_level": "AOS",
-      "kind": "file",
-      "lane": "other"
-    },
-    {
-      "path": "AOS/07-RESEARCH/research-brief-snoqualmie-tribe.md",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"
@@ -32216,6 +32360,12 @@
     },
     {
       "path": "AOS/08-DISTRIBUTION/festival-and-distribution-strategy.md",
+      "top_level": "AOS",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "AOS/08-DISTRIBUTION/grassroots-to-global-marketing-campaign.md",
       "top_level": "AOS",
       "kind": "file",
       "lane": "other"

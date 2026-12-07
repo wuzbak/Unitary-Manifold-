@@ -3,7 +3,7 @@
 The full research synthesis on the Snoqualmie Indian Tribe (identity,
 creation account, land reacquisition figures, and what's currently
 verifiable vs. unverified) lives in
-`../07-RESEARCH/research-brief-snoqualmie-tribe.md` so there's a single
+`../07-RESEARCH/04-INDIGENOUS/research-brief-snoqualmie-tribe.md` so there's a single
 source of truth instead of duplicated/drifting copies.
 
 **For this folder specifically:** when you log a consultation meeting in
