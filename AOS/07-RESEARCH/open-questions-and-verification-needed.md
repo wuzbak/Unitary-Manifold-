@@ -95,33 +95,71 @@ mark them RESOLVED with the date and source so there's an audit trail.
 ## New items from the 08-INVESTIGATIVE-DOSSIER pass (named organizations and findings-for-review)
 
 21. **Current FERC docket/project number and relicensing contact for the
-    Snoqualmie Falls Hydroelectric Project** — not confirmed. **Status:
-    UNRESOLVED, highest priority in this batch.** See
-    `08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md`
-    §1.
-22. **Current named officeholders** (Snoqualmie Tribal Council Chair and
-    press contact; mayors, council members, and public-works directors
-    for the City of Snoqualmie, City of Carnation, and City of Duvall;
-    relevant King County Flood Control District program manager; relevant
-    WA Department of Ecology regional contact) — all explicitly
-    **[VERIFY]**, none guessed or assumed. **Status: UNRESOLVED — confirm
-    only from each organization's own current public-facing source, close
-    to production, per `08-INVESTIGATIVE-DOSSIER/research-ethics-and-naming-protocol.md`.**
+    Snoqualmie Falls Hydroelectric Project** — **Status: RESOLVED
+    (project number/case history) 2026-12, via web_search** — FERC
+    Project No. 2493; license via 107 FERC ¶ 61,331 (2004), amended July
+    3, 2013; litigated in *Snoqualmie Indian Tribe, et al. v. FERC*, 9th
+    Cir. Nos. 05-72739 et al. See
+    `03-WATERSHED/snoqualmie-falls-and-hydro-history.md`. **Still
+    UNRESOLVED:** current named FERC project lead and PSE
+    relicensing/community-relations contact (current staff, not case
+    history — must be pulled fresh at outreach time).
+22. **Current named officeholders** — **Status: PARTIALLY RESOLVED
+    2026-12, via web_search, sourced to each organization's own current
+    official site/testimony:** Duvall Mayor **Amy McHenry**; Carnation
+    Mayor **Jim Ribail**; Snoqualmie Mayor **James (Jim) Mayhew**; North
+    Bend Mayor **Mary Miller** (confirmed via her Dec. 10, 2025 emergency
+    proclamation); Snoqualmie Tribal Chairman **Robert de los Angeles**
+    (confirmed via March 18, 2026 congress.gov testimony — reconfirm with
+    the Tribe directly before use). **Still UNRESOLVED:** city council
+    members and public-works directors for all three cities; Tribal
+    press/communications contact; King County Flood Control District
+    program manager; WA Department of Ecology regional contact; Snoqualmie
+    Watershed Forum staff contact.
 23. **King County Flood Control District's current capital-improvement
-    plan for the Snoqualmie River** — not yet pulled. **Status:
-    UNRESOLVED.** See
+    plan for the Snoqualmie River** — **Status: RESOLVED 2026-12, via
+    web_search** — budget action FCD2026-03.3 (Feb. 10, 2026) funds
+    $2,958,457 in Dec. 2025 flood emergency repairs plus $7,266,543 in
+    newly-identified 2026 capital flood repairs; the Lower Frew
+    levee-setback project on the Tolt River is a confirmed, in-progress
+    structural response. See
+    `03-WATERSHED/flooding-history-and-watershed-management.md` and
     `08-INVESTIGATIVE-DOSSIER/specific-findings-for-review.md` Finding 4.
 24. **Valley-specific sourcing for Weyerhaeuser/logging-era operations**
     (specific mill locations, specific labor conditions, specific
     environmental legacy tied to this specific valley, not just the
-    general regional pattern) — not yet confirmed. **Status: UNRESOLVED.**
-    See `08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md`
+    general regional pattern) — not yet confirmed; this session's
+    `web_search` pass prioritized the Falls/flood/Tribe/municipal threads
+    and did not reach this item. **Status: still UNRESOLVED — highest
+    remaining priority for the next research session.** See
+    `08-INVESTIGATIVE-DOSSIER/named-organizations-and-verification-targets.md`
     §5.
 25. **This entire 08-INVESTIGATIVE-DOSSIER pass requires TCWP's own
     journalistic review before any item in it is treated as more than a
     research lead** — by explicit design (see that folder's README). This
     item does not resolve; it is the standing instruction governing every
-    item above it in this section.
+    item above it in this section. **Note (2026-12): several items above
+    now carry real citations rather than placeholders, but citation
+    quality is still bounded by `web_fetch` remaining unavailable this
+    session — every source below was read as a search-result snippet,
+    not a fully-fetched primary document; treat "CONFIRMED" above as
+    "snippet-confirmed from a named, checkable source," not "the full
+    primary document was read end-to-end."**
+
+## New item from this session's second verification pass (December 2025 flood)
+
+26. **December 2025 Snoqualmie Valley flood** — **Status: RESOLVED
+    2026-12, via web_search, multiple corroborating local-news and
+    official-government sources** — a major, currently-undocumented-
+    until-now flood event (second-highest flow on record at the
+    Snoqualmie gauge, 70,000 cfs on Dec. 10, 2025) with named farms,
+    named individuals, a named volunteer flood-gauge nonprofit (SVPA/
+    Floodzilla), and a traceable public capital-spending response. See
+    `03-WATERSHED/flooding-history-and-watershed-management.md` for full
+    detail. **Still UNRESOLVED:** direct outreach/consent from every
+    named individual and farm before any of this is used in the film
+    itself (existing public reporting is sufficient for this research
+    archive, not for production use).
 
 ## Creative/structural items intentionally left open for you to decide
 

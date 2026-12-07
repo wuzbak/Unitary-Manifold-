@@ -9,21 +9,52 @@ has **no independent knowledge of** and must not fabricate detail about.
 
 ## Confidence tier A — general-knowledge confidence, still needs verification
 
+### Local Roots Farm, Muddy Boots Pumpkins, and Lora Lee's Family Farm — newly confirmed, via December 2025 flood coverage
+
+- **[CONFIRMED, via Snoqualmie Valley Record and Living Snoqualmie
+  reporting]** these three are real, currently-operating Duvall-area
+  farm businesses, each already on the public record speaking about the
+  December 2025 flood: **Local Roots Farm** (owners Siri Erickson-Brown
+  and Jason Salvo, on NE 124th Street, runs its own Floodzilla flood
+  gauge and posts real-time updates); **Muddy Boots Pumpkins** (co-owner
+  Kerrie Roetcisoender, quoted explaining the "king tides" flood
+  mechanism); and **Lora Lee's Family Farm** (a 100-acre farm that
+  suffered significant flood damage and ran its own public GoFundMe).
+  Full sourcing and flood context in
+  `../03-WATERSHED/flooding-history-and-watershed-management.md`.
+- These are a direct, strong, low-barrier fit for this film: real working
+  farms, already publicly vocal about the valley's flood risk and
+  resilience, whose owners have already spoken on the record once and are
+  plausibly receptive to a thoughtful follow-up approach. **[VERIFY —
+  still open]** willingness to participate on camera, current farm-stand/
+  CSA operating status post-flood, and specific damage/recovery details
+  beyond what is already in public reporting — confirm directly with each
+  farm before any script or outreach commitment.
+
 ### Oxbow Farm & Conservation Center
 
-- Oxbow Farm & Conservation Center is understood, per general regional
-  knowledge, to be a nonprofit organization in the Snoqualmie Valley
-  (Carnation area) combining organic farming, land conservation, and
-  environmental education programming. **[VERIFY]** current legal
-  structure, specific programs, leadership, and exact location, directly
-  from the organization before any outreach or script reference.
-- This organization is a strong thematic and practical fit for this
+- **[CONFIRMED, via the organization's own site, oxbow.org]** Oxbow Farm &
+  Conservation Center is a 501(c)(3) nonprofit based near Carnation,
+  combining organic farming, land conservation, and environmental
+  education programming. Its current **Executive Director is Anne
+  Lowe**, who joined full-time as of **January 1** (year not separately
+  restated in the blog post beyond the "named this year" framing — pull
+  the exact year directly from Oxbow's own site immediately before any
+  outreach to confirm currency) following a national search; the prior
+  leadership transition was announced by **Judi Beck, President of
+  Oxbow's Board of Trustees**. Oxbow's current staff leadership also
+  includes a Director of Native Plants (Marinda Graham), Director of
+  Engagement (Melissa Husby), and Director of Agriculture (Anthony
+  Reyes), per Oxbow's own "Our Team" page.
+- This organization remains a strong thematic and practical fit for this
   film's "sustainable direction, deeper than commerce" framing — a
   working farm explicitly organized around conservation and education
-  rather than pure commercial dairy/agriculture scale, sitting in the same
-  watershed as the industrial-era Carnation Farms story. **[VERIFY]**
-  willingness to participate, specific staff/farmer interview subjects,
-  and filming logistics.
+  rather than pure commercial dairy/agriculture scale, sitting in the
+  same watershed as the industrial-era Carnation Farms story.
+  **[VERIFY — still open]** willingness to participate, specific
+  staff/farmer interview subjects beyond the confirmed leadership names
+  above, and filming logistics — contact Oxbow directly through its own
+  current public contact channel.
 
 ## Confidence tier B — named by the user, requires direct verification before any claim
 

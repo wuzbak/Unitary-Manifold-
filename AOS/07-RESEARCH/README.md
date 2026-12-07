@@ -9,36 +9,47 @@ treating anything inside as settled fact.
 
 ## Honesty note on how this expansion was compiled
 
-This archive's category structure and a first pass of content were
+This archive's category structure and a first full pass of content were
 compiled in a session where **live web research tools (`web_search`,
 general-domain `web_fetch`, and a dedicated research subagent) were
 non-functional** — DNS resolution was blocked for all non-GitHub domains,
-and the search tool itself errored at the tool-routing layer. This is the
-same condition the pre-existing `02-MUNICIPAL/research-brief-duvall-community.md`
-already documented and handled honestly (see its own header). Rather than
-fabricate citations or invent specifics to fill gaps, every document below
-is explicit about what is:
+and the search tool itself errored at the tool-routing layer. Rather than
+fabricate citations or invent specifics to fill gaps, every document from
+that pass was explicit about what is general-knowledge synthesis
+(marked **[VERIFY]**) versus explicitly not-yet-researched.
 
-- **General/background-knowledge synthesis** — things a well-informed
-  researcher would very likely confirm quickly from public sources
-  (named historical institutions, widely-documented dates and events),
-  presented here as a strong starting draft, marked **[VERIFY]** wherever
-  a specific number, date, name, or quote needs a live-source check
-  before it is used in the film, EPK, outreach letter, or any public
-  material.
-- **Explicitly NOT researched** — anything requiring direct, current,
-  hyper-local lookup (a specific small business's current status, a named
-  individual's direct participation, a specific current program name) is
-  left as an open placeholder with instructions for the next research pass,
-  rather than invented. This is deliberate: AxiomZero does not confabulate
-  truth, and a placeholder marked honestly is worth more than a fabricated
-  "fact."
+**Update, same production, later session: `web_search` is now
+functional** (confirmed by direct testing). A verification pass was run
+across the archive's highest-priority gaps — Snoqualmie Falls FERC
+license history, the Snoqualmie Tribe's federal recognition timeline,
+current city mayors, King County Flood Control District's current
+capital spending, Oxbow Farm's current leadership, and a previously
+unresearched major event (the December 2025 Snoqualmie Valley flood).
+Many `[VERIFY]` tags across `03-WATERSHED/`, `04-INDIGENOUS/`,
+`06-LOCAL-BUSINESSES-AND-ALIGNED-WORK/`, and
+`08-INVESTIGATIVE-DOSSIER/` have been upgraded to **[CONFIRMED]** with
+named, checkable sources (see those folders' own documents and
+`open-questions-and-verification-needed.md` items 21–26 for the current
+resolved/unresolved status of each).
+
+**`web_fetch` remains non-functional** for general domains (DNS
+resolution still fails for non-GitHub hosts) — meaning every citation
+added this pass is a **search-result-snippet confirmation from a named,
+checkable source**, not a full-primary-document read. This is a real and
+meaningful upgrade over the prior pass's pure general-knowledge drafting,
+but it is not the same as reading a full FERC order, Federal Register
+notice, or Ninth Circuit opinion end-to-end — treat "CONFIRMED" markers
+accordingly, and keep pursuing full-document access and direct
+institutional/Tribal confirmation before any public use.
 
 **Before this archive is used to write anything that will be shown to the
 Snoqualmie Tribe, the City of Duvall, the City of Carnation, the City of
-Snoqualmie, King County, or any named business, run a live web-research
-and/or direct-outreach verification pass and update every `[VERIFY]` tag
-to either CONFIRMED (with source) or CORRECTED.**
+Snoqualmie, King County, or any named business, run a direct-outreach
+verification pass and update every remaining `[VERIFY]` tag to either
+CONFIRMED (with source) or CORRECTED — and reconfirm every name already
+marked CONFIRMED directly with that person's or organization's own
+current channel, since officeholders and staff can change between this
+research pass and production.**
 
 ## Folder structure
 
