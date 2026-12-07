@@ -51,32 +51,52 @@ automatically co-equal to them.
 
 ## What the synthesis actually argues (a position, not a summary)
 
-Based on the research gathered so far (with the explicit caveat that major
-pieces — the Japanese American farming history above all — remain
-unverified), the pattern across categories is: **the valley's history is
-one of repeated extraction justified as progress, followed by much later,
-partial, hard-won efforts at repair that are still incomplete** — Tribal
-federal recognition regained in 1999 after a treaty violated in 1855;
-conservation land purchases in 2026 on ground industrially logged and
-farmed a century earlier; present-day sustainable-agriculture
-organizations operating in the shadow of a now largely-vanished industrial
-dairy brand. The film's honest throughline is not "nature heals" or
-"progress continues" — it is that **repair requires the same kind of
-sustained, specific effort that the original harm did, and that effort is
-still in progress, not finished**, which is also, not coincidentally, the
-same posture this production and AxiomZero's broader work takes toward its
-own unresolved physics and engineering questions (see
+Based on the research gathered so far — now substantially strengthened by
+a live verification pass (see `../README.md` and
+`../open-questions-and-verification-needed.md` items 21–28) — the pattern
+across categories is: **the valley's history is one of repeated
+extraction justified as progress, followed by much later, partial,
+hard-won efforts at repair that are still incomplete.** This is no longer
+an inference from general regional pattern-matching; it is now a confirmed,
+dated, single-location fact: the valley's **first industrial mill was
+built around 1872 at the mouth of Tokul Creek**, and the **same Tokul
+Creek area is the site of the Snoqualmie Tribe's modern-day (2026) land
+reacquisition** (see `logging-labor.md` and
+`../04-INDIGENOUS/research-brief-snoqualmie-tribe.md`) — extraction and
+repair, same named creek, 150 years apart, both now confirmed rather than
+assumed. The same shape repeats at the Falls (a confirmed FERC-litigated
+flow-diversion arrangement dating to 1898, still under active, numeric,
+legally-binding renegotiation as recently as 2013); in Tribal federal
+recognition (confirmed exact timeline: a treaty signed in 1855, federal
+recognition not finalized until October 6, 1999, after a direct Tulalip
+Tribe legal challenge); and in flood management (a confirmed record flood
+in December 2025 met by a confirmed, dollar-figured, already-underway
+public capital response, alongside a volunteer nonprofit's own gauge
+network built specifically because official monitoring left a gap). The
+film's honest throughline is not "nature heals" or "progress continues" —
+it is that **repair requires the same kind of sustained, specific effort
+that the original harm did, and that effort is still in progress, not
+finished**, which is also, not coincidentally, the same posture this
+production and AxiomZero's broader work takes toward its own unresolved
+physics and engineering questions (see
 `physics-concept-alignment-brief.md` for where that structural parallel is
 made explicit, without claiming it as proof of anything beyond itself).
 
 ## What remains to make this synthesis trustworthy
 
-This document is itself provisional until the unresolved verification
-items across the archive — above all the Japanese American farming
-history, the FERC relicensing specifics, and direct Tribal review of every
-claim touching the Tribe — are resolved. A synthesis built on unverified
-scaffolding is not yet the valley's voice; it is this production's current
-best honest draft of where that voice is likely to be found.
+Live verification substantially strengthened this synthesis's factual
+foundation this session (see items 21–26, 28 in
+`../open-questions-and-verification-needed.md`), but it remains
+provisional until the archive's remaining unresolved items — above all the
+Japanese American farming history (item 27, now a confirmed-absence
+result with two named, reachable institutions to contact directly rather
+than an unaddressed gap), and direct Tribal review of every claim touching
+the Tribe — are resolved. A synthesis this well-sourced is closer to the
+valley's voice than the prior draft, but "snippet-confirmed from a named
+source" (the honest limit imposed by `web_fetch` remaining unavailable)
+is still not the same as a full primary-document read or direct
+institutional confirmation — treat this document as a rigorous, current,
+well-cited draft, not a finished conclusion.
 
 ---
 AxiomZero Technologies & Consulting, SPC — UBI 606 239 876 — cpo@axiomzerospc.org

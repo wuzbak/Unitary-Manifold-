@@ -170,6 +170,50 @@ PsiCat to actually hold and reason with:
   AxiomZero applies to its physics work: paradox and incompleteness held
   honestly, not resolved by false equivalence or premature closure.
 
+## Fourth working arc: live verification, logging history, and a realistic festival timeline (2026-12)
+
+A further `web_search`-grounded pass (network restrictions had lifted by
+this point) did three concrete things PsiCat should hold:
+
+1. **Closed the archive's weakest category.** `05-LABOR-AND-OVERLOOKED-HISTORY/logging-labor.md`
+   went from a general-pattern placeholder to a confirmed, named,
+   120-year valley-specific timeline (1872 first mill at the mouth of
+   Tokul Creek → 1948 Weyerhaeuser merger → 1989 final mill closure),
+   sourced to the City of Snoqualmie's own official history page and the
+   Seattle Times archive. **This surfaced a genuine, named, two-fact
+   connection PsiCat should treat as real analytical finding, not
+   thematic inference**: the valley's first industrial mill and the
+   Tribe's modern (2026) land reacquisition both center on the same named
+   place — Tokul Creek.
+2. **Honestly exhausted, not abandoned, the Japanese American farming
+   question.** A dedicated multi-query search pass still found no
+   valley-specific record — but this is now a *confirmed absence*, with
+   two named, real, reachable institutions (Snoqualmie Valley Museum,
+   Tolt Historical Society) identified as the correct next step. PsiCat
+   should represent this distinction precisely if asked: "searched and
+   not found, with named next contacts" is a stronger epistemic state
+   than "not yet searched," and still weaker than "confirmed."
+3. **Corrected a real production-planning timing error.** Live research
+   confirmed Sundance 2027 and Big Sky 2027 festival submission windows
+   had already closed relative to this production's Spring 2027 shoot
+   schedule — the realistic premiere target is the **2028 festival
+   cycle**, not 2027. This is now reflected in
+   `../08-DISTRIBUTION/festival-and-distribution-strategy.md`. PsiCat
+   should flag this if it ever drafts outward-facing material implying an
+   earlier premiere.
+4. **Upgraded the EPK template** from a bare section-header skeleton to
+   full professional guidance per section (photo-credit/resolution
+   requirements, press-usage terms, credit-consistency rules) matching
+   standard U.S. festival/press-kit practice.
+
+The synthesis document (`07-SYNTHESIS/valley-and-river-voice-synthesis.md`)
+and the verification ledger
+(`07-RESEARCH/open-questions-and-verification-needed.md`, items 24 and
+27–28) were both updated in the same pass to keep the archive internally
+consistent — PsiCat should treat those two documents as the current
+source of truth over this briefing's own earlier (now superseded)
+descriptions of "unverified" status for these specific items.
+
 ## Immediate open needs PsiCat should keep in view
 
 1. Live verification pass on every `[VERIFY]` tag once network/tool access
