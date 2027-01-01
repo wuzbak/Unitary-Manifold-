@@ -7,6 +7,9 @@ This folder is the curated PsiCat editorial lane for outreach.
 - `Books/` — **59 individual, complete books**, one Markdown file per book:
   50 narrative rewrites and 9 original commissioned works.
 - `Articles/` — short-form narrative rewrites (tight, readable, precise)
+- [`Whitepapers/`](Whitepapers/README.md) — a separate, source-grounded set of
+  22 focused papers across seven categories; editorial self-checks are complete,
+  internal review is pending, and external peer review is not claimed.
 - `Releases/` — original commissioned explainers of corporate policy, separately
   indexed from the historical book/article rewrite counts.
 - `Archive/` — frozen, byte-for-byte source files from the individual assembly

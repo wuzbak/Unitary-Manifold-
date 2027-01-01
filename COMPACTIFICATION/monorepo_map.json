@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8878,
+  "file_count": 8905,
   "lanes": {
     "az_ip": 2697,
     "compactification": 9,
-    "other": 5756,
+    "other": 5783,
     "psicat_articles": 357,
     "psicat_books": 59
   },
@@ -29,7 +29,7 @@
     "4-IMPLICATIONS": 55,
     "5-GOVERNANCE": 146,
     "6-MONOGRAPH": 20,
-    "7-OUTREACH": 952,
+    "7-OUTREACH": 978,
     "8-SAFETY": 8,
     "9-INFRASTRUCTURE": 268,
     "AGENTS.md": 1,
@@ -92,7 +92,7 @@
     "data": 4,
     "demo.ipynb": 1,
     "docker-compose.yml": 1,
-    "docs": 102,
+    "docs": 103,
     "dvc.yaml": 1,
     "firebase.json": 1,
     "hf-spaces": 54,
@@ -27397,6 +27397,162 @@
       "lane": "other"
     },
     {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/01-speculative-physics/01-5d-foundation-and-claim-boundaries.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/01-speculative-physics/02-orbifold-photon-zero-mode.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/01-speculative-physics/03-action-derived-evolution-and-physical-time.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/01-speculative-physics/04-walker-pearson-field-equations-and-reduction.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/01-speculative-physics/05-standard-model-parameters-and-conditional-matching.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/01-speculative-physics/06-winding-topology-and-sector-selection.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/02-computer-science-and-applications/01-repository-navigation-and-computational-evidence.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/02-computer-science-and-applications/02-quantum-simulation-and-xdiag-bridge.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/02-computer-science-and-applications/03-external-platforms-and-publication-provenance.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/03-human-biology-and-consciousness/01-biological-models-and-epistemic-boundaries.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/03-human-biology-and-consciousness/02-malecns-connectome-evidence-bridge.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/04-systems-engineering/01-evidence-carrying-systems-and-execution.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/04-systems-engineering/02-execution-spine-artifacts-and-promotion.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/04-systems-engineering/03-axiomzero-ip-portfolio-and-evidence-boundaries.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/05-governance-and-justice/01-hils-governance-and-justice-models.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/05-governance-and-justice/02-social-models-justice-and-legitimacy.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/06-arts-and-humanities/01-coemergence-authorship-and-interpretation.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/06-arts-and-humanities/02-educational-whitepapers-and-source-grounding.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/07-cosmos-and-quantum/01-cosmology-quantum-claims-and-tests.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/07-cosmos-and-quantum/02-cosmological-predictions-and-falsifiers.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/07-cosmos-and-quantum/03-cosmic-birefringence-mechanisms-and-falsifiers.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/07-cosmos-and-quantum/04-geometric-twist-and-quantum-tunneling-hypothesis.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/COVERAGE_REGISTER.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/MASTER_COVERAGE_MAP.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/README.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "7-OUTREACH/A Z PsiCat Literature/Whitepapers/WHITEPAPER_TEMPLATE.md",
+      "top_level": "7-OUTREACH",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "7-OUTREACH/FROM_THE_FIXED_POINT_OPED.md",
       "top_level": "7-OUTREACH",
       "kind": "file",
@@ -37034,6 +37190,12 @@
     },
     {
       "path": "docs/LAB_CP_COLLABORATION_REQUEST_v11.12.md",
+      "top_level": "docs",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "docs/LEAN_PIPELINE.md",
       "top_level": "docs",
       "kind": "file",
       "lane": "other"
