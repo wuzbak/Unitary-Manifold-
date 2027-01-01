@@ -26,9 +26,37 @@ an Oracle score can be high while an independent obligation blocks execution.
 The scheduler has explicit producer/consumer dependencies. Grounding and recall
 can run concurrently; reasoning consumes their actual outputs. Failed
 prerequisites block descendants with `blocked_by`, rather than passing empty
-successes or stale arguments. Workers receive isolated copies of their declared
-inputs. At most five workers and 32 nodes are supported; there is no claim of
-hard cancellation of arbitrary Python workers.
+successes or stale arguments. A failure at any stage, including receipt
+recording, forces the overall query to HOLD and is reported in limitations.
+The worker states are `OK` (nonempty result), `EMPTY` (answered without a
+result), `DEGRADED` (explicit fallback with an explanation), `FAILED`, and
+`TIMEOUT`; `BLOCKED` is a separate scheduler outcome. An explicitly raised
+`TimeoutError` is reported as `TIMEOUT`; this does not provide a scheduler
+deadline or cancel a running worker. Degraded and failed prerequisites cannot
+pass as ordinary success. A consumer may explicitly accept an `EMPTY`
+prerequisite: memory recall is optional for repository retrieval, but an empty
+source retrieval holds. The query's `GROUNDED_RETRIEVAL` status describes
+repository retrieval only; `worst_stage_state` separately preserves the worst
+stage, including an empty recall. `carries_output` identifies a returned
+payload, not its truth or independent evidential value.
+
+The Python `worst_state`, `carried_evidence` and `is_standing` helpers use a
+documented conservative local contract; they do not establish parity with the
+separate webspace implementation. The webspace's dated
+[source export](https://axiomzerospc.org/machine-source.json), generated
+2026-12-28 at commit `97dafbb338600984f9c92e927abf31f6c0180244`, uses
+`carriedEvidence` for answered states including `empty`, and `isStanding` for
+capability statuses rather than worker outputs. Its severity ordering also
+differs. On 2027-01-01 the live `index-HVAFJrQS.js` asset (SHA-256
+`007fb8dd97a1de0851d3abf5f3e99d7504d87be93faec83ab569732af0eee351`)
+returned `agree`, confidence 1, and no claims for two worker-shaped empty
+receipts. That observation does not satisfy the all-empty insufficient-evidence
+criterion; it is not a deployed fix. An answered absence can itself be
+meaningful, so completeness and usable evidence need distinct treatment.
+
+Workers receive isolated copies of their
+declared inputs. At most five workers and 32 nodes are supported; there is no
+claim of hard cancellation of arbitrary Python workers.
 
 Ordinary queries are deterministic retrieval, **not LLM reasoning**. Seven-stage
 receipts disclose that provider, source hashes, dissent, unsupported claims and

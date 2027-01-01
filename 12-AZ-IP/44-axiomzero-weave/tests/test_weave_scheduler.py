@@ -5,7 +5,58 @@
 from threading import Barrier
 import pytest
 
-from az_weave.scheduler import Node, run_dag
+from az_weave.scheduler import Node, Output, carried_evidence, is_standing, run_dag, worst_state
+
+
+def test_state_summary_never_improves_on_a_component():
+    states = ("OK", "EMPTY", "DEGRADED", "BLOCKED", "FAILED", "TIMEOUT")
+    for index, state in enumerate(states):
+        assert worst_state([state, *states[:index]]) == state
+    with pytest.raises(ValueError):
+        worst_state([])
+    with pytest.raises(ValueError):
+        worst_state(["OK", "UNKNOWN"])
+    assert [state for state in states if carried_evidence(state)] == ["OK", "DEGRADED"]
+    assert [state for state in states if is_standing(state)] == ["OK"]
+
+
+def test_empty_result_blocks_unless_the_dependency_is_explicitly_optional():
+    outputs = run_dag([
+        Node("source", (), lambda _: []),
+        Node("required", ("source",), lambda _: pytest.fail("empty prerequisite")),
+        Node("optional", ("source",), lambda rows: len(rows["source"].value),
+             allow_empty=("source",)),
+    ])
+    assert outputs["source"].state == "EMPTY"
+    assert outputs["required"].state == "BLOCKED"
+    assert outputs["optional"].state == "OK"
+    assert outputs["optional"].value == 0
+    assert outputs["source"].as_dict()["carries_output"] is False
+
+
+def test_degraded_output_is_reported_but_does_not_unblock_a_consumer():
+    outputs = run_dag([
+        Node("source", (), lambda _: Output("DEGRADED", {"fallback": True}, error="fallback used")),
+        Node("consumer", ("source",), lambda _: pytest.fail("degraded prerequisite")),
+    ])
+    assert outputs["source"].state == "DEGRADED"
+    assert outputs["source"].as_dict()["carries_output"] is True
+    assert outputs["consumer"].state == "BLOCKED"
+
+
+@pytest.mark.parametrize("value", [
+    Output("OK", []),
+    Output("EMPTY", {"value": 1}),
+    Output("EMPTY", [], error="unavailable"),
+    Output("OK", {"value": 1}, error="unavailable"),
+    Output("DEGRADED", {"fallback": 1}),
+    Output("DEGRADED", {"fallback": 1}, error="   "),
+    Output("FAILED", error="worker cannot impersonate scheduler failure"),
+])
+def test_invalid_worker_state_fails_closed(value):
+    output = run_dag([Node("source", (), lambda _: value)])["source"]
+    assert output.state == "FAILED"
+    assert output.error
 
 
 def test_actual_producer_output_reaches_consumer():
@@ -37,6 +88,19 @@ def test_failed_prerequisite_blocks_descendants():
     assert "unavailable source" in outputs["source"].error
 
 
+def test_reported_timeout_is_distinct_and_blocks_descendants():
+    def timeout(_):
+        raise TimeoutError("source deadline exceeded")
+    outputs = run_dag([
+        Node("source", (), timeout),
+        Node("reason", ("source",), lambda _: pytest.fail("timed-out prerequisite")),
+    ])
+    assert outputs["source"].state == "TIMEOUT"
+    assert "deadline exceeded" in outputs["source"].error
+    assert outputs["reason"].state == "BLOCKED"
+    assert outputs["reason"].blocked_by == ("source",)
+
+
 def test_consumers_cannot_mutate_another_consumers_evidence():
     def mutate(rows):
         rows["a"].value["text"] = "injected"
@@ -51,6 +115,7 @@ def test_consumers_cannot_mutate_another_consumers_evidence():
     [Node("a", ("a",), lambda _: None)],
     [Node("a", ("b",), lambda _: None)],
     [Node("a", (), lambda _: None), Node("a", (), lambda _: None)],
+    [Node("a", (), lambda _: None, allow_empty=("missing",))],
 ])
 def test_bad_graph_rejected_before_workers(nodes):
     with pytest.raises(ValueError):

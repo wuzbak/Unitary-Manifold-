@@ -33,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     ablate_cmd = sub.add_parser("ablate", help="Run a matched-parameter synthetic positional ablation")
     ablate_cmd.add_argument("--steps", type=int, default=120)
     ablate_cmd.add_argument("--seed", type=int, default=0)
+    ablate_cmd.add_argument("--seq-len", type=int, default=12)
+    ablate_cmd.add_argument("--eval-seq-len", type=int)
     diagnose_cmd = sub.add_parser("diagnose", help="Report modular phase and bank-address aliases")
     diagnose_cmd.add_argument("--seq-len", type=int, default=80)
     diagnose_cmd.add_argument("--head-dim", type=int, default=8)
@@ -143,7 +145,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "ablate":
-        print(json.dumps(run_positional_ablation(steps=args.steps, seed=args.seed), indent=2))
+        try:
+            report = run_positional_ablation(
+                steps=args.steps, seed=args.seed, seq_len=args.seq_len, eval_seq_len=args.eval_seq_len
+            )
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(report, indent=2))
         print("Descriptive synthetic comparison only; not a real-corpus benchmark.")
         return 0
 
