@@ -20,7 +20,7 @@ from src.core.pillar1097_sprint_cp_three_lane_charter import SPRINT, VERSION, bu
 
 PILLAR_NUMBER: int = 1099
 PILLAR_GATE: str = 'LANE2_PYTHON_LEAN_TRANSLATION_AUDIT'
-PILLAR_STATUS: str = 'LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_COMPLETE'
+PILLAR_STATUS: str = 'LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_BLOCKED_NO_REAL_LEAN_RECEIPTS'
 NEXT_PILLAR_SLOT: int = 1100
 _ROOT = Path(__file__).resolve().parents[2]
 
@@ -81,7 +81,8 @@ def lane2_python_lean_translation_audit() -> Dict[str, Any]:
         lean_outcomes.append({
             'unit_id': unit_id,
             'result_class': _result_class_for_proof_class(str(row.get('epistemic_class') or '')),
-            'lean_check_passed': outcome_pass,
+            'lean_compiler_receipt': None,
+            'structural_translation_pass': outcome_pass,
             'returned_certificate_types': required_certificate_types if outcome_pass else [],
         })
         unit = {
@@ -152,7 +153,14 @@ def lane2_python_lean_translation_audit() -> Dict[str, Any]:
     master_outcome = 'MASTER_THEOREM_READY' if dependency_completeness else 'MASTER_THEOREM_BLOCKED_NOT_YET_DERIVABLE'
 
     truth_sync = _truth_surface_sync_status()
-    valid = bool(P1098_VALID) and bool(truth_sync.get('all_pass')) and len(units) >= 4
+    compiler_ready = int((ingestion.get('summary') or {}).get('ready_units') or 0) == len(units)
+    valid = (
+        bool(P1098_VALID)
+        and bool(truth_sync.get('all_pass'))
+        and len(units) >= 4
+        and all_pass
+        and compiler_ready
+    )
     return {
         'pillar': PILLAR_NUMBER,
         'gate': PILLAR_GATE,
@@ -167,7 +175,7 @@ def lane2_python_lean_translation_audit() -> Dict[str, Any]:
         },
         'translation_verdict_matrix': units,
         'compartmentalized_harvest': {
-            'promoted_units': harvested_units,
+            'structural_audit_pass_units': harvested_units,
             'blocked_units': [item['unit_id'] for item in blocker_certificates],
             'blocker_fallibility_certificates': blocker_certificates,
         },
@@ -178,6 +186,7 @@ def lane2_python_lean_translation_audit() -> Dict[str, Any]:
             ),
             'obligation_count': int((obligation_receipt.get('counts') or {}).get('obligation_count') or 0),
             'lean_outcome_summary': dict(ingestion.get('summary') or {}),
+            'real_compiler_receipt_required': True,
             'promotion_summary': {
                 'promotion_eligible_units': [
                     item['unit_id']
