@@ -184,6 +184,32 @@ def test_so_upper_limit_tension():
     res = route_so_dr1(r_measured=0.015, r_sigma=0.0, is_upper_limit=True)
     assert res["verdict"] == "UPPER_LIMIT_TENSION"
 
+@pytest.mark.parametrize("r,sigma,is_upper_limit", [
+    (0.025, 0.0, True), (0.015, 0.0, True),
+    (0.032, 0.006, False), (0.015, 0.005, False),
+    (0.008, 0.002, False), (0.008, 0.05, False),
+])
+def test_so_routes_are_hypothetical_not_observational_verdicts(r, sigma, is_upper_limit):
+    res = route_so_dr1(r, sigma, is_upper_limit=is_upper_limit)
+    assert res["scope"] == "HYPOTHETICAL_DRILL_ONLY"
+    assert res["observational_status"] == "NOT_ASSESSED"
+    assert "ACT DR6 HIGH_TENSION maintained" not in res["note"]
+    assert "Upper limits alone cannot rule out" not in res["action"]
+
+@pytest.mark.parametrize("kwargs", [
+    {"r_measured": float("nan"), "r_sigma": 0.01},
+    {"r_measured": 0.03, "r_sigma": float("inf")},
+    {"r_measured": 0.03, "r_sigma": 0.0},
+    {"r_measured": -0.01, "r_sigma": 0.0, "is_upper_limit": True},
+    {"r_measured": 0.03, "r_sigma": 0.01, "n_sigma_falsification": 0.0},
+])
+def test_so_rejects_invalid_drill_inputs(kwargs):
+    with pytest.raises(ValueError):
+        route_so_dr1(**kwargs)
+
+def test_so_accepts_negative_measurement_estimate():
+    assert route_so_dr1(-0.001, 0.01)["scope"] == "HYPOTHETICAL_DRILL_ONLY"
+
 def test_so_experiment_name():
     res = route_so_dr1(0.032, 0.006)
     assert "SIMONS_OBSERVATORY" in res["experiment"]
@@ -234,9 +260,11 @@ def test_run_full_drill_total_count():
     drill = run_full_drill()
     assert drill["summary"]["total_scenarios"] >= 13
 
-def test_run_full_drill_framework_standing():
+def test_run_full_drill_does_not_claim_current_framework_status():
     drill = run_full_drill()
-    assert drill["summary"]["framework_status_current"] == "STANDING"
+    assert drill["scope"] == "HYPOTHETICAL_DRILL_ONLY"
+    assert drill["summary"]["framework_status_current"] == "NOT_ASSESSED"
+    assert drill["summary"]["all_routes_non_overlapping"] is None
 
 def test_run_full_drill_desi_consistent_scenario():
     drill = run_full_drill()
@@ -326,13 +354,13 @@ def test_readiness_audit_status():
 def test_readiness_audit_provenance_receipt():
     audit = readiness_audit_v2027()
     prov = audit["provenance_receipt"]
-    assert prov["all_13_scenarios_passed"] is True
+    assert prov["all_13_scenarios_passed"] is None
     assert prov["all_routing_idempotent"] is True
     assert prov["update_chains_documented"] is True
 
-def test_readiness_audit_framework_standing():
+def test_readiness_audit_does_not_claim_current_framework_status():
     audit = readiness_audit_v2027()
-    assert audit["provenance_receipt"]["framework_currently_standing"] == "STANDING"
+    assert audit["provenance_receipt"]["framework_currently_standing"] == "NOT_ASSESSED"
 
 def test_readiness_audit_three_experiments():
     audit = readiness_audit_v2027()
@@ -361,9 +389,9 @@ def test_pillar308_report_scenario_count():
     rpt = pillar308_report()
     assert rpt["scenario_count"] >= 13
 
-def test_pillar308_report_framework_standing():
+def test_pillar308_report_does_not_claim_current_framework_status():
     rpt = pillar308_report()
-    assert rpt["framework_status"] == "STANDING"
+    assert rpt["framework_status"] == "NOT_ASSESSED"
 
 def test_pillar308_report_what_it_does_nonempty():
     rpt = pillar308_report()

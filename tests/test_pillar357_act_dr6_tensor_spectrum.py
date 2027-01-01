@@ -40,7 +40,7 @@ class TestModuleConstants:
         assert PILLAR_NUMBER == 357
 
     def test_pillar_status(self):
-        assert PILLAR_STATUS == "HIGH_TENSION_IRREDUCIBLE"
+        assert PILLAR_STATUS == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_adjacency_label(self):
         assert ADJACENCY_TRACK_LABEL == "HARDGATE_ADJACENT"
@@ -63,11 +63,11 @@ class TestModuleConstants:
     def test_k_pivot(self):
         assert abs(K_PIVOT_MPC - 0.05) < 1e-10
 
-    def test_act_dr6_bound(self):
-        assert R_ACT_DR6_95CL < R_UM  # tension exists
+    def test_historical_act_scenario(self):
+        assert R_ACT_DR6_95CL == 0.016
 
-    def test_bicep_bound_consistent(self):
-        assert R_UM < R_BICEP_95CL  # UM is within BICEP bound
+    def test_bicep_comparator(self):
+        assert R_BICEP_95CL == 0.036
 
     def test_so_sigma_small(self):
         assert R_SO_SIGMA_5YR < 0.01
@@ -169,6 +169,11 @@ class TestRAtScale:
         for k in [0.001, 0.01, 0.05, 0.1, 0.2]:
             assert r_at_scale(k) > 0
 
+    @pytest.mark.parametrize("scale", [0.0, -0.01, float("nan")])
+    def test_invalid_scale_rejected(self, scale):
+        with pytest.raises(ValueError):
+            r_at_scale(scale)
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 class TestREff:
@@ -190,36 +195,51 @@ class TestREff:
     def test_r_eff_positive(self):
         assert r_eff_for_experiment(0.001, 0.2) > 0
 
+    @pytest.mark.parametrize("n_pts", [2, 3, 200])
+    def test_uniform_log_average_matches_power_law_midpoint(self, n_pts):
+        actual = r_eff_for_experiment(0.001, 0.2, n_pts=n_pts)
+        assert actual == pytest.approx(r_at_scale(math.sqrt(0.001 * 0.2)), rel=1e-12)
+
+    @pytest.mark.parametrize("kwargs", [
+        {"k_min": 0.0, "k_max": 0.2},
+        {"k_min": 0.2, "k_max": 0.1},
+        {"k_min": 0.001, "k_max": 0.2, "n_pts": 1},
+        {"k_min": 0.001, "k_max": 0.2, "r_pivot": 0.0},
+    ])
+    def test_r_eff_rejects_invalid_scenario(self, kwargs):
+        with pytest.raises(ValueError):
+            r_eff_for_experiment(**kwargs)
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 class TestActVsBicepTension:
-    def test_act_tension_exists(self):
+    def test_act_tension_not_established(self):
         result = act_vs_bicep_tension_sigma()
-        assert result["tension_act_sigma"] > 0
+        assert result["tension_act_sigma"] is None
 
     def test_bicep_consistent(self):
         result = act_vs_bicep_tension_sigma()
-        # UM r = 0.0315 < BICEP r_95cl = 0.036, so no tension with BICEP
-        assert result["tension_bicep_sigma"] == 0.0
+        assert result["tension_bicep_sigma"] is None
 
     def test_act_status_high_tension(self):
         result = act_vs_bicep_tension_sigma()
-        # ACT tension ~1.9-2σ — classified as TENSION or HIGH_TENSION
-        assert result["status_act"] in ("TENSION", "HIGH_TENSION")
+        assert result["status_act"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_bicep_status_consistent(self):
         result = act_vs_bicep_tension_sigma()
-        assert result["status_bicep"] == "CONSISTENT"
+        assert result["status_bicep"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_sigma_act_positive(self):
         result = act_vs_bicep_tension_sigma()
-        assert result["sigma_act_approx"] > 0
+        assert result["sigma_act_approx"] is None
 
     def test_keys_present(self):
         result = act_vs_bicep_tension_sigma()
         for key in ["r_um", "r_act_dr6_95cl", "r_bicep_95cl",
                     "tension_act_sigma", "tension_bicep_sigma"]:
             assert key in result
+        assert result["r_act_dr6_95cl"] is None
+        assert result["scenario_act_target"] == 0.016
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -243,11 +263,13 @@ class TestScaleDependenceAnalysis:
 
     def test_scale_dep_cannot_resolve(self):
         result = scale_dependence_analysis()
-        assert result["can_scale_dependence_resolve_tension"] is False
+        assert result["can_scale_dependence_resolve_tension"] is None
+        assert result["required_r_ratio_to_resolve"] is None
+        assert result["scope"] == "ASSUMED_POWER_LAW_SCENARIO_ONLY"
 
     def test_verdict_irreducible(self):
         result = scale_dependence_analysis()
-        assert "NEGLIGIBLE" in result["verdict"]
+        assert "not an instrument-response or observational comparison" in result["verdict"]
 
     def test_r_eff_positive(self):
         result = scale_dependence_analysis()
@@ -265,64 +287,64 @@ class TestScaleDependenceAnalysis:
 class TestSOResolutionForecast:
     def test_detection_snr_high(self):
         result = so_resolution_forecast()
-        # 10σ detection expected
         assert result["detection_snr_if_correct"] > 8.0
+        assert result["scope"] == "HISTORICAL_SCENARIO_ONLY"
 
     def test_routing_keys(self):
         result = so_resolution_forecast()
-        assert "routing" in result
-        routing = result["routing"]
-        assert "r_meas_ge_020_at_2sigma" in routing
-        assert "r_meas_lt_010_at_3sigma" in routing
-
-    def test_falsification_verdict_in_routing(self):
-        result = so_resolution_forecast()
-        assert "FALSIFIED" in result["routing"]["r_meas_lt_010_at_3sigma"]
-
-    def test_confirmation_verdict_in_routing(self):
-        result = so_resolution_forecast()
-        assert "CONSISTENT" in result["routing"]["r_meas_ge_020_at_2sigma"]
+        assert result["routing"] == "BLOCKED_PENDING_INDEPENDENT_COMPARISON"
 
     def test_so_date(self):
         result = so_resolution_forecast()
-        assert "2027" in result["so_date"]
+        assert result["so_date"] is None
+
+    def test_invalid_sigma_rejected(self):
+        with pytest.raises(ValueError):
+            so_resolution_forecast(r_so_sigma=0)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 class TestActDr6Routing:
     def test_pending_when_no_measurement(self):
         result = act_dr6_routing()
-        assert result["status"] == "PENDING_SO_DR1"
+        assert result["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_label_high_tension(self):
         result = act_dr6_routing()
-        assert "HIGH_TENSION" in result["label"]
+        assert result["label"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_tension_sigma_set(self):
         result = act_dr6_routing()
-        assert result["current_tension_sigma"] > 0
+        assert result["current_tension_sigma"] is None
 
     def test_consistent_verdict_high_r(self):
         result = act_dr6_routing(r_measured=0.030, r_sigma=0.003)
-        assert result["verdict"] == "CONSISTENT"
+        assert result["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_tension_verdict_mid_r(self):
         result = act_dr6_routing(r_measured=0.015, r_sigma=0.003)
-        assert result["verdict"] == "HIGH_TENSION"
+        assert result["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_falsified_verdict_low_r(self):
         result = act_dr6_routing(r_measured=0.005, r_sigma=0.003)
-        assert result["verdict"] == "FALSIFIED"
+        assert result["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_falsified_action_string(self):
         result = act_dr6_routing(r_measured=0.005, r_sigma=0.003)
-        assert "FALSIFIED" in result["action"]
-        assert "CLAIM_MASTER_BOARD" in result["action"]
+        assert "before any claim update" in result["action"]
 
     def test_tension_sigma_computed_correctly(self):
         result = act_dr6_routing(r_measured=0.020, r_sigma=0.003)
-        expected_tension = abs(0.020 - R_UM) / 0.003
-        assert abs(result["tension_sigma"] - expected_tension) < 1e-10
+        assert result["tension_sigma"] is None
+
+    @pytest.mark.parametrize("kwargs", [
+        {"r_measured": 0.02}, {"r_sigma": 0.003},
+        {"r_measured": float("nan"), "r_sigma": 0.003},
+        {"r_measured": 0.02, "r_sigma": 0},
+    ])
+    def test_invalid_routing_input(self, kwargs):
+        with pytest.raises(ValueError):
+            act_dr6_routing(**kwargs)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -352,12 +374,12 @@ class TestPillar357Summary:
     def test_status_present(self):
         result = pillar357_summary()
         assert "status" in result
-        assert "HIGH_TENSION" in result["status"]
+        assert result["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_key_conclusion_present(self):
         result = pillar357_summary()
         assert "key_conclusion" in result
-        assert "IRREDUCIBLE" in result["key_conclusion"]
+        assert "not an observational comparison" in result["key_conclusion"]
 
     def test_all_sections_present(self):
         result = pillar357_summary()

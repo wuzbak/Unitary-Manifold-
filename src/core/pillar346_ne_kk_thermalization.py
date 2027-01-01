@@ -466,7 +466,7 @@ def planck_ns_consistency_check(
 
     The slow-roll prediction:
         n_s = 1 − 2/N_e   (approximate, Starobinsky-like at large φ₀_eff)
-        r = 8 c_s² / N_e  (braided)
+        r = 8 c_s / N_e  (conditional braided scenario)
 
     Parameters
     ----------
@@ -491,8 +491,6 @@ def planck_ns_consistency_check(
 
     # Braided r:
     c_s = 12.0 / 37.0
-    r_bare = 8.0 * c_s**2 / N_e   # Wait, this is wrong. r_bare ~ 8/N_e * ε
-    # Actually for slow-roll: r_bare = 16ε and ε = 1/(2N_e) → r_bare = 8/N_e
     r_bare = 8.0 / N_e
     r_braided = r_bare * c_s
 
@@ -511,13 +509,14 @@ def planck_ns_consistency_check(
         "consistent_1sigma": tension_sigma < 1.0,
         "r_bare": r_bare,
         "r_braided": r_braided,
-        "r_act_dr6_limit": 0.016,
-        "r_tension": r_braided > 0.016,
+        "r_act_dr6_limit": None,
+        "r_tension": None,
+        "r_comparison_status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
         "verdict": (
             f"n_s = {n_s_standard:.4f} at N_e={N_e:.1f}: "
             f"{tension_sigma:.2f}σ from Planck. "
-            f"r_braided = {r_braided:.4f} "
-            f"({'> ACT limit' if r_braided > 0.016 else '< ACT limit'})."
+            f"Conditional r_braided = {r_braided:.4f}; "
+            "tensor observational comparison is unverified."
         ),
     }
 

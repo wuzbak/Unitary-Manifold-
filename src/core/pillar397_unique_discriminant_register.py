@@ -1,37 +1,12 @@
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
-Pillar 397 — Unique Discriminant Completeness Register
-Epistemological Deep Audit — v12.9
+Pillar 397 — Historical Discriminant Register.
 
-For each of the 28 DERIVED parameters in the canonical claim set (P1–P28 in
-CLAIM_MASTER_BOARD.md and GATEKEEPER_SUMMARY.md), this module:
-
-1. Tags the prediction as one of three discriminant classes:
-   - UNIQUELY_DISCRIMINATING: no known alternative framework predicts the same
-     numerical value from the same underlying geometric structure.
-   - SHARED_WITH_ALTERNATIVES: other frameworks also predict this or are
-     compatible with this value (e.g. standard ΛCDM is consistent with H₀~67
-     from any inflationary model).
-   - CONSISTENCY_ONLY: the value is consistent with observation and could
-     easily have been matched post-hoc by many frameworks (e.g. N_gen=3 is
-     consistent with SM but not uniquely implied by UM alone given that other
-     orbifold models can also give 3 generations).
-
-2. Computes the discriminant power metric: the fraction of the 28-parameter
-   space that is UNIQUELY_DISCRIMINATING.
-
-3. Produces the formal discriminant signature — the set of predictions that no
-   other known framework reproduces from a single geometric origin with zero
-   free parameters.
-
-This register is publication-readiness infrastructure: it answers the
-standard referee question "what does this framework uniquely predict that
-others do not?"
-
-Epistemic status: EPISTEMOLOGICAL_INFRASTRUCTURE — the discriminant
-classifications are honest assessments of uniqueness; they make no new
-physics claims beyond what is already in the canonical claim set.
+The register contains historical, unaudited classification labels. Their
+counts do not establish uniqueness, derivation, parameter independence, or
+observational consistency. P2's ACT attribution and physical comparison are
+unverified; source and foundation reassessment remain open.
 
 Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis:
@@ -53,6 +28,7 @@ class DiscriminantClass(str, Enum):
     UNIQUELY_DISCRIMINATING   = "UNIQUELY_DISCRIMINATING"
     SHARED_WITH_ALTERNATIVES  = "SHARED_WITH_ALTERNATIVES"
     CONSISTENCY_ONLY          = "CONSISTENCY_ONLY"
+    NOT_ASSESSED              = "NOT_ASSESSED"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -70,7 +46,7 @@ class PredictionRecord:
     discriminant_class: DiscriminantClass
     uniqueness_argument: str               # Why it is / is not unique
     alternatives: List[str]                # Other frameworks compatible with value
-    free_parameters_used: int              # 0 = purely geometric prediction
+    free_parameters_used: Optional[int]    # None = not assessed
     citation: str
 
 
@@ -102,20 +78,17 @@ DISCRIMINANT_REGISTER: List[PredictionRecord] = [
     PredictionRecord(
         label="P2", name="Tensor-to-scalar ratio r",
         um_prediction="0.0315",
-        pdg_or_observed="< 0.036 (BICEP/Keck 2022); r < 0.016 (ACT DR6, HIGH_TENSION)",
-        residual="consistent with BICEP/Keck; HIGH_TENSION with ACT DR6",
-        discriminant_class=DiscriminantClass.UNIQUELY_DISCRIMINATING,
+        pdg_or_observed="BK XIII: r_0.05 < 0.036 (95% CL); pivot and likelihood matching unaudited",
+        residual="OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        discriminant_class=DiscriminantClass.NOT_ASSESSED,
         uniqueness_argument=(
-            "r_braided = r_bare × c_s = (96/φ₀_eff²) × (12/37) = 0.0315. "
-            "Both r_bare and c_s are fixed by n_w=5 and the (5,7) braid — no "
-            "free parameters.  The specific value 0.0315 within the Planck window "
-            "is not shared by standard single-field inflation at the same nₛ. "
-            "Consistency tensor index n_T = −r/8 = −0.00394 provides a joint "
-            "(nₛ, r, n_T) discriminant.  ACT DR6 HIGH_TENSION (r<0.016 at 95% CL) "
-            "is an active tension; architecture limit certified (Pillar 396)."
+            "The implementation returns approximately 0.0315 for declared braid "
+            "inputs. Physical derivation, uniqueness, model selection, pivot and "
+            "likelihood matching remain open. The historical ACT 0.016 attribution "
+            "is unsupported and does not establish an architecture limit."
         ),
         alternatives=["Starobinsky (~0.004, different nₛ-r trajectory)", "α-attractor models"],
-        free_parameters_used=0,
+        free_parameters_used=None,
         citation="src/core/braided_winding.py; Pillar 97-B; Pillar 396",
     ),
     PredictionRecord(
@@ -554,6 +527,7 @@ def discriminant_power() -> Dict[str, object]:
     unique = [r for r in DISCRIMINANT_REGISTER if r.discriminant_class == DiscriminantClass.UNIQUELY_DISCRIMINATING]
     shared = [r for r in DISCRIMINANT_REGISTER if r.discriminant_class == DiscriminantClass.SHARED_WITH_ALTERNATIVES]
     consistency = [r for r in DISCRIMINANT_REGISTER if r.discriminant_class == DiscriminantClass.CONSISTENCY_ONLY]
+    not_assessed = [r for r in DISCRIMINANT_REGISTER if r.discriminant_class == DiscriminantClass.NOT_ASSESSED]
     zero_fp_unique = [r for r in unique if r.free_parameters_used == 0]
 
     return {
@@ -561,6 +535,8 @@ def discriminant_power() -> Dict[str, object]:
         "uniquely_discriminating_count": len(unique),
         "shared_with_alternatives_count": len(shared),
         "consistency_only_count": len(consistency),
+        "not_assessed_count": len(not_assessed),
+        "scope": "HISTORICAL_UNAUDITED_LABEL_COUNTS_NOT_PROOF_OF_DISCRIMINANT_POWER",
         "discriminant_power_fraction": len(unique) / max(total, 1),
         "discriminant_power_pct": f"{len(unique) / max(total, 1) * 100:.1f}%",
         "zero_free_param_unique_count": len(zero_fp_unique),
@@ -574,10 +550,7 @@ def discriminant_power() -> Dict[str, object]:
 
 def unique_discriminant_signature() -> Dict[str, object]:
     """
-    Return the formal unique discriminant signature: the set of predictions
-    that no other known framework reproduces from a single geometric origin.
-
-    This is the primary scientific claim for any external publication.
+    Return historical labels, not a verified unique discriminant signature.
     """
     unique_zero_fp = [
         r for r in DISCRIMINANT_REGISTER
@@ -586,13 +559,10 @@ def unique_discriminant_signature() -> Dict[str, object]:
     ]
 
     signature_statement = (
-        "The Unitary Manifold's unique discriminant signature is the joint "
-        "prediction of the following {n} observables from a single topological "
-        "origin (n_w=5, k_CS=74) with ZERO free parameters: {labels}.  "
-        "No other known framework reproduces all of these from a single "
-        "geometric mechanism without independent free parameter inputs for each.  "
-        "The primary falsifier is the birefringence prediction β∈{{0.273°,0.331°}} "
-        "with a forbidden gap at [0.29°,0.31°] — testable by LiteBIRD ~2032."
+        "Historical register labels describe {n} purported unique, zero-parameter "
+        "predictions: {labels}. These labels do not establish derivation, "
+        "uniqueness, or parameter independence. The LiteBIRD birefringence "
+        "falsifier remains beta outside [0.22°,0.38°] or in [0.29°,0.31°]."
     ).format(
         n=len(unique_zero_fp),
         labels=", ".join(f"{r.label} ({r.name})" for r in unique_zero_fp),
@@ -606,8 +576,9 @@ def unique_discriminant_signature() -> Dict[str, object]:
             for r in unique_zero_fp
         ],
         "signature_statement": signature_statement,
-        "primary_falsifier": "β∈{0.273°,0.331°} — LiteBIRD ~2032",
-        "active_tension_predictions": ["P2 (r=0.0315, ACT DR6)", "P24 (wₐ=0, DESI DR2)"],
+        "scope": "HISTORICAL_UNAUDITED_LABELS",
+        "primary_falsifier": "LiteBIRD beta outside [0.22°,0.38°] or in [0.29°,0.31°] falsifies braided winding",
+        "active_tension_predictions": ["P24 (wₐ=0, DESI DR2)"],
     }
 
 
@@ -624,6 +595,7 @@ def discriminant_register_report() -> Dict[str, object]:
         "UNIQUELY_DISCRIMINATING": [],
         "SHARED_WITH_ALTERNATIVES": [],
         "CONSISTENCY_ONLY": [],
+        "NOT_ASSESSED": [],
     }
     for r in DISCRIMINANT_REGISTER:
         by_class[r.discriminant_class.value].append(f"{r.label}: {r.name}")
@@ -657,10 +629,12 @@ def pillar_397_status() -> Dict[str, str]:
         "pillar": "397",
         "name": "Unique Discriminant Completeness Register",
         "status": "EPISTEMOLOGICAL_INFRASTRUCTURE",
+        "scope": "HISTORICAL_UNAUDITED_LABELS",
         "total_predictions": str(power["total_predictions"]),
         "uniquely_discriminating": str(power["uniquely_discriminating_count"]),
         "shared": str(power["shared_with_alternatives_count"]),
         "consistency_only": str(power["consistency_only_count"]),
+        "not_assessed": str(power["not_assessed_count"]),
         "discriminant_power_pct": str(power["discriminant_power_pct"]),
         "zero_fp_unique": str(power["zero_free_param_unique_count"]),
         "signature_count": str(signature["signature_prediction_count"]),

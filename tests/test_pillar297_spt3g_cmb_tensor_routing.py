@@ -68,9 +68,9 @@ def test_spt3g_r_upper():
     assert abs(SPT3G_R_UPPER_95 - 0.036) < 1e-6
 
 
-def test_act_dr6_r_tighter_than_spt3g():
-    # ACT DR6 is more constraining than SPT-3G alone
-    assert ACT_DR6_R_UPPER_95 < SPT3G_R_UPPER_95
+def test_legacy_act_number_is_not_returned_as_an_observed_limit():
+    assert ACT_DR6_R_UPPER_95 == 0.016
+    assert spt3g_r_verdict()["act_dr6_r_upper_95"] is None
 
 
 def test_p2_falsifier_threshold():
@@ -162,34 +162,35 @@ def test_r_verdict_keys():
         assert key in v, f"Missing key: {key}"
 
 
-def test_r_verdict_spt3g_consistent():
+def test_r_verdict_spt3g_unverified():
     v = spt3g_r_verdict()
-    assert v["verdict_spt3g"] == "CONSISTENT"
+    assert v["verdict_spt3g"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["spt3g_r_upper_95"] is None
 
 
-def test_r_verdict_act_dr6_tension():
+def test_r_verdict_act_dr6_unverified():
     v = spt3g_r_verdict()
-    assert v["verdict_act_dr6"] == "HIGH_TENSION"
+    assert v["verdict_act_dr6"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
-def test_r_p2_not_triggered():
+def test_r_p2_not_assessed():
     v = spt3g_r_verdict()
-    assert v["p2_falsifier_triggered"] is False
+    assert v["p2_falsifier_triggered"] is None
 
 
-def test_r_spt3g_consistent_boolean():
+def test_r_spt3g_consistency_not_assessed():
     v = spt3g_r_verdict()
-    assert v["spt3g_consistent"] is True
+    assert v["spt3g_consistent"] is None
 
 
-def test_r_act_not_consistent():
+def test_r_act_consistency_not_assessed():
     v = spt3g_r_verdict()
-    assert v["act_dr6_consistent"] is False
+    assert v["act_dr6_consistent"] is None
 
 
 def test_r_combined_network_label():
     v = spt3g_r_verdict()
-    assert "HIGH_TENSION" in v["combined_network_verdict"]
+    assert v["combined_network_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
 # ── ground_based_cmb_network_summary ────────────────────────────────────────
@@ -212,18 +213,27 @@ def test_network_planck_entry():
     assert planck[0]["ns_verdict"] == "CONSISTENT"
 
 
-def test_network_spt3g_consistent():
+def test_network_spt3g_unverified():
     n = ground_based_cmb_network_summary()
     spt = [inst for inst in n if "SPT" in inst["instrument"]]
     assert len(spt) == 1
-    assert spt[0]["r_verdict"] == "CONSISTENT"
+    assert spt[0]["r_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert spt[0]["r_limit"] is None
 
 
-def test_network_act_high_tension():
+def test_network_act_unverified():
     n = ground_based_cmb_network_summary()
     act = [inst for inst in n if "ACT" in inst["instrument"]]
     assert len(act) == 1
-    assert act[0]["r_verdict"] == "HIGH_TENSION"
+    assert act[0]["r_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert act[0]["r_limit"] is None
+
+
+def test_network_bk_bound_is_not_a_model_verdict():
+    bk = next(inst for inst in ground_based_cmb_network_summary() if "BICEP" in inst["instrument"])
+    assert bk["r_limit"] == 0.036
+    assert bk["r_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert "2110.00483" in bk["note"]
 
 
 def test_network_cmbs4_pending():
@@ -259,6 +269,7 @@ def test_preregistration_keys():
 def test_preregistration_version():
     p = joint_actdr6_spt3g_preregistration()
     assert p["preregistration_version"] == "v11.10"
+    assert p["preregistration_status"] == "HISTORICAL_UNVERIFIED"
 
 
 def test_preregistration_routing_rules_complete():
@@ -272,7 +283,7 @@ def test_preregistration_falsified_rule_has_action():
     p = joint_actdr6_spt3g_preregistration()
     falsified = p["routing_rules"]["FALSIFIED"]
     assert "action" in falsified
-    assert "CLAIM_MASTER_BOARD" in falsified["action"]
+    assert "no observational action authorized" in falsified["action"]
 
 
 # ── spt3g_routing_report ─────────────────────────────────────────────────────
@@ -291,32 +302,31 @@ def test_report_pillar():
     assert r["pillar"] == 297
 
 
-def test_report_summary_p2_not_triggered():
+def test_report_summary_p2_not_assessed():
     r = spt3g_routing_report()
-    assert r["summary"]["p2_falsifier_triggered"] is False
+    assert r["summary"]["p2_falsifier_triggered"] is None
 
 
 def test_report_summary_decisive_experiment():
     r = spt3g_routing_report()
-    assert "CMB-S4" in r["summary"]["decisive_experiment"]
+    assert r["summary"]["decisive_experiment"] == "UNDETERMINED"
+    assert "CMB-S4" in r["summary"]["future_experiment"]
 
 
 def test_report_summary_consistent_count():
     r = spt3g_routing_report()
-    # At least Planck BK and SPT-3G give r CONSISTENT (= 2 instruments)
-    # Note: Planck doesn't test r, BK/BICEP does, SPT-3G does → 2 r CONSISTENT
-    assert r["summary"]["r_consistent"] >= 2
+    assert r["summary"]["r_consistent"] == 0
+    assert r["summary"]["r_unverified"] == 3
 
 
 def test_report_summary_tension_count():
     r = spt3g_routing_report()
-    # ACT DR6 alone gives HIGH_TENSION
-    assert r["summary"]["r_tension"] >= 1
+    assert r["summary"]["r_tension"] == 0
 
 
 def test_report_status():
     r = spt3g_routing_report()
-    assert "COMPLETE" in r["status"]
+    assert r["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
 def test_report_label():

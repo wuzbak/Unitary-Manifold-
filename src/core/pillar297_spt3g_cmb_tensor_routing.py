@@ -1,61 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
-"""Pillar 297 — SPT-3G CMB Tensor-to-Scalar Ratio Routing.
+"""Pillar 297 — historical CMB network routing (adjacent track).
 
-🔵 ADJACENT TRACK — NON_HARDGATE_ADJACENT
-
-The South Pole Telescope third-generation instrument (SPT-3G) provides an
-independent ground-based CMB power spectrum that complements the Atacama
-Cosmology Telescope Data Release 6 (ACT DR6, Pillar 292).  This module
-formally routes the SPT-3G 2022 published constraints against the UM
-prediction r = 0.0315, completing the ground-based CMB network picture.
-
-SPT-3G observational context
-------------------------------
-  SPT-3G 2022 (Dutcher et al. 2021, arXiv:2109.11953; Balkenhol et al. 2023,
-  arXiv:2212.05642):
-    - TT+TE+EE power spectra from 400 deg² deep-field survey
-    - n_s (SPT-3G alone):               0.9707 ± 0.0060  (preliminary)
-    - n_s (SPT-3G + Planck):            0.9657 ± 0.0040
-    - r (SPT-3G + BICEP/Keck 95% CL):  < 0.036
-
-  The SPT-3G r constraint is consistent with BICEP/Keck (< 0.036) but
-  does not yet reach the ACT DR6 level (< 0.016).  A joint
-  ACT+SPT-3G+Planck analysis is in preparation (expected ~2026–2027).
-
-UM predictions vs. SPT-3G
----------------------------
-  n_s = 0.9635 (DERIVED, P1): (0.9657 − 0.9635)/0.0040 = 0.55σ → CONSISTENT
-  r   = 0.0315 (DERIVED, P2): 0.0315 < 0.036 (95% CL)  → CONSISTENT
-
-Status: CONSISTENT with SPT-3G 2022 — this is the second ground-based
-CMB instrument to independently confirm CONSISTENT status on n_s and
-a CONSISTENT (non-excluded) status on r.
-
-Ground-based CMB network summary (v11.10)
-------------------------------------------
-  Instrument         | n_s verdict | r verdict         | Notes
-  -------------------|-------------|-------------------|------------------
-  Planck 2018        | CONSISTENT  | CONSISTENT        | Primary reference
-  BICEP/Keck 2022    | —           | CONSISTENT        | r<0.036 bound
-  ACT DR6 2024       | CONSISTENT  | HIGH_TENSION      | r<0.016 (2× above UM)
-  SPT-3G 2022        | CONSISTENT  | CONSISTENT        | r<0.036, n_s 0.55σ
-  Simons Observatory | PENDING     | PENDING (DR1 ~27) | σ_r~0.003 projected
-  CMB-S4             | PENDING     | PENDING (~2030)   | σ_r~0.001 projected
-
-The ACT DR6 HIGH_TENSION (r<0.016) is the only non-CONSISTENT instrument.
-SPT-3G independently confirms CONSISTENT at the r<0.036 level.
-CMB-S4 will be decisive.
-
-Preregistered routing rules for the joint ACT+SPT-3G analysis
---------------------------------------------------------------
-When the joint ACT+SPT-3G+Planck analysis is published (expected ~2026–2027):
-  r_joint ≥ 0.020:        CONSISTENT (UM within measurement band)
-  0.010 ≤ r_joint < 0.020: TENSION_MAINTAINED (same as ACT-alone)
-  r_joint < 0.010 at ≥3σ: FALSIFIED (P2 falsifier triggered)
-
-These routing thresholds are locked at preregistration and must not
-be adjusted post-hoc.
+The ACT r < 0.016 attribution and the claimed independent SPT-3G r < 0.036
+bound have not been established by a source audit. BICEP/Keck XIII reports
+r_0.05 < 0.036 at 95% CL (arXiv:2110.00483); compatibility with the model's
+pivot and likelihood remains unaudited. The historical numerical routing
+rules are not verified preregistration or an empirical falsification rule.
+The n_s comparisons are retained as historical inputs, not audited here.
 """
 from __future__ import annotations
 
@@ -92,20 +44,20 @@ PILLAR_TITLE: str = "SPT-3G CMB Tensor-to-Scalar Ratio Routing"
 OPERATIONAL_MODULE: bool = True
 OPERATIONAL_MODULE_CATEGORY: str = "OBSERVATIONAL_ROUTING_EXERCISE"
 
-# UM hardgated predictions (DERIVED, no free parameters)
-UM_R_HARDGATED: float = 0.0315   # P2 DERIVED
-UM_NS_HARDGATED: float = 0.9635  # P1 DERIVED
+# Historical nominal inputs; names retained for compatibility.
+UM_R_HARDGATED: float = 0.0315
+UM_NS_HARDGATED: float = 0.9635
 
 # SPT-3G 2022 observational values (Balkenhol et al. 2023, arXiv:2212.05642)
 SPT3G_NS_ALONE: float = 0.9707         # n_s SPT-3G alone (preliminary)
 SPT3G_NS_ALONE_SIGMA: float = 0.0060   # 1σ
 SPT3G_NS_PLANCK: float = 0.9657        # n_s SPT-3G + Planck combined
 SPT3G_NS_PLANCK_SIGMA: float = 0.0040  # 1σ
-SPT3G_R_UPPER_95: float = 0.036        # 95% CL r upper limit (SPT-3G + BK)
+SPT3G_R_UPPER_95: float = 0.036        # Legacy value; SPT attribution unverified.
 
 # Reference values
-BICEP_KECK_R_UPPER_95: float = 0.036   # BICEP/Keck 2022 (arXiv:2203.16556)
-ACT_DR6_R_UPPER_95: float = 0.016      # ACT DR6 2024 (arXiv:2407.xxxxx)
+BICEP_KECK_R_UPPER_95: float = 0.036   # BICEP/Keck XIII (arXiv:2110.00483).
+ACT_DR6_R_UPPER_95: float = 0.016      # Legacy scenario value, not a verified ACT bound.
 
 # P2 falsifier threshold (hardgated)
 P2_FALSIFIER_THRESHOLD: float = 0.010  # r < 0.010 at ≥3σ measured
@@ -158,33 +110,21 @@ def spt3g_ns_verdict() -> Dict[str, object]:
 
 
 def spt3g_r_verdict() -> Dict[str, object]:
-    """Route UM r = 0.0315 against SPT-3G r upper limit.
-
-    SPT-3G + BICEP/Keck 2022 r < 0.036 at 95% CL.
-    UM r = 0.0315 < 0.036 → CONSISTENT.
-
-    This is contrasted with ACT DR6 (r < 0.016 at 95% CL) which gives
-    HIGH_TENSION.  SPT-3G independently confirms CONSISTENT status.
-    """
-    spt3g_consistent = UM_R_HARDGATED < SPT3G_R_UPPER_95
-    act_consistent = UM_R_HARDGATED < ACT_DR6_R_UPPER_95  # False (tension)
-    p2_falsifier_triggered = False  # requires r < 0.010 at ≥3σ measured
+    """Report unverified status rather than inventing an observational comparison."""
     return {
         "um_r": UM_R_HARDGATED,
-        "spt3g_r_upper_95": SPT3G_R_UPPER_95,
-        "spt3g_consistent": spt3g_consistent,
-        "act_dr6_r_upper_95": ACT_DR6_R_UPPER_95,
-        "act_dr6_consistent": act_consistent,
-        "p2_falsifier_triggered": p2_falsifier_triggered,
-        "verdict_spt3g": "CONSISTENT" if spt3g_consistent else "HIGH_TENSION",
-        "verdict_act_dr6": "HIGH_TENSION",
-        "combined_network_verdict": "HIGH_TENSION_ACT_ONLY",
+        "spt3g_r_upper_95": None,
+        "spt3g_consistent": None,
+        "act_dr6_r_upper_95": None,
+        "act_dr6_consistent": None,
+        "p2_falsifier_triggered": None,
+        "verdict_spt3g": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "verdict_act_dr6": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "combined_network_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
         "note": (
-            f"UM r={UM_R_HARDGATED} < SPT-3G bound {SPT3G_R_UPPER_95} → CONSISTENT. "
-            f"But UM r={UM_R_HARDGATED} > ACT DR6 bound {ACT_DR6_R_UPPER_95} → HIGH_TENSION. "
-            "SPT-3G and ACT DR6 use different bandpass filtering, foreground removal, "
-            "and multipole ranges; their constraints are not trivially combined. "
-            "CMB-S4 will resolve the discrepancy with a direct measurement."
+            "Neither the ACT 0.016 attribution nor an independent SPT-3G 0.036 "
+            "bound is established here. BK XIII reports r_0.05 < 0.036 (95% CL), "
+            "but model pivot and likelihood compatibility remain unaudited."
         ),
     }
 
@@ -207,14 +147,14 @@ def ground_based_cmb_network_summary() -> List[Dict[str, object]]:
             "note": "Primary n_s reference; n_s = 0.9649 ± 0.0042",
         },
         {
-            "instrument": "BICEP/Keck 2022",
+            "instrument": "BICEP/Keck XIII",
             "type": "ground",
-            "year": 2022,
+            "year": 2021,
             "ns_pull_sigma": None,
             "ns_verdict": "NOT_TESTED",
             "r_limit": BICEP_KECK_R_UPPER_95,
-            "r_verdict": "CONSISTENT",
-            "note": f"r < {BICEP_KECK_R_UPPER_95} (95% CL); UM r={UM_R_HARDGATED} → CONSISTENT",
+            "r_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "note": "BK XIII: r_0.05 < 0.036 (95% CL), arXiv:2110.00483; model pivot and likelihood unaudited.",
         },
         {
             "instrument": "ACT DR6 2024",
@@ -222,12 +162,9 @@ def ground_based_cmb_network_summary() -> List[Dict[str, object]]:
             "year": 2024,
             "ns_pull_sigma": 0.66,
             "ns_verdict": "CONSISTENT",
-            "r_limit": ACT_DR6_R_UPPER_95,
-            "r_verdict": "HIGH_TENSION",
-            "note": (
-                f"r < {ACT_DR6_R_UPPER_95} (95% CL); UM r={UM_R_HARDGATED} → HIGH_TENSION. "
-                "P2 falsifier NOT triggered."
-            ),
+            "r_limit": None,
+            "r_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "note": "The historical ACT r < 0.016 attribution has not been verified.",
         },
         {
             "instrument": "SPT-3G 2022",
@@ -235,12 +172,9 @@ def ground_based_cmb_network_summary() -> List[Dict[str, object]]:
             "year": 2022,
             "ns_pull_sigma": 0.55,
             "ns_verdict": "CONSISTENT",
-            "r_limit": SPT3G_R_UPPER_95,
-            "r_verdict": "CONSISTENT",
-            "note": (
-                f"r < {SPT3G_R_UPPER_95} (95% CL, SPT-3G+BK); UM r={UM_R_HARDGATED} → CONSISTENT. "
-                "n_s 0.55σ from UM prediction."
-            ),
+            "r_limit": None,
+            "r_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "note": "The claimed independent SPT-3G tensor bound is not established by this module.",
         },
         {
             "instrument": "Simons Observatory",
@@ -260,51 +194,39 @@ def ground_based_cmb_network_summary() -> List[Dict[str, object]]:
             "ns_verdict": "PENDING",
             "r_limit": None,
             "r_verdict": "PENDING",
-            "note": "σ_r ~ 0.001 projected; decisive experiment; P2 falsifier window closes here",
+            "note": "Future observational opportunity; significance and decision rules require reassessment.",
         },
     ]
 
 
 def joint_actdr6_spt3g_preregistration() -> Dict[str, object]:
-    """Preregister routing thresholds for the joint ACT+SPT-3G+Planck analysis.
-
-    The joint analysis (expected ~2026–2027) will combine ACT DR6, SPT-3G,
-    and Planck data to produce the strongest ground-based CMB n_s and r
-    constraints available before the Simons Observatory DR1.
-
-    These routing thresholds are locked at v11.10 preregistration and must
-    not be adjusted post-hoc (following the Pillar 247 / Pillar 292 protocol).
-    """
+    """Expose historical scenario rules without certifying preregistration."""
     return {
         "preregistration_label": "JOINT_ACT_DR6_SPT3G_PLANCK_ROUTING",
         "preregistration_version": "v11.10",
         "preregistration_date": "2026-05-20",
+        "preregistration_status": "HISTORICAL_UNVERIFIED",
         "expected_year": "2026-2027",
         "routing_rules": {
             "CONSISTENT": {
                 "condition": f"r_joint ≥ {JOINT_CONSISTENT_THRESHOLD}",
-                "action": "P2 TENSION → downgraded to CONSISTENT; log to OBSERVATION_TRACKER",
+                "action": "Historical scenario only; no observational action authorized.",
             },
             "TENSION_MAINTAINED": {
                 "condition": f"{JOINT_FALSIFIED_THRESHOLD} ≤ r_joint < {JOINT_CONSISTENT_THRESHOLD}",
-                "action": "Maintain HIGH_TENSION status; await Simons Observatory / CMB-S4",
+                "action": "Historical scenario only; no observational action authorized.",
             },
             "FALSIFIED": {
                 "condition": (
                     f"r_joint < {JOINT_FALSIFIED_THRESHOLD} at ≥3σ measured "
                     "(NOT an upper limit)"
                 ),
-                "action": (
-                    "P2 falsifier triggered; update CLAIM_MASTER_BOARD.md, "
-                    "OBSERVATION_TRACKER.md, TRUTH_LAYER.md, GATEKEEPER_SUMMARY.md; "
-                    "open retraction issue"
-                ),
+                "action": "Historical scenario only; no observational action authorized.",
             },
         },
         "note": (
-            "This preregistration covers the joint analysis only. "
-            "ACT DR6 alone remains HIGH_TENSION. SPT-3G alone remains CONSISTENT. "
-            "The joint analysis will not be routed through ACT-alone thresholds."
+            "The historical date and rules have not been independently verified "
+            "as preregistered; no empirical decision is made from these thresholds."
         ),
     }
 
@@ -330,6 +252,10 @@ def spt3g_routing_report() -> Dict[str, object]:
         1 for inst in network
         if inst.get("r_verdict") == "PENDING"
     )
+    unverified_count = sum(
+        1 for inst in network
+        if inst.get("r_verdict") == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    )
 
     return {
         "pillar": PILLAR_NUMBER,
@@ -344,10 +270,12 @@ def spt3g_routing_report() -> Dict[str, object]:
             "r_consistent": consistent_count,
             "r_tension": tension_count,
             "r_pending": pending_count,
-            "p2_falsifier_triggered": False,
-            "decisive_experiment": "CMB-S4 (~2030)",
+            "r_unverified": unverified_count,
+            "p2_falsifier_triggered": None,
+            "decisive_experiment": "UNDETERMINED",
+            "future_experiment": "CMB-S4 (~2030)",
             "intermediate_experiment": "Simons Observatory (~2026-2027)",
         },
-        "status": "COMPLETE_ROUTING_PREREGISTERED",
+        "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
         "label": "ADJACENT_TRACK",
     }

@@ -43,8 +43,8 @@ def test_pillar_number():
 def test_adjacency_label():
     assert ADJACENCY_TRACK_LABEL == "NON_HARDGATE_ADJACENT"
 
-def test_act_dr6_status_irreducible():
-    assert "IRREDUCIBLE" in ACT_DR6_STATUS
+def test_act_dr6_status_unverified():
+    assert ACT_DR6_STATUS == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
 # ── Core constants ─────────────────────────────────────────────────────────────
@@ -101,11 +101,11 @@ def test_r_nlo_sub_percent_shift():
     assert shift_pct < 1.0  # sub-percent
 
 def test_r_nlo_still_above_act():
-    # Even at NLO, r > ACT DR6 limit
+    # This is only an arithmetic comparison with the historical scenario.
     assert R_NLO > ACT_DR6_R_LIMIT_95CL
 
 def test_loops_needed_large():
-    # Needs ~87 loops to reach ACT limit — far beyond perturbativity
+    # This is the index in the assumed linear scenario, not a physical loop count.
     assert LOOPS_NEEDED_FOR_ACT > 50
 
 
@@ -121,11 +121,12 @@ def test_separation_guard_not_hardgate():
 
 def test_separation_guard_closes_gap():
     g = separation_guard()
-    assert "WZW_LOOP_CAVEAT" in g["closes_gap"]
+    assert g["closes_gap"] is None
+    assert "WZW_LOOP_CAVEAT" in g["open_gap"]
 
 def test_separation_guard_certifies():
     g = separation_guard()
-    assert "ACT_DR6" in g["certifies"]
+    assert g["certifies"] is None
 
 
 # ── kinetic_mixing_rho ────────────────────────────────────────────────────────
@@ -227,7 +228,13 @@ def test_nloop_r_monotone():
 
 def test_nloop_r_breakdown():
     with pytest.raises(ValueError):
-        nloop_r(R_LO, RHO_BRAID, 200)  # 200 loops: N × δ > 1
+        nloop_r(R_LO, RHO_BRAID, 200)  # The linear factor is nonpositive.
+
+
+@pytest.mark.parametrize("index", [-1, 0.5, True])
+def test_linear_scenario_rejects_invalid_index(index):
+    with pytest.raises(ValueError):
+        nloop_r(R_LO, RHO_BRAID, index)
 
 
 # ── loops_needed_to_reach_r ────────────────────────────────────────────────────
@@ -253,19 +260,21 @@ def test_cert_returns_dict():
 
 def test_cert_type():
     cert = act_dr6_tension_certificate()
-    assert cert["certificate_type"] == "IRREDUCIBILITY_CERTIFICATE"
+    assert cert["certificate_type"] == "CONDITIONAL_SCENARIO_NOT_A_CERTIFICATE"
 
 def test_cert_gap_closed():
     cert = act_dr6_tension_certificate()
-    assert cert["gap_closed"] == "WZW_LOOP_CAVEAT_PILLAR97B"
+    assert cert["gap_closed"] is None
 
 def test_cert_wzw_closed():
     cert = act_dr6_tension_certificate()
-    assert cert["wzw_loop_caveat_closed"] is True
+    assert cert["wzw_loop_caveat_closed"] is False
 
 def test_cert_still_high_tension():
     cert = act_dr6_tension_certificate()
-    assert cert["act_dr6_still_high_tension_at_nlo"] is True
+    assert cert["act_dr6_still_high_tension_at_nlo"] is None
+    assert cert["act_dr6_r_limit_95cl"] is None
+    assert cert["exceeds_scenario_target"] is True
 
 def test_cert_r_nlo():
     cert = act_dr6_tension_certificate()
@@ -275,9 +284,9 @@ def test_cert_delta_loop():
     cert = act_dr6_tension_certificate()
     assert cert["delta_loop"] == pytest.approx(DELTA_LOOP, rel=1e-6)
 
-def test_cert_closure_stamp_final():
+def test_cert_closure_stamp_open():
     cert = act_dr6_tension_certificate()
-    assert "FINAL" in cert["closure_stamp"]
+    assert "OPEN" in cert["closure_stamp"]
 
 def test_cert_r_nlo_shift_sub_percent():
     cert = act_dr6_tension_certificate()
@@ -285,7 +294,16 @@ def test_cert_r_nlo_shift_sub_percent():
 
 def test_cert_loops_above_50():
     cert = act_dr6_tension_certificate()
-    assert cert["loops_needed_to_reach_act_limit"] > 50
+    assert cert["loops_needed_to_reach_act_limit"] is None
+    assert cert["linear_scenario_index_at_target"] > 50
+    assert cert["linear_scenario_index_at_target"] < cert["linear_scenario_zero_crossing"]
+    assert cert["perturbativity_breakdown_at_n_loops"] is None
+
+
+def test_cert_exposes_opposing_correction_directions():
+    cert = act_dr6_tension_certificate()
+    assert cert["r_nlo"] < cert["r_lo"] < cert["r_from_sound_speed_scaling"]
+    assert cert["formula_relationship"] == "UNRESOLVED"
 
 
 # ── wzw_loop_correction_report ────────────────────────────────────────────────
@@ -302,10 +320,10 @@ def test_report_contains_act():
     r = wzw_loop_correction_report()
     assert "ACT" in r
 
-def test_report_contains_irreducible():
+def test_report_does_not_claim_irreducibility():
     r = wzw_loop_correction_report()
-    assert "IRREDUCIBLE" in r
+    assert "IRREDUCIBLE" not in r
 
-def test_report_contains_final():
+def test_report_remains_open():
     r = wzw_loop_correction_report()
-    assert "FINAL" in r
+    assert "OPEN" in r

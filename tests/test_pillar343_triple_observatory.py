@@ -92,6 +92,33 @@ class TestBayesFactors:
         b = bayes_factor_r(0.02, SO_SIGMA_R)
         assert b > 0
 
+    def test_bayes_r_accounts_for_prior_boundary(self):
+        sigma = 0.03
+        mass = 0.5 * math.erf(R_PRIOR_MAX / (math.sqrt(2) * sigma))
+        expected = (
+            math.exp(-0.5 * (R_UM / sigma) ** 2) * R_PRIOR_MAX
+            / (math.sqrt(2 * math.pi) * sigma * mass)
+        )
+        assert bayes_factor_r(0.0, sigma) == pytest.approx(expected, rel=1e-12)
+
+    @pytest.mark.parametrize("measured", [-0.01, 0.0, 0.1, R_PRIOR_MAX])
+    def test_gaussian_factor_matches_numerical_prior_integration(self, measured):
+        integrate = pytest.importorskip("scipy.integrate")
+        sigma = 0.03
+        numerator = math.exp(-0.5 * ((measured - R_UM) / sigma) ** 2)
+        integral, _ = integrate.quad(
+            lambda value: math.exp(-0.5 * ((measured - value) / sigma) ** 2),
+            0.0, R_PRIOR_MAX, epsabs=1e-13,
+        )
+        assert bayes_factor_r(measured, sigma) == pytest.approx(
+            numerator * R_PRIOR_MAX / integral, rel=1e-10,
+        )
+
+    @pytest.mark.parametrize("measured,sigma", [(0, 0), (float("nan"), 0.1), (0, float("inf"))])
+    def test_gaussian_scenario_rejects_invalid_values(self, measured, sigma):
+        with pytest.raises(ValueError):
+            bayes_factor_r(measured, sigma)
+
     def test_bayes_wa_zero_consistent_high(self):
         # If DESI DR3 measures wₐ=0, B >> 1
         b = bayes_factor_wa(0.0, DESI_DR3_SIGMA_WA)
@@ -108,26 +135,27 @@ class TestBayesFactors:
 
     def test_bayes_ordering_normal(self):
         b = bayes_factor_ordering("NORMAL")
-        assert abs(b - 2.0) < 1e-9
+        assert b is None
 
     def test_bayes_ordering_inverted(self):
         b = bayes_factor_ordering("INVERTED")
-        assert abs(b - 0.0) < 1e-9
+        assert b is None
 
     def test_bayes_ordering_inconclusive(self):
         b = bayes_factor_ordering("inconclusive")
-        assert abs(b - 1.0) < 1e-9
+        assert b is None
 
     def test_bayes_ordering_pass(self):
         b = bayes_factor_ordering("PASS")
-        assert b > 0
+        assert b is None
 
-    def test_joint_bayes_product(self):
-        b_r = bayes_factor_r(R_UM, SO_SIGMA_R)
-        b_wa = bayes_factor_wa(0.0, DESI_DR3_SIGMA_WA)
-        b_ord = bayes_factor_ordering("NORMAL")
+    def test_unknown_ordering_rejected(self):
+        with pytest.raises(ValueError):
+            bayes_factor_ordering("unknown")
+
+    def test_joint_bayes_withheld_without_ordering_likelihood(self):
         b_joint = joint_bayes_factor(R_UM, SO_SIGMA_R, 0.0, DESI_DR3_SIGMA_WA, "NORMAL")
-        assert abs(b_joint - b_r * b_wa * b_ord) < 1e-9
+        assert b_joint is None
 
 
 class TestScenarioVerdicts:
@@ -136,39 +164,40 @@ class TestScenarioVerdicts:
 
     def test_all_pass_gives_standing(self):
         verdict, _ = SCENARIO_VERDICTS[(True, True, True)]
-        assert verdict == "STANDING"
+        assert verdict == "SCENARIO_ALL_PASS"
 
     def test_all_fail_gives_falsified(self):
         verdict, _ = SCENARIO_VERDICTS[(False, False, False)]
-        assert verdict == "FALSIFIED"
+        assert verdict == "SCENARIO_ALL_FAIL"
 
     def test_so_fail_only_gives_high_tension(self):
         verdict, _ = SCENARIO_VERDICTS[(False, True, True)]
-        assert "TENSION" in verdict or "FALSIFIED" in verdict
+        assert verdict == "SCENARIO_SO_FAIL"
 
     def test_desi_fail_only_gives_high_tension(self):
         verdict, _ = SCENARIO_VERDICTS[(True, False, True)]
-        assert "TENSION" in verdict or "FALSIFIED" in verdict
+        assert verdict == "SCENARIO_DESI_FAIL"
 
     def test_juno_fail_only_gives_partially_falsified(self):
         verdict, _ = SCENARIO_VERDICTS[(True, True, False)]
-        assert "FALSIFIED" in verdict
+        assert verdict == "SCENARIO_JUNO_FAIL"
 
     def test_two_fails_gives_substantially_falsified(self):
         for key in [(True, False, False), (False, True, False), (False, False, True)]:
             verdict, _ = SCENARIO_VERDICTS[key]
-            assert "FALSIFIED" in verdict
+            assert verdict.startswith("SCENARIO_") and verdict.endswith("FAIL")
 
 
 class TestClassifiers:
     def test_so_pass_for_r_um(self):
         pass_, verdict, _, _ = classify_so_result(R_UM, SO_SIGMA_R)
-        assert pass_
+        assert pass_ is None
+        assert verdict == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_so_fail_for_very_low_r(self):
-        # r = 0.001 << 0.010 → FALSIFIED
         pass_, verdict, _, _ = classify_so_result(0.001, SO_SIGMA_R)
-        assert not pass_
+        assert pass_ is None
+        assert verdict == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_desi_pass_for_wa_zero(self):
         pass_, verdict, _, _ = classify_desi_result(0.0, DESI_DR3_SIGMA_WA)
@@ -189,7 +218,19 @@ class TestClassifiers:
 
     def test_juno_pass_for_inconclusive(self):
         pass_, verdict, _, _ = classify_juno_result("INCONCLUSIVE", 1.0)
-        assert pass_
+        assert pass_ is None
+        assert verdict == "SCENARIO_INCONCLUSIVE"
+
+    @pytest.mark.parametrize("ordering,sigma", [("NORMAL", 1.0), ("IO", 0.0)])
+    def test_weak_ordering_is_inconclusive(self, ordering, sigma):
+        pass_, verdict, _, _ = classify_juno_result(ordering, sigma)
+        assert pass_ is None
+        assert verdict == "SCENARIO_INCONCLUSIVE"
+
+    @pytest.mark.parametrize("ordering,sigma", [("unknown", 3.0), ("NO", float("nan"))])
+    def test_invalid_ordering_rejected(self, ordering, sigma):
+        with pytest.raises(ValueError):
+            classify_juno_result(ordering, sigma)
 
 
 class TestJointVerdict:
@@ -199,19 +240,19 @@ class TestJointVerdict:
 
     def test_best_case_standing(self):
         result = run_joint_verdict(R_UM, SO_SIGMA_R, 0.0, DESI_DR3_SIGMA_WA, "NORMAL", 4.0)
-        assert result["joint_verdict"] == "STANDING"
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_worst_case_falsified(self):
         result = run_joint_verdict(0.001, SO_SIGMA_R, -0.90, 0.18, "INVERTED", 3.5)
-        assert result["joint_verdict"] == "FALSIFIED"
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_bayes_factor_positive(self):
         result = run_joint_verdict(R_UM, SO_SIGMA_R, 0.0, DESI_DR3_SIGMA_WA, "NORMAL", 4.0)
-        assert result["bayes_factor_joint"] > 0
+        assert result["bayes_factor_joint"] is None
 
     def test_log10_bayes_finite(self):
         result = run_joint_verdict(R_UM, SO_SIGMA_R, 0.0, DESI_DR3_SIGMA_WA, "NORMAL", 4.0)
-        assert math.isfinite(result["log10_bayes"])
+        assert result["log10_bayes"] is None
 
     def test_has_action(self):
         result = run_joint_verdict(R_UM, SO_SIGMA_R, 0.0, DESI_DR3_SIGMA_WA, "NORMAL", 4.0)
@@ -219,7 +260,8 @@ class TestJointVerdict:
 
     def test_inverted_juno_fails(self):
         result = run_joint_verdict(R_UM, SO_SIGMA_R, 0.0, DESI_DR3_SIGMA_WA, "INVERTED", 3.5)
-        assert "FALSIFIED" in result["joint_verdict"]
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert result["juno_result"]["scenario_verdict"] == "SCENARIO_FAIL"
 
 
 class TestPrecomputedScenarios:
@@ -231,6 +273,8 @@ class TestPrecomputedScenarios:
         scenarios = precompute_all_scenarios()
         for s in scenarios:
             assert "joint_verdict" in s
+            assert s["scope"] == "HYPOTHETICAL_LABELS_ONLY"
+            assert s["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_all_have_log10_bayes(self):
         scenarios = precompute_all_scenarios()
@@ -246,26 +290,26 @@ class TestPrecomputedScenarios:
 class TestNamedScenarios:
     def test_best_case_standing(self):
         result = best_case_scenario()
-        assert result["joint_verdict"] == "STANDING"
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_worst_case_falsified(self):
         result = worst_case_scenario()
-        assert result["joint_verdict"] == "FALSIFIED"
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_desi_fails_only_high_tension(self):
         result = desi_fails_only_scenario()
-        # DESI fails (wₐ≠0) → HIGH_TENSION or PARTIALLY_FALSIFIED
-        assert "TENSION" in result["joint_verdict"] or "FALSIFIED" in result["joint_verdict"]
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert result["desi_result"]["scenario_pass"] is False
 
     def test_so_fails_only_high_tension(self):
         result = so_fails_only_scenario()
-        assert "TENSION" in result["joint_verdict"] or "FALSIFIED" in result["joint_verdict"]
+        assert result["joint_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert result["so_result"]["pass"] is None
 
     def test_best_case_bayes_high(self):
         best = best_case_scenario()
         worst = worst_case_scenario()
-        # Best case (SO confirms r) should have higher Bayes factor
-        assert best["log10_bayes"] > worst.get("log10_bayes", float("-inf"))
+        assert best["log10_bayes"] is None and worst["log10_bayes"] is None
 
 
 class TestFullReport:
@@ -305,8 +349,10 @@ class TestFullReport:
 
     def test_scenario_1_standing(self):
         report = pillar343_full_report()
-        assert report["scenario_1_all_pass"] == "STANDING"
+        assert report["scenario_1_all_pass"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_scenario_8_falsified(self):
         report = pillar343_full_report()
-        assert report["scenario_8_all_fail"] == "FALSIFIED"
+        assert report["scenario_8_all_fail"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert "[0.22°, 0.38°]" in report["primary_birefringence_falsifier"]
+        assert "[0.29°, 0.31°]" in report["primary_birefringence_falsifier"]

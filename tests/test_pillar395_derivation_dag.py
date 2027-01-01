@@ -13,6 +13,7 @@ that must pass at every sprint.
 import json
 import pytest
 
+
 from src.core.pillar395_derivation_dag import (
     ClaimNode,
     DerivationDAG,
@@ -21,6 +22,15 @@ from src.core.pillar395_derivation_dag import (
     build_canonical_dag,
     pillar_395_status,
 )
+
+
+def test_tensor_source_gap_and_winding_status_are_not_promoted():
+    nodes = {node.name: node for node in _NODES}
+    gap = nodes["Tensor observational source and comparison audit"]
+    assert gap.status == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert nodes["r_braided=0.0315"].status == "IMPLEMENTATION_OUTPUT_ONLY"
+    assert nodes["n_w=5 pure theorem"].status == "NOT_PROVED_FROM_FIRST_PRINCIPLES"
+    assert build_canonical_dag().parents_of(gap.name) == ["r_braided=0.0315"]
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -288,6 +298,7 @@ class TestFullReport:
     def test_report_structure(self):
         dag = build_canonical_dag()
         report = dag.full_report()
+        assert report["scope"] == "DECLARED_EDGES_ONLY_NOT_PROOF_OF_COMPLETENESS_OR_PHYSICAL_DERIVATION"
         required_keys = [
             "pillar", "title", "version", "node_count", "edge_count",
             "is_acyclic", "cycles_found", "most_central_node",

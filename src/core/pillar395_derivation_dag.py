@@ -4,9 +4,9 @@
 Pillar 395 — Derivation Graph Acyclicity (DAG Module)
 Epistemological Deep Audit — v12.9
 
-Builds a directed acyclic graph (DAG) of the primary claim-dependency
-relationships in the Unitary Manifold and verifies that no claim depends on
-itself, directly or transitively.
+Builds a graph of declared historical claim-dependency relationships. Acyclicity
+applies only to the edges supplied here; it does not establish that the graph
+is complete or that any physical derivation is valid.
 
 A cycle in a derivation graph is a logical error — it means at least one claim
 is circularly justified.  This module makes the graph executable and adds a
@@ -73,7 +73,7 @@ _NODES: List[ClaimNode] = [
     ClaimNode("Z₂-odd B_μ / G_{μ5}",                  "DERIVED",        "DERIVED_FROM_5D_LAGRANGIAN", "Pillar 387"),
     ClaimNode("n_w∈{5,7} selection",                  "DERIVED",        "PROVED",               "Pillar 67"),
     ClaimNode("η̄(5)=½ APS",                          "DERIVED",        "DERIVED_STRUCTURAL",   "Pillar 70-B"),
-    ClaimNode("n_w=5 pure theorem",                   "DERIVED",        "PROVED",               "Pillar 70-D"),
+    ClaimNode("n_w=5 pure theorem",                   "DERIVED",        "NOT_PROVED_FROM_FIRST_PRINCIPLES", "Pillar 70-D; FALLIBILITY.md"),
     ClaimNode("k_CS=74 algebraic",                    "DERIVED",        "PROVED",               "Pillars 58, 99-B"),
     ClaimNode("c_s=12/37 braided sound speed",        "DERIVED",        "DERIVED_CONDITIONAL",  "src/core/braided_winding.py"),
     ClaimNode("N_gen=3 (T²/Z₃ orbifold)",             "DERIVED",        "PROVED",               "Pillar 42"),
@@ -84,7 +84,7 @@ _NODES: List[ClaimNode] = [
     # CMB predictions
     ClaimNode("nₛ=0.9635",                            "DERIVED",        "DERIVED_CONDITIONAL",  "src/core/inflation.py"),
     ClaimNode("r_bare=0.097",                         "DERIVED",        "DERIVED_CONDITIONAL",  "src/core/inflation.py"),
-    ClaimNode("r_braided=0.0315",                     "DERIVED",        "DERIVED_CONDITIONAL",  "src/core/braided_winding.py"),
+    ClaimNode("r_braided=0.0315",                     "IMPLEMENTATION", "IMPLEMENTATION_OUTPUT_ONLY", "src/core/braided_winding.py"),
     ClaimNode("β∈{0.273°,0.331°} birefringence",      "DERIVED",        "DERIVED_CONDITIONAL",  "src/core/inflation.py"),
     ClaimNode("f_NL≈−0.5 (DBI+KK)",                  "DERIVED",        "DERIVED_CONDITIONAL",  "Pillar 375"),
     ClaimNode("Ω_GW~10⁻¹⁵",                          "DERIVED",        "DERIVED_CONDITIONAL",  "Pillar 353"),
@@ -105,8 +105,8 @@ _NODES: List[ClaimNode] = [
     ClaimNode("w₀=−1 dark energy",                   "DERIVED",        "DERIVED_CONDITIONAL",  "src/core/kk_dark_energy.py"),
     ClaimNode("Neutrino-radion identity (M_KK~110meV)", "DERIVED",     "DERIVED_CONDITIONAL",  "src/core/zero_point_vacuum.py"),
 
-    # High-tension items (active)
-    ClaimNode("r=0.0315 vs ACT DR6 r<0.016 (HIGH_TENSION)", "TENSION", "IRREDUCIBLE_IN_BRAIDED_5D_EFT", "Pillar 303"),
+    # Source gaps and historical tension labels
+    ClaimNode("Tensor observational source and comparison audit", "OPEN_GAP", "OBSERVATIONAL_COMPARISON_UNVERIFIED", "docs/R_TENSION_FORMAL_STATUS.md"),
     ClaimNode("wₐ=0 vs DESI 2.82σ (HIGH_TENSION)",         "TENSION", "ARCHITECTURE_LIMIT_CERTIFIED", "Pillar 301"),
 ]
 
@@ -184,7 +184,7 @@ _EDGES: List[Tuple[str, str]] = [
     ("Arrow of time (geometric identity)", "P2: 5D KK metric ansatz"),
 
     # Active tensions depend on predictions
-    ("r=0.0315 vs ACT DR6 r<0.016 (HIGH_TENSION)", "r_braided=0.0315"),
+    ("Tensor observational source and comparison audit", "r_braided=0.0315"),
     ("wₐ=0 vs DESI 2.82σ (HIGH_TENSION)",          "w₀=−1 dark energy"),
 ]
 
@@ -355,6 +355,7 @@ class DerivationDAG:
     def to_json(self) -> str:
         """Serialise the DAG to a JSON string."""
         data = {
+            "scope": "DECLARED_EDGES_ONLY_NOT_PROOF_OF_COMPLETENESS_OR_PHYSICAL_DERIVATION",
             "node_count": self.node_count,
             "edge_count": self.edge_count,
             "nodes": [
@@ -386,6 +387,7 @@ class DerivationDAG:
         return {
             "pillar": 395,
             "title": "Derivation Graph Acyclicity",
+            "scope": "DECLARED_EDGES_ONLY_NOT_PROOF_OF_COMPLETENESS_OR_PHYSICAL_DERIVATION",
             "version": "v12.9",
             "node_count": self.node_count,
             "edge_count": self.edge_count,
@@ -418,6 +420,7 @@ def pillar_395_status() -> Dict[str, str]:
         "pillar": "395",
         "name": "Derivation Graph Acyclicity",
         "status": "EPISTEMOLOGICAL_INFRASTRUCTURE",
+        "scope": "DECLARED_EDGES_ONLY_NOT_PROOF_OF_COMPLETENESS_OR_PHYSICAL_DERIVATION",
         "node_count": str(report["node_count"]),
         "edge_count": str(report["edge_count"]),
         "is_acyclic": str(report["is_acyclic"]),
