@@ -16,7 +16,8 @@ Constants mirror the repository's hardgated physics constants (see
 `src/core/` and the top-level ``README.md``):
 
 * ``WINDING_NUMBER = 5`` and the companion braid winding ``7`` — the (5, 7)
-  resonance pair selected by Planck n_s / birefringence data.
+  pair used by this implementation; independent physical selection is not
+  established by these lattice operations.
 * ``K_CS = 74 = 5**2 + 7**2`` — the lattice order used throughout the
   Navigator's toroidal lane.
 * ``TICK_PHASE_STEP = 24`` — the discrete Z_74 encoding of the Unitary

@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .attention import apply_rotation, gather_relative_bias
+from .attention import _causal_mask, apply_rotation, gather_relative_bias
 from .layers import Linear
 from .positional import toroidal_relative_bias_indices
 from .tensor import Tensor, softmax
@@ -89,8 +89,7 @@ class RopeMultiHeadAttention:
         logits = (q @ k.transpose(0, 1, 3, 2)) * scale
 
         if self.causal:
-            mask = np.triu(np.full((seq_len, seq_len), -1e9), k=1)
-            logits = logits + Tensor(mask)
+            logits = logits + _causal_mask(seq_len)
 
         attn = softmax(logits, axis=-1)
         out = attn @ v
@@ -127,8 +126,7 @@ class MatchedRopeMultiHeadAttention(RopeMultiHeadAttention):
         bias = gather_relative_bias(self.relative_bias, toroidal_relative_bias_indices(seq_len))
         logits = logits + bias.reshape(1, self.num_heads, seq_len, seq_len)
         if self.causal:
-            mask = np.triu(np.full((seq_len, seq_len), -1e9), k=1)
-            logits = logits + Tensor(mask)
+            logits = logits + _causal_mask(seq_len)
 
         attn = softmax(logits, axis=-1)
         out = attn @ v

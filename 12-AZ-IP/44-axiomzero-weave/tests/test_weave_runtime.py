@@ -4,6 +4,7 @@
 
 import hashlib
 import json
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import pytest
 
@@ -42,7 +43,11 @@ def test_readonly_semantic_identity_is_separate_from_clock_and_run_id():
     assert one["run_id"] != two["run_id"]
     assert one["status"] == "GROUNDED_RETRIEVAL"
     assert [stage["operation"] for stage in one["stages"]] == list(OPERATIONS)
-    assert all(stage["state"] == "OK" for stage in one["stages"])
+    assert [stage["state"] for stage in one["stages"]] == [
+        "OK", "OK", "EMPTY", "OK", "OK", "OK", "OK"
+    ]
+    assert one["worst_stage_state"] == "EMPTY"
+    assert one["stages"][2]["carries_output"] is False
     assert any("43-az-geometric-tori-transformer/" in row["source"] for row in one["evidence"])
     assert not one["stages"][3]["value"]["model_inference"]
     assert one["execution_spine"]["promotion"]["physics"] is False
@@ -52,6 +57,7 @@ def test_no_source_abstains_instead_of_wrong_domain():
     result = run_readonly("zzyqqwwunrelatedunfindableidentifier")
     assert result["status"] == "HOLD"
     assert not result["answer"]
+    assert result["stages"][1]["state"] == "EMPTY"
     assert "abstain" in " ".join(result["limitations"])
 
 
@@ -64,6 +70,122 @@ def test_failed_source_blocks_reasoning(weave, monkeypatch):
     assert result["stages"][1]["state"] == "FAILED"
     assert result["stages"][3]["blocked_by"] == ["ground"]
     assert "source unavailable" in " ".join(result["limitations"])
+
+
+def test_source_reported_timeout_holds_and_remains_distinct(weave, monkeypatch):
+    def timeout(*args, **kwargs):
+        raise TimeoutError("source deadline exceeded")
+    monkeypatch.setattr(weave.index, "search", timeout)
+    result = weave.query("toroidal", "alice")
+    assert result["status"] == "HOLD"
+    assert result["stages"][1]["state"] == "TIMEOUT"
+    assert result["stages"][3]["blocked_by"] == ["ground"]
+    assert "deadline exceeded" in " ".join(result["limitations"])
+
+
+def test_malformed_memory_recall_blocks_reasoning(weave, monkeypatch):
+    monkeypatch.setattr(weave.memory, "search", lambda *args, **kwargs: [None])
+    result = weave.query("geometric tori transformer", "alice")
+    assert result["status"] == "HOLD"
+    assert result["stages"][2]["state"] == "FAILED"
+    assert result["stages"][3]["blocked_by"] == ["recall"]
+    assert "memory recall must return a list of records" in " ".join(result["limitations"])
+
+
+@pytest.mark.parametrize("failed_operation", OPERATIONS)
+def test_every_failed_operation_forces_hold(failed_operation, monkeypatch):
+    import az_weave.api as api
+
+    original_run_dag = api.run_dag
+    def inject_failure(nodes):
+        def fail(_):
+            raise RuntimeError("forced worker failure")
+        modified = [
+            replace(node, worker=fail)
+            if node.name == failed_operation else node
+            for node in nodes
+        ]
+        return original_run_dag(modified)
+
+    monkeypatch.setattr(api, "run_dag", inject_failure)
+    result = api.run_readonly("geometric tori transformer positional encoding")
+    assert result["status"] == "HOLD"
+    failed = next(stage for stage in result["stages"] if stage["operation"] == failed_operation)
+    assert failed["state"] == "FAILED"
+    assert any("forced worker failure" in message for message in result["limitations"])
+
+
+@pytest.mark.parametrize("empty_operation", [operation for operation in OPERATIONS if operation != "recall"])
+def test_required_empty_operation_forces_hold(empty_operation, monkeypatch):
+    import az_weave.api as api
+
+    original_run_dag = api.run_dag
+    def inject_empty(nodes):
+        return original_run_dag([
+            replace(node, worker=lambda _: []) if node.name == empty_operation else node
+            for node in nodes
+        ])
+
+    monkeypatch.setattr(api, "run_dag", inject_empty)
+    result = api.run_readonly("geometric tori transformer positional encoding")
+    assert result["status"] == "HOLD"
+    stage = next(stage for stage in result["stages"] if stage["operation"] == empty_operation)
+    assert stage["state"] == "EMPTY"
+    assert stage["carries_output"] is False
+
+
+def test_all_workers_failed_reports_insufficient_evidence(monkeypatch):
+    import az_weave.api as api
+
+    original_run_dag = api.run_dag
+    def inject_failures(nodes):
+        def fail(_):
+            raise RuntimeError("unavailable")
+        return original_run_dag([replace(node, worker=fail) for node in nodes])
+
+    monkeypatch.setattr(api, "run_dag", inject_failures)
+    result = api.run_readonly("geometric tori transformer positional encoding")
+    assert result["status"] == "HOLD"
+    assert result["worst_stage_state"] == "FAILED"
+    assert not result["answer"]
+    assert result["limitations"]
+
+
+def test_all_workers_returning_empty_holds_without_an_answer(monkeypatch):
+    import az_weave.api as api
+
+    original_run_dag = api.run_dag
+
+    def inject_empty_workers(nodes):
+        return original_run_dag([replace(node, worker=lambda _: []) for node in nodes])
+
+    monkeypatch.setattr(api, "run_dag", inject_empty_workers)
+    result = api.run_readonly("geometric tori transformer positional encoding")
+    assert result["status"] == "HOLD"
+    assert not result["answer"] and not result["evidence"]
+    assert {stage["state"] for stage in result["stages"]} == {"EMPTY", "BLOCKED"}
+    assert all(not stage["carries_output"] for stage in result["stages"])
+    assert any("blocked by" in message for message in result["limitations"])
+
+
+def test_degraded_worker_forces_hold_and_discloses_fallback(monkeypatch):
+    import az_weave.api as api
+    from az_weave.scheduler import Output
+
+    original_run_dag = api.run_dag
+    def inject_fallback(nodes):
+        return original_run_dag([
+            replace(node, worker=lambda _: Output("DEGRADED", {"fallback": True}, error="fallback used"))
+            if node.name == "perceive" else node
+            for node in nodes
+        ])
+
+    monkeypatch.setattr(api, "run_dag", inject_fallback)
+    result = api.run_readonly("geometric tori transformer positional encoding")
+    assert result["status"] == "HOLD"
+    assert result["stages"][0]["state"] == "DEGRADED"
+    assert result["stages"][0]["carries_output"] is True
+    assert "fallback used" in " ".join(result["limitations"])
 
 
 def test_private_memory_governed_lifecycle_does_not_duplicate_payload(weave):
@@ -223,6 +345,7 @@ def test_query_temporal_context_is_point_in_time_scoped_and_separate(weave):
     assert weave.journal.path.read_bytes() == before_journal
     assert "temporal_context" not in legacy
     assert with_temporal["semantic_sha256"] != legacy["semantic_sha256"]
+    assert with_temporal["execution_spine"]["compatibility"]["semantic_sha256"] == with_temporal["semantic_sha256"]
     repeated = weave.query("geometric tori transformer", owner, temporal=context(start))
     changed = weave.query(
         "geometric tori transformer", owner,

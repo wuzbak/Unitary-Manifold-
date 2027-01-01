@@ -10,6 +10,7 @@ import numpy as np
 
 from .model import GeometricToriTransformer, GeometricToriTransformerConfig
 from .optim import Adam
+from .positional import toroidal_relative_bias_indices
 from .tensor import cross_entropy
 from .train_demo import _accuracy, toroidal_copy_batch
 
@@ -34,6 +35,7 @@ def _make_model(mode: str, *, seed: int, dim: int, num_heads: int, num_layers: i
 def run_positional_ablation(
     *,
     seq_len: int = 12,
+    eval_seq_len: int | None = None,
     vocab_size: int = 8,
     shift: int = 7,
     steps: int = 120,
@@ -49,12 +51,15 @@ def run_positional_ablation(
     Both arms use the same initialization, training batches, optimizer, budget,
     architecture, and active learned bias table. Thus this ablation isolates
     the rotary phase schedule on this synthetic cyclic-copy task; it is not a
-    general model-quality or real-corpus benchmark.
+    general model-quality or real-corpus benchmark. If requested, a separate
+    held-out batch evaluates the same cyclic-copy rule on longer sequences.
     """
     if steps < 1:
         raise ValueError("steps must be positive")
     if seq_len < 1 or vocab_size < 2 or batch_size < 1:
         raise ValueError("seq_len and batch_size must be positive; vocab_size must be at least 2")
+    if eval_seq_len is not None and eval_seq_len <= seq_len:
+        raise ValueError("eval_seq_len must be greater than the training seq_len")
     if not 0 <= shift:
         raise ValueError("shift must be nonnegative")
 
@@ -76,7 +81,7 @@ def run_positional_ablation(
 
     rngs = {mode: np.random.default_rng(seed + 1) for mode in modes}
     optimizers = {mode: Adam(models[mode].parameters(), lr=lr) for mode in modes}
-    metrics: dict[str, dict[str, float | int]] = {}
+    metrics: dict[str, dict[str, Any]] = {}
     for mode in modes:
         model = models[mode]
         optimizer = optimizers[mode]
@@ -100,20 +105,35 @@ def run_positional_ablation(
         eval_logits, _ = model(eval_tokens)
         metrics[mode] = {
             "parameter_count": counts[mode],
-            "active_parameter_count": counts[mode],
+            "trainable_parameter_count": counts[mode],
+            "active_parameter_count": None,
             "initial_loss": initial_loss,
             "final_loss": final_loss,
             "eval_accuracy": _accuracy(eval_logits.data, eval_targets),
         }
+        if eval_seq_len is not None:
+            longer_tokens, longer_targets = toroidal_copy_batch(
+                np.random.default_rng(seed + 3), 64, eval_seq_len, vocab_size, shift
+            )
+            longer_logits, _ = model(longer_tokens)
+            metrics[mode]["longer_evaluation"] = {
+                "seq_len": eval_seq_len,
+                "eval_accuracy": _accuracy(longer_logits.data, longer_targets),
+            }
 
     return {
         "task": "synthetic_cyclic_copy",
         "evidence_scope": "descriptive synthetic ablation; not a real-corpus benchmark",
         "comparison": "Z_74 rotary vs continuous RoPE; both retain the same learned circular-bank bias",
+        "active_parameter_count_status": "NOT_MEASURED",
         "matched_parameter_count": counts[modes[0]],
         "matched_parameter_schema": names,
         "shared_settings": {
             "seq_len": seq_len,
+            "eval_seq_len": eval_seq_len,
+            "training_bias_buckets_accessed_per_head": int(
+                np.unique(toroidal_relative_bias_indices(seq_len)).size
+            ),
             "vocab_size": vocab_size,
             "shift": shift,
             "steps": steps,

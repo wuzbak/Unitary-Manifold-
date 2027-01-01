@@ -1096,11 +1096,29 @@
       "description": "Product 44 AxiomZero Weave operating contracts, actual integrations and explicit boundaries",
       "category": "tools",
       "status": "REGISTERED",
-      "updated": "2026-11-06",
-      "sha256": "7d3d55853e2b47a4529640fa5783d50c6cf2568f8dcda9062f4b5f6523428c0a",
-      "size_bytes": 16582,
-      "reseal_note": "Close PR review findings by preserving in-flight local edits during backend sync and preventing corpus Python execution during evidence retrieval; retain current/historical selection and explicit boundary tests.",
+      "updated": "2027-01-01",
+      "sha256": "f71611469f38396fbca0259766d7c6007cfa7e1c03bff51f4a05c83fb723b3fa",
+      "size_bytes": 18448,
+      "reseal_note": "Record deployed webspace worker-state differences and the all-empty reconciliation observation.",
       "reseal_history": [
+        {
+          "updated": "2027-01-01",
+          "sha256": "f03ad1aa44d213439555cd090742d984b7fcd372820f6e7f627207deda68413c",
+          "size_bytes": 17697,
+          "reseal_note": "Document the local five-state worker contract, scheduler blocking, optional empty recall and unverified webspace parity."
+        },
+        {
+          "updated": "2027-01-01",
+          "sha256": "c643184ebf262129f5a8040e78f7853db4217ddde8a9a9eb4bd8489b3165b0a8",
+          "size_bytes": 17084,
+          "reseal_note": "Document fail-closed stage failures, explicit worker-reported timeouts and the remaining webspace vocabulary gap."
+        },
+        {
+          "updated": "2026-11-06",
+          "sha256": "7d3d55853e2b47a4529640fa5783d50c6cf2568f8dcda9062f4b5f6523428c0a",
+          "size_bytes": 16582,
+          "reseal_note": "Close PR review findings by preserving in-flight local edits during backend sync and preventing corpus Python execution during evidence retrieval; retain current/historical selection and explicit boundary tests."
+        },
         {
           "updated": "2026-11-05",
           "sha256": "faab0463ca3a6abb67fddc77a8a5b795d6de81babe3ededb7d1217d9c61c73e6",
@@ -3205,11 +3223,53 @@
       "description": "Product 43 Windows runtime integration and contracts: README.md",
       "category": "apps",
       "status": "REGISTERED",
-      "updated": "2026-11-06",
-      "sha256": "ebbabb245c28f24ae71ede6c92e5c7e89a42080bd13d402c008d395fed05b3d2",
-      "size_bytes": 25647,
-      "reseal_note": "Steward-approved bounded ten-minute inference shared by ownership, answering and optional review, with explicit slower-CPU disclosure and research startup allowance; correctness and safety unchanged.",
+      "updated": "2027-01-01",
+      "sha256": "5c94cde7d7d61d601a752d0ad3debfaaf3f2fed8f8dbefc0c84f0cd394e6c1cb",
+      "size_bytes": 32990,
+      "reseal_note": "Document the constant-token positional limitation and its scoped experimental evidence.",
       "reseal_history": [
+        {
+          "updated": "2027-01-01",
+          "sha256": "d2e4417907a099182e0e4c744f2862c8c26a6d86be716e6fa9e52f377e8c9858",
+          "size_bytes": 31649,
+          "reseal_note": "Record measured live webspace and local Python benchmarks with their distinct tasks and architectures."
+        },
+        {
+          "updated": "2027-01-01",
+          "sha256": "0a721dc0abc8369b0a9066b4b43e49395ce0be0624b5c089bf0d3e35346a22c4",
+          "size_bytes": 30532,
+          "reseal_note": "Map the webspace invariants to scoped Python checks and record the dated public source export."
+        },
+        {
+          "updated": "2027-01-01",
+          "sha256": "cbb1b7c3aa291ffc81d8f64d67aa9d8f1482d71b82657db9805e2395b0512918",
+          "size_bytes": 29901,
+          "reseal_note": "Record the dated public webspace source export and scope the deployed phase comparison to the legacy model."
+        },
+        {
+          "updated": "2027-01-01",
+          "sha256": "99d3c03a83ed6a8dfd158379b9286e732e4f9566eb5c7446636dc2159f40b05c",
+          "size_bytes": 29396,
+          "reseal_note": "Record an observed deployed webspace phase comparison and distinguish its architecture from the Python implementation."
+        },
+        {
+          "updated": "2027-01-01",
+          "sha256": "d60314c0b4ba2f50fe8d1177de3f33a0e7dac3544ff6369a4ac087e10303903d",
+          "size_bytes": 27779,
+          "reseal_note": "Document the longer-sequence synthetic ablation, measured results, trainable versus active counts, and parity limitations."
+        },
+        {
+          "updated": "2027-01-01",
+          "sha256": "cac5d987939ced119221a018b3160fbc39e70e0d75da259274c734afb3aee947",
+          "size_bytes": 26190,
+          "reseal_note": "Disclose separate Python and browser implementations and the unverified cross-implementation parity boundary."
+        },
+        {
+          "updated": "2026-11-06",
+          "sha256": "ebbabb245c28f24ae71ede6c92e5c7e89a42080bd13d402c008d395fed05b3d2",
+          "size_bytes": 25647,
+          "reseal_note": "Steward-approved bounded ten-minute inference shared by ownership, answering and optional review, with explicit slower-CPU disclosure and research startup allowance; correctness and safety unchanged."
+        },
         {
           "updated": "2026-11-05",
           "sha256": "252ddfb733f84660df35c4576283f08a65b3440b26fe9f5d650aa50801ef3d81",
