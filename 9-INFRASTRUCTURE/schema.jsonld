@@ -8,10 +8,10 @@
     "value": "10.5281/zenodo.19584531"
   },
   "name": "The Unitary Manifold: A 5D Gauge Geometry of Emergent Irreversibility",
-  "headline": "The Unitary Manifold (v18.2 — 208 Core Pillars + 537+ Total Pillars + Ω₀, ~46,955+ Tests)",
-  "description": "A five-dimensional Kaluza-Klein framework in which thermodynamic irreversibility, information flow, and quantum transition asymmetry are unified as projections of a single higher-dimensional geometry. The Walker-Pearson field equations show that the Second Law of Thermodynamics is a geometric identity rather than a statistical postulate. v18.2: Pillar 537 (Shadow-Pair Parent Derivation — K_CS=74 and c_s=12/37 derived from pre-Z₂-projection parent integer n_before=6 without observational input). ToE score 100% (28.0/28). Primary falsifier: LiteBIRD β ∈ {0.273°, 0.331°} ~2032. 2027 window: DESI DR3/JUNO DR1/SO DR1 drill-verified READY.",
-  "version": "18.2",
-  "datePublished": "2026-07-01",
+  "headline": "The Unitary Manifold (repository status v38.9; qualified evidence and open foundations)",
+  "description": "The Unitary Manifold (UM) is a proposed five-dimensional Kaluza-Klein framework. The repository records mathematical derivations, symbolic and numerical checks, software, empirical inputs, exploratory applications, and unresolved obligations with bounded evidence scopes. Current status v38.9 (2026-11-11) records 208 registered core pillars and 1,138 tracked slots; these registry labels, tests, and Lean declaration counts are not physical-closure certificates. Pillar 1138 is a linearized fixed-background zero-mode radion-gauge coordinate-time result. The general action-to-evolution obligation and declared relaxation-time law remain open. See STATUS.md, docs/TRUTH_LAYER.md, FALLIBILITY.md, and proof/TIER_1_FORMAL.md. External empirical confirmation remains unresolved; LiteBIRD birefringence is a future falsification test, not a confirmation.",
+  "version": "38.9",
+  "dateModified": "2027-01-01",
   "author": {
     "@type": "Person",
     "name": "ThomasCory Walker-Pearson",
@@ -20,7 +20,6 @@
       "name": "AxiomZero Technologies & Consulting, SPC — Duvall, WA, USA (Chief Purpose Officer)"
     }
   },
-  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "url": "https://wuzbak.github.io/Unitary-Manifold-/",
   "sameAs": "https://doi.org/10.5281/zenodo.19584531",
   "codeRepository": "https://github.com/wuzbak/Unitary-Manifold-",
@@ -51,18 +50,8 @@
   "about": [
     {
       "@type": "DefinedTerm",
-      "name": "Walker-Pearson field equations",
-      "description": "G_μν + λ²(H_μρH_ν^ρ − ¼g_μν H²) + αRφ²g_μν = 8πG₄ T_μν"
-    },
-    {
-      "@type": "DefinedTerm",
-      "name": "Unified Equation of the Unitary Manifold (UEUM)",
-      "description": "Ẍ^a + Γ^a_{bc}Ẋ^bẊ^c = G_U^{ab}∇_b S_U + δ/δX^a(Σ A_{∂,i}/4G + Q_top)"
-    },
-    {
-      "@type": "DefinedTerm",
-      "name": "Final Theorem (FTUM)",
-      "description": "Fixed point Ψ* of U = I + H + T such that UΨ* = Ψ*"
+      "name": "Foundation reassessment",
+      "description": "Current scope, evidence boundaries, and unresolved obligations are documented in docs/TRUTH_LAYER.md#foundation-reassessment."
     }
   ],
   "citation": {
@@ -79,7 +68,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "src/core/evolution.py",
-      "description": "Walker-Pearson explicit-Euler time integrator; FieldState dataclass"
+      "description": "Field evolution implementation; see current documentation for sector-specific scope and limitations"
     },
     {
       "@type": "SoftwareSourceCode",

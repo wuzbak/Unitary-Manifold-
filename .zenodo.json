@@ -1,13 +1,12 @@
 {
-  "title": "The Unitary Manifold: A 5D Gauge Geometry of Emergent Irreversibility (v35.7)",
-  "version": "v35.7",
+  "title": "The Unitary Manifold: A 5D Gauge Geometry of Emergent Irreversibility (v38.9)",
+  "version": "v38.9",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>We present the Unitary Manifold (UM), a five-dimensional Kaluza-Klein framework in which thermodynamic irreversibility, information flow, and quantum transition asymmetry are unified as projections of a single higher-dimensional geometry. Dimensional reduction of the 5D Einstein-Hilbert action yields a 4D effective action whose field equations — the Walker-Pearson equations — show that the Second Law of Thermodynamics is a geometric identity rather than a statistical postulate.</p><p>v35.7 (2026-09-04): 208 hardgated core pillars, 1,050 total tracked pillar slots, next slot 1,051. Latest verified full regression in branch history: 63,732 passed · 23 skipped · 12 deselected · 0 failed. Lean4 corpus: 3,988 theorems.</p><p>Epistemic status: repository-level internal mathematical self-consistency is established across the tracked pillar set; external empirical confirmation remains pending. Open lanes remain explicit and unchanged, including CMB amplitude architecture-limit residuals, flavor/UV compactification architecture limits, DESI DR3 monitoring, LiteBIRD birefringence decision window, and non-perturbative QG irreducible limits.</p><p>Primary falsifier: LiteBIRD CMB polarization rotation angle β ∈ {0.273°, 0.331°} (~2032), falsified if β falls outside [0.22°, 0.38°] or in the [0.29°, 0.31°] gap.</p><p>Theory, framework, and scientific direction: ThomasCory Walker-Pearson. Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI).</p>",
+  "description": "<p>The Unitary Manifold (UM) is a proposed five-dimensional Kaluza-Klein framework. This repository records derivations, symbolic and numerical checks, software, empirical inputs, exploratory applications, and open obligations; these evidence classes have bounded scopes.</p><p>Current repository status v38.9 (2026-11-11): 208 registered core pillars, 1,138 tracked slots, and next slot 1,139. Registry labels, test receipts, and Lean declaration counts are not physical-closure certificates. Pillar 1138 derives a linearized fixed-background zero-mode radion-gauge coordinate-time sector; Pillar 1135 covers a separate restricted planar radion sector. Neither closes the general action-to-evolution obligation or derives the declared relaxation-time law. See STATUS.md, docs/TRUTH_LAYER.md, FALLIBILITY.md, and proof/TIER_1_FORMAL.md for current scope and evidence.</p><p>The repository records separate validation scopes: tests/ 62,409 passed, 69 skipped, 66 deselected; recycling/ 316 passed; Unitary Pentad 3,088 passed, 3 skipped. These are status-file receipts from separate commands, not a single combined or whole-repository clearance; the default slow-test filter applied to tests/. The planned package contains the full repository snapshot and 22-paper PsiCat Whitepaper collection. Papers carry per-paper editorial statuses; none is claimed to be externally peer-reviewed. External empirical confirmation remains unresolved. LiteBIRD birefringence is a future falsification test, not a confirmation.</p><p>Theory, framework, and scientific direction: ThomasCory Walker-Pearson. Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI).</p>",
   "access_right": "open",
   "license": "other-open",
   "doi": "10.5281/zenodo.19584531",
-  "publication_date": "2026-09-04",
   "keywords": [
     "Kaluza-Klein",
     "5D geometry",
@@ -37,7 +36,7 @@
     }
   ],
   "language": "eng",
-  "notes": "Theory, framework, and scientific direction: ThomasCory Walker-Pearson. Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI). Dedicated to the Defensive Public Commons — free for all humanity, forever.",
+  "notes": "Theory, framework, and scientific direction: ThomasCory Walker-Pearson. Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI). Review current scope and evidence in STATUS.md, docs/TRUTH_LAYER.md, FALLIBILITY.md, and proof/TIER_1_FORMAL.md.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/wuzbak/Unitary-Manifold-",
