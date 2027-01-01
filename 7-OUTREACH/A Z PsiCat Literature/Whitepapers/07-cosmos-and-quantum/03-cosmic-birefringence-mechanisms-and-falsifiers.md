@@ -211,16 +211,17 @@ That is distinct from the separate canonical isotropic falsification rule.
 
 ## 6. Falsification rules and source conflicts
 
-The preregistration defines its principal rule as a measurement outside
-\([0.22^\circ,0.38^\circ]\) or inside \([0.29^\circ,0.31^\circ]\), at
-\(\geq3\sigma\) in the preregistration and
-`3-FALSIFICATION/FALSIFICATION_CONDITIONS.md`. It separately lists
-\(\beta<0.07^\circ\) and \(\beta>0.50^\circ\) at \(3\sigma\) as kill
-conditions. Other repository summaries use different significance wording,
-including an older \(>1\sigma\) statement in `3-FALSIFICATION/BIG_QUESTIONS.md`;
-that conflict should be reconciled in canonical publication sources.
-`docs/TRUTH_LAYER.md` identifies this birefringence test as the primary
-falsifier. A future result is not current confirmation.
+The preregistered primary rule is controlling and unchanged: a measurement
+outside \([0.22^\circ,0.38^\circ]\) or inside \([0.29^\circ,0.31^\circ]\), at
+\(\geq3\sigma\), falsifies the braided-winding mechanism. The separate
+\(\beta<0.07^\circ\) and \(\beta>0.50^\circ\) thresholds in
+`3-FALSIFICATION/FALSIFICATION_CONDITIONS.md` are additional listed kill
+conditions, not replacements for the preregistration. Older summaries with
+different significance wording, including the \(>1\sigma\) statement in
+`3-FALSIFICATION/BIG_QUESTIONS.md`, are documentation conflicts to correct;
+they do not revise the registered primary rule. `docs/TRUTH_LAYER.md` also
+identifies this test as the primary falsifier. LiteBIRD is future evidence,
+not current confirmation.
 
 Before publication, several details need to remain visible:
 
@@ -243,9 +244,11 @@ Before publication, several details need to remain visible:
   uncertainties need a dedicated
   estimator/forecast source and harmonized scope.
 
-This paper does not silently choose between inconsistent local statements.
-The project's designated authority should resolve them in canonical sources
-before the same threshold is copied into every broadcast surface.
+This paper keeps the secondary derivation and forecast conflicts visible, but
+does not treat them as exceptions to, or reasons to defer, the primary
+preregistered falsification. Broadcast surfaces should state the registered
+rule as controlling and identify secondary paths and forecast uncertainties
+separately.
 
 ## 7. Evidence register
 
