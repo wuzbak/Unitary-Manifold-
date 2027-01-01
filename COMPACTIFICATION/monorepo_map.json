@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8915,
+  "file_count": 8922,
   "lanes": {
     "az_ip": 2703,
     "compactification": 9,
-    "other": 5786,
+    "other": 5793,
     "psicat_articles": 357,
     "psicat_books": 60
   },
@@ -31,7 +31,7 @@
     "6-MONOGRAPH": 20,
     "7-OUTREACH": 979,
     "8-SAFETY": 8,
-    "9-INFRASTRUCTURE": 269,
+    "9-INFRASTRUCTURE": 271,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
     "AOS": 93,
@@ -92,10 +92,10 @@
     "data": 4,
     "demo.ipynb": 1,
     "docker-compose.yml": 1,
-    "docs": 103,
+    "docs": 105,
     "dvc.yaml": 1,
     "firebase.json": 1,
-    "hf-spaces": 54,
+    "hf-spaces": 55,
     "lean4": 163,
     "lodge": 14,
     "manuscript": 6,
@@ -115,7 +115,7 @@
     "src": 1668,
     "ten-proofs-oai.pdf": 1,
     "terrifying-theories": 1,
-    "tests": 1574,
+    "tests": 1576,
     "unit-distance-proof.pdf": 1,
     "unitary_manifold": 1
   },
@@ -31136,7 +31136,19 @@
       "lane": "other"
     },
     {
+      "path": "9-INFRASTRUCTURE/divergence_ledger.json",
+      "top_level": "9-INFRASTRUCTURE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "9-INFRASTRUCTURE/docs/semantic-bridge.md",
+      "top_level": "9-INFRASTRUCTURE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "9-INFRASTRUCTURE/generate_divergence_ledger.py",
       "top_level": "9-INFRASTRUCTURE",
       "kind": "file",
       "lane": "other"
@@ -37208,6 +37220,12 @@
       "lane": "other"
     },
     {
+      "path": "docs/CROSS_SURFACE_AGENT_ISSUE_TRIAGE.md",
+      "top_level": "docs",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "docs/DESI_DR3_DECISION_BRIEF.md",
       "top_level": "docs",
       "kind": "file",
@@ -37221,6 +37239,12 @@
     },
     {
       "path": "docs/DESI_WA_FALSIFICATION_PROTOCOL.md",
+      "top_level": "docs",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "docs/ECOSYSTEM_SOURCE_CONTRACT.md",
       "top_level": "docs",
       "kind": "file",
       "lane": "other"
@@ -38043,6 +38067,12 @@
     },
     {
       "path": "hf-spaces/space_core/live_status.py",
+      "top_level": "hf-spaces",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "hf-spaces/space_core/repository_source.py",
       "top_level": "hf-spaces",
       "kind": "file",
       "lane": "other"
@@ -51848,6 +51878,12 @@
       "lane": "other"
     },
     {
+      "path": "tests/test_divergence_ledger.py",
+      "top_level": "tests",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "tests/test_dual_cft_spectrum.py",
       "top_level": "tests",
       "kind": "file",
@@ -52329,6 +52365,12 @@
     },
     {
       "path": "tests/test_gw_yukawa_derivation.py",
+      "top_level": "tests",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "tests/test_hf_repository_source.py",
       "top_level": "tests",
       "kind": "file",
       "lane": "other"
