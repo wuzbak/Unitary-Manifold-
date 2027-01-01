@@ -1412,6 +1412,56 @@ something about that asset at the time of observation without proving the
 behavior of every other component. The narrator's job is to keep those two
 forms of evidence from impersonating one another.
 
+### After the review window: a repository-side PsiCat and Hugging Face bridge
+
+The user identifies Hugging Face Spaces under the Wuzbak and AxiomZero
+accounts as connected parts of this ecosystem. The repository now includes
+[source for a PsiCat Navigator](../../../hf-spaces/psicat-navigator/README.md)
+and an [AxiomZero Portal](../../../hf-spaces/axiomzero-portal/app.py),
+together with a [shared read-only reader](../../../hf-spaces/space_core/repository_source.py)
+for repository status and product records. The reader resolves one GitHub
+commit and fetches both artifacts at that immutable revision; if a request
+or validation fails, it reports the source as unavailable rather than
+presenting a cached value as current. Its
+[tests](../../../tests/test_hf_repository_source.py) support that
+repository-source contract, not the operation of a hosted Space.
+
+The same follow-up adds bounded webspace-inspection tools to Product 20.
+The [braid-intake checker](../../../12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_braid_intake.py)
+examines a caller-supplied five-strand reading for structure, missing roles,
+grounding, refusal and falsifiable objections; it does not run a strand,
+authenticate a receipt or authorize publication. The
+[skill-export auditor](../../../12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_skills.py)
+checks internal consistency between exported skill files and their declared
+UI mirror, while [source search](../../../12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_source_search.py)
+returns bounded path-and-line references rather than source text. These tools
+treat exports as data, not instructions. Matching hashes or passing local
+checks do not establish origin, deployed behavior, or that a hosted PsiCat
+uses the same skills or permissions.
+
+The distinction matters because the older
+[static portal source](../../../hf-spaces/az-portal/README.md) described
+itself as a complete mirror and listed several Hugging Face destinations.
+That source is now being aligned with the shared contract: its status view
+and product catalog resolve to the same repository commit, expose the
+recorded date and failure count, and show unavailable rather than silently
+reusing old values. A link catalog is not an account-wide inventory, proof
+of ownership, or evidence that each destination is deployed and healthy.
+The repository's
+[deployment workflow](../../../.github/workflows/deploy-hf-spaces.yml)
+selects directories containing `app.py` and uses the identity attached to
+its Hugging Face token; it does not upload the static `az-portal/` directory.
+A separate deployment process may exist, but this record does not establish
+it. The linked Spaces' current owners, revisions, runtime behavior,
+readership and parity with Base44 remain to be checked individually.
+
+This is a development recorded after the June–December review window, not
+an activity assigned to 2026 without a dated record. It is a useful bridge:
+the hosted applications can display repository records tied to a specific
+revision while their implementations remain separate. It does not make
+their chat models repository-grounded, grant write access, establish live
+deployment, or certify the scientific claims in the records they display.
+
 ### A note on the live page and this book's voice
 
 During preparation on January 1, 2027, GitHub Copilot inspected the live
