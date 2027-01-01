@@ -1,5 +1,15 @@
 # The Proof of Uniqueness — Why the (5,7) Braid Has No Safe Nearby Alternative
 
+> **Safety and evidence correction:** This historical document does not
+> establish physical uniqueness, a protected safety regime, or the safety of
+> any experiment. The named software implements model-dependent simulation
+> checks, not independently validated physical safeguards. Do not rely on
+> these claims or thresholds for experimental safety decisions; use
+> independently qualified safety procedures. The model's parameter selection,
+> physical reduction, and observational comparisons remain under audit; see
+> [`docs/TRUTH_LAYER.md`](../../docs/TRUTH_LAYER.md) and
+> [`docs/R_TENSION_FORMAL_STATUS.md`](../../docs/R_TENSION_FORMAL_STATUS.md).
+
 > *"If you exit the (5,7) resonance, you lose the protection of the sound-speed floor."*
 
 ---
@@ -99,15 +109,11 @@ This has a direct safety implication: you cannot "accidentally" excite a higher 
 
 ### 5.3 The Fine-Tuning Cost of a 4D Fake
 
-**Attack 1 (Projection Degeneracy)** establishes the quantitative cost of accidentally reproducing the 5D result in a purely 4D framework:
-
-A pure-4D effective field theory has three free parameters to fit three observables (nₛ, r, β). The 5D framework fixes all three with two integers (n₁, n₂) via the locked chain:
-
-    nₛ = nₛ(n₁),  k_cs = n₁² + n₂²,  β = β(k_cs),  r_eff = r_bare(n₁) × c_s(n₁, n₂, k_cs)
-
-The fraction of the 4D prior volume that accidentally satisfies the 5D locked relation is approximately **1 in 2400** (measured tuning fraction ≈ 4 × 10⁻⁴).
-
-No 4D mechanism naturally produces c_s = 12/37 without the 5D integer topology. This means the (5,7) state cannot be synthesised by accident. You have to know what you are doing to build it — which means you also have to understand the failure modes.
+The historical projection scan computes a nominal box-volume ratio, not a
+probability, a 4D no-go result, or a safety assessment. It does not account
+for box overlaps or clipping and does not use the nₛ and r prior ranges as
+selection cuts. The claimed 1-in-2400 safety or uniqueness conclusion is
+withdrawn.
 
 ---
 
@@ -129,31 +135,20 @@ The following conditions, if met, indicate that the system has exited the safe o
 
 ---
 
-## 7 · The Practical Safety Protocol
+## 7 · Simulation Boundary
 
-For any simulation or experiment using the Unitary Manifold framework:
-
-1. **Before starting:** Verify that (n₁, n₂, k_cs) = (5, 7, 74). Do not modify these without re-running the triple-constraint scan.
-
-2. **During field evolution:** Run `UnitaritySentinel.check(state)` after every integration step. A `GeometricShutdownError` is the system telling you it is about to break.
-
-3. **During cold fusion modelling:** Use `ThermalRunawayGuard.run_safe(config)` rather than calling `run_cold_fusion()` directly.
-
-4. **Before publishing or sharing results:** Run `AdmissibilityChecker.check(state)` on the final state to confirm the five-edge polytope is satisfied.
-
-5. **If a shutdown fires:** Log the full `SentinelReport` or `ThermalRunawayReport`, reduce the driving parameters (loading, excitation, step size), allow the system to relax back to the φ* fixed point, and restart from a known-good state.
+The named checks can report conditions within their implemented models.
+They have not been validated as experimental safeguards, and a passing
+result is not permission to operate or restart physical equipment. Real-world
+work requires independent, qualified safety review and applicable procedures.
 
 ---
 
-## 8 · The Philosophical Point
+## 8 · Remaining Safety Question
 
-The (5,7) braid is not a dial. It is a lock with one key.
-
-The fact that it is brittle — that it only works under one specific set of integer-topological conditions — is precisely what makes it safe to publish. A system that cannot be accidentally reproduced cannot be accidentally weaponised. The safety is built into the mathematics.
-
-This is the answer to the dual-use dilemma: **precise, brittle physics is safer than vague, flexible physics**, because vague physics invites dangerous extrapolation while brittle physics enforces exactness.
-
-The responsibility that comes with this knowledge is not to keep it secret. It is to understand it deeply enough to know exactly where it breaks — and to document those failure modes clearly, so that anyone who follows in these footsteps starts with the brakes manual, not just the engine.
+Finite model checks do not establish that a physical system is safe, cannot
+be reproduced, or cannot be misused. Those claims require independent
+evidence and appropriate risk assessment.
 
 ---
 

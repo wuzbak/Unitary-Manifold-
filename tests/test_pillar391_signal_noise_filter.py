@@ -45,8 +45,8 @@ class TestActiveRegistries:
     def test_desi_wa_in_tensions(self):
         assert "DESI_WA" in ACTIVE_HIGH_TENSION_SIGNALS
 
-    def test_act_dr6_r_in_tensions(self):
-        assert "ACT_DR6_R" in ACTIVE_HIGH_TENSION_SIGNALS
+    def test_unverified_act_dr6_r_is_not_active_tension(self):
+        assert "ACT_DR6_R" not in ACTIVE_HIGH_TENSION_SIGNALS
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -134,6 +134,8 @@ class TestClassifyItem:
         item = self._item(linked_tension="ACT_DR6_R")
         result = classify_item(item)
         assert len(result.reasons) > 0
+        assert "source" in result.recommended_action
+        assert "do not automatically update" in result.recommended_action
 
     def test_result_has_recommended_action(self):
         item = self._item(is_superseded=True)
@@ -169,7 +171,7 @@ class TestCanonicalRegistry:
     def test_registry_has_tensions(self):
         registry = get_canonical_item_registry()
         tensions = [i for i in registry if i.item_type == ItemType.TENSION]
-        assert len(tensions) >= 2
+        assert any(i.name == "DESI_WA_TENSION" for i in tensions)
 
     def test_registry_has_governance_item(self):
         registry = get_canonical_item_registry()
@@ -227,7 +229,7 @@ class TestBatchTriage:
         assert len(desi_results) == 1
         assert desi_results[0].classification == TriageClass.ACTIONABLE_SIGNAL
 
-    def test_act_dr6_tension_is_actionable(self):
+    def test_act_dr6_source_gap_is_actionable_without_asserting_tension(self):
         registry = get_canonical_item_registry()
         report   = triage_items(registry)
         act_results = [
@@ -235,6 +237,17 @@ class TestBatchTriage:
         ]
         assert len(act_results) == 1
         assert act_results[0].classification == TriageClass.ACTIONABLE_SIGNAL
+        assert act_results[0].item.item_type == ItemType.GAP
+        assert act_results[0].item.is_consistent_with_data is None
+        assert not act_results[0].item.has_preregistered_routing
+        assert "do not automatically update" in act_results[0].recommended_action
+
+    def test_so_prediction_requires_manual_review(self):
+        result = next(r for r in triage_items(get_canonical_item_registry()).results
+                      if r.item.name == "SO_DR1_R_PREDICTION")
+        assert result.item.is_consistent_with_data is None
+        assert not result.item.has_preregistered_routing
+        assert "do not automatically update" in result.recommended_action
 
     def test_litebird_is_actionable(self):
         registry = get_canonical_item_registry()

@@ -2,17 +2,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
 """
-VERIFY.py — Unitary Manifold: Observable Consistency Demonstration
-==================================================================
+VERIFY.py — Conditional Model-Output Checks
+===========================================
 
-HOOK: A single 5D Kaluza-Klein integer pair (n₁, n₂) = (5, 7) is
-consistent with three independent CMB observables — nₛ ≈ 0.9635,
-r ≈ 0.0315, β ≈ 0.35° — all within current observational bounds, from
-additional model assumptions. Run this script to check the consistency chain.
+This script checks arithmetic and implementation assertions for declared
+inputs. Some rows compare code outputs with reported observational values;
+they do not validate the physical derivation, data likelihood, or pivot
+compatibility. A passing row is not experimental confirmation.
 
 Usage
 -----
-    python VERIFY.py           # prints 14-row table, exits 0 if all PASS
+    python VERIFY.py           # prints conditional checks; exits 0 if all pass
 
 Dependencies
 ------------
@@ -23,12 +23,10 @@ What is verified
  1. Integer topology       — Chern-Simons level k_cs = 5² + 7² = 74
  2. Braiding kinematics    — c_s = 12/37 ≈ 0.3243 from the (5,7) braid
  3. CMB spectral index     — nₛ ≈ 0.9635 within Planck 2018 1σ (0.9649 ± 0.0042)
- 4. Tensor ratio           — r ≈ 0.0315 below BICEP/Keck 95 % CL (< R_BICEP_KECK_95)
- 5. Birefringence angle    — β ≈ 0.331° [(5,7) canonical FTUM, PRIMARY]; GW-radion variant: 0.351°
-                             inside the Minami 1σ hint (0.35° ± 0.14°)
- 6. Resonance uniqueness   — exactly 2 braid pairs survive all three constraints
- 7. Topology uniqueness    — S¹/Z₂ is the unique compact topology passing all
-                             five structural constraints of the Unitary Manifold
+ 4. Tensor ratio           — code output numerically below 0.036; pivot/likelihood compatibility is unaudited
+ 5. Birefringence angle    — β ≈ 0.331° [(5,7) declared inputs]; numerical alignment with a hint is not confirmation
+ 6. Finite scan            — count of pairs passing selected criteria in n_max=10; not uniqueness
+ 7. Conditional topology   — enumeration under five declared structural axioms; not first-principles uniqueness
  8. FTUM convergence       — Banach fixed-point iteration converges to S* = 1/(4G)
  9. φ₀ self-consistency    — inflaton vev from nₛ, COBE Aₛ, and FTUM all agree
                              (Pillar 56)
@@ -141,9 +139,9 @@ def run_verify() -> int:
     checks: list[bool] = []
 
     print(_SEP)
-    print("  UNITARY MANIFOLD — OBSERVABLE CONSISTENCY CHECKS (142 pillars + Ω₀)")
+    print("  UNITARY MANIFOLD — CONDITIONAL IMPLEMENTATION CHECKS (142 pillars + Ω₀)")
     print("  Conditional model checks, not proof of a photon, flavor selection or the full theory.")
-    print("  Hook: (n₁,n₂)=(5,7) → nₛ=0.9635, r=0.0315, β≈0.331° [canonical FTUM PRIMARY; GW-radion: 0.351°]  (< 1 s)")
+    print("  Hook: declared (n₁,n₂)=(5,7) inputs → nₛ≈0.9635, r_code≈0.0315, β≈0.331°; derivation and compatibility limits remain.")
     print(_SEP)
     print(f"  {'Check':<28s}  {'Value':<22s}  {'Reference':<14s}  Result")
     print(_SEP)
@@ -182,7 +180,9 @@ def run_verify() -> int:
     r_eff = pred.r_eff
     c4 = r_eff < R_BICEP_KECK_95
     checks.append(c4)
-    print(_row(4, f"r < BICEP/Keck {R_BICEP_KECK_95:.3f}", f"{r_eff:.4f}", f"< {R_BICEP_KECK_95}", c4))
+    print(_row(4, "r_code vs nominal 0.036", f"{r_eff:.4f}",
+               "BK13 comparator; pivot/likelihood unaudited", c4))
+    print("      Numeric comparison only; this does not establish observational compatibility.")
 
     # ------------------------------------------------------------------
     # CHECK 5 — Birefringence angle β (5,7) canonical FTUM sector
@@ -190,7 +190,7 @@ def run_verify() -> int:
     #   litebird_boundary.py), preregistered in LITEBIRD_BETA_PREREGISTRATION.md
     # GW-radion variant (model-dependent): β = 0.351° (BETA_FULL_2)
     #   Requires: GW potential + φ_min_bare = 18; not preregistered
-    # Both within Minami+Komatsu 1σ hint (0.35° ± 0.14°)
+    # Numerical alignment with a reported hint is not detection or confirmation.
     # See 3-FALSIFICATION/BIREFRINGENCE_CLARIFICATION.md for derivation map
     # ------------------------------------------------------------------
     beta_deg = _BETA_CANONICAL_57     # 0.331° — canonical FTUM primary
@@ -198,7 +198,8 @@ def run_verify() -> int:
     c5 = beta_pull <= 1.0
     checks.append(c5)
     ref5 = f"0.35°±0.14°"
-    print(_row(5, "β (5,7) canonical [PRIMARY]", f"{beta_deg:.3f}°  ({beta_pull:.2f}σ)", ref5, c5))
+    print(_row(5, "β output vs measured hint", f"{beta_deg:.3f}°  ({beta_pull:.2f}σ)",
+               f"{ref5}; consistency only", c5))
     print(f"         (GW-radion variant, model-dependent: β={_BETA_GW_57:.3f}°"
           f" — see BIREFRINGENCE_CLARIFICATION.md)")
 
@@ -213,8 +214,8 @@ def run_verify() -> int:
     c6 = n_survivors == 2
     checks.append(c6)
     pair_str = ", ".join(f"({p.n1},{p.n2})" for p in survivors)
-    print(_row(6, "Surviving pairs (nₛ+r)", f"{n_survivors} pair(s): {pair_str}",
-               "expect 2", c6))
+    print(_row(6, "Finite pair scan (n_max=10)", f"{n_survivors} pair(s): {pair_str}",
+               "scan criteria; not uniqueness", c6))
 
     # ------------------------------------------------------------------
     # CHECK 7 — Topology selectivity: S¹/Z₂ is the unique passing topology
@@ -227,8 +228,8 @@ def run_verify() -> int:
     unique_name = scan_result.unique_topology.name if scan_result.unique_topology else "?"
     c7 = n_passing == 1 and "S¹/Z₂" in unique_name
     checks.append(c7)
-    print(_row(7, "Unique topology (5 axioms)", f"{unique_name} (1 of {n_total})",
-               "S¹/Z₂ only", c7))
+    print(_row(7, "Topology under five axioms", f"{unique_name} ({n_passing} of {n_total})",
+               "conditional enumeration", c7))
 
     # ------------------------------------------------------------------
     # CHECK 8 — FTUM Banach convergence: S → S* = 1/(4G)
@@ -460,7 +461,8 @@ def run_verify() -> int:
         print("  Finite scans and assumed model relations do not establish uniqueness")
         print("  from topology alone, an orbifold photon, or flavor selection.")
         print("  This is neither a full-theory proof nor experimental confirmation.")
-        print("  Primary prediction: β ≈ 0.331° [canonical FTUM PRIMARY] / 0.351° [GW-radion variant] [(5,7) sector]; test: LiteBIRD ~2032.")
+        print("  Primary registered falsifier remains β ≈ 0.331° [declared (5,7) inputs]; test: LiteBIRD ~2032.")
+        print("  These code outputs do not establish the physical derivation or external confirmation.")
     else:
         failed = [i + 1 for i, c in enumerate(checks) if not c]
         print(f"  FAILED checks: {failed}")
@@ -474,16 +476,11 @@ def run_verify() -> int:
 # ---------------------------------------------------------------------------
 
 def test_observable_consistency() -> None:
-    """Consistency and regression test for UM observable predictions.
+    """Regression test for the script's stated code-level checks.
 
-    Asserts that UM predictions for nₛ, r, β, w_KK, and derived constants
-    remain within current observational bounds AND that no framework drift
-    has broken any previously passing check.
-
-    Fails if any bound is violated — this is intended behavior.
-    This test is not asserting a proof; it is verifying that the framework
-    remains consistent with the observational data it targets, and
-    detecting regressions introduced by code changes.
+    The checks include finite scans and nominal numerical comparisons. They do
+    not establish a physical derivation, observational likelihood match, or
+    experimental confirmation.
 
     Raises
     ------

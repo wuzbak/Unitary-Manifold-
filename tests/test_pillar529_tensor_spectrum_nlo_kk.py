@@ -30,7 +30,7 @@ class TestPillarMetadata:
         assert PILLAR_NUMBER == 529
 
     def test_status(self):
-        assert PILLAR_STATUS == "TENSOR_NLO_KK_MIXING_CERTIFIED"
+        assert PILLAR_STATUS == "CONDITIONAL_TENSOR_SCENARIO_ONLY"
 
     def test_title_mentions_kk(self):
         assert "KK" in PILLAR_TITLE or "Graviton" in PILLAR_TITLE
@@ -90,9 +90,13 @@ class TestRNLO:
         r = r_nlo(R_LO, 5, 74)
         assert abs(r - R_NLO) < 1e-10
 
-    def test_still_above_act_limit(self):
-        # NLO correction does NOT resolve ACT tension
-        assert R_NLO > ACT_UPPER_LIMIT
+    def test_act_limit_not_established(self):
+        assert ACT_UPPER_LIMIT is None
+
+    @pytest.mark.parametrize("r,n,k", [(float("nan"), 5, 74), (-0.1, 5, 74), (0.03, 5, 0), (0.03, 10, 1)])
+    def test_invalid_scenario_inputs(self, r, n, k):
+        with pytest.raises(ValueError):
+            r_nlo(r, n, k)
 
 
 class TestACTTensionVerdict:
@@ -108,19 +112,25 @@ class TestACTTensionVerdict:
     def test_act_upper_limit(self):
         assert self.v["act_upper_limit"] == ACT_UPPER_LIMIT
 
-    def test_passes_act_false(self):
-        assert self.v["passes_act"] is False
+    def test_passes_act_unassessed(self):
+        assert self.v["passes_act"] is None
 
-    def test_verdict_high_tension(self):
-        assert self.v["verdict"] == "HIGH_TENSION_ACT"
+    def test_verdict_unverified(self):
+        assert self.v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert self.v["tension_sigma"] is None
 
     def test_architecture_limit_unchanged(self):
-        assert self.v["architecture_limit_unchanged"] is True
+        assert self.v["architecture_limit_unchanged"] is None
 
     def test_custom_r_below_act(self):
         v = act_tension_verdict(0.010)
-        assert v["passes_act"] is True
-        assert v["verdict"] == "PASSES_ACT"
+        assert v["passes_act"] is None
+        assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+
+    @pytest.mark.parametrize("r", [float("nan"), float("inf"), -0.01, True])
+    def test_invalid_scenario_r_rejected(self, r):
+        with pytest.raises(ValueError):
+            act_tension_verdict(r)
 
 
 class TestPillar529Report:
@@ -134,7 +144,7 @@ class TestPillar529Report:
         assert self.r["pillar"] == 529
 
     def test_status(self):
-        assert self.r["status"] == "TENSOR_NLO_KK_MIXING_CERTIFIED"
+        assert self.r["status"] == "CONDITIONAL_TENSOR_SCENARIO_ONLY"
 
     def test_derivation_keys(self):
         d = self.r["derivation"]
@@ -145,7 +155,7 @@ class TestPillar529Report:
         assert self.r["derivation"]["correction_pct"] < 0
 
     def test_architecture_verdict_act_tension(self):
-        assert "ACT" in self.r["architecture_verdict"]
+        assert self.r["architecture_verdict"] is None
 
     def test_summary_mentions_architecture(self):
         assert "Architecture" in self.r["summary"] or "architecture" in self.r["summary"]

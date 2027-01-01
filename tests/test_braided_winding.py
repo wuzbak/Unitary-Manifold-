@@ -5,16 +5,15 @@ tests/test_braided_winding.py
 ==============================
 Tests for src/core/braided_winding.py — the (5,7) resonant braided geometry.
 
-Physical claim under test
---------------------------
-The Chern–Simons level k_cs = 74 satisfies the sum-of-squares resonance:
+Scope of tests
+--------------
+For the selected inputs, the Chern–Simons level satisfies the arithmetic identity:
 
     k_cs = 5² + 7² = 25 + 49 = 74
 
-This is not a free parameter.  k_cs = 74 was derived independently from the
-birefringence measurement (β ≈ 0.35°) as the unique integer minimising
-|β(k) − 0.35°|.  The resonance k_cs = n₁² + n₂² is therefore a prediction of
-the theory, not an input.
+The canonical radius is documented as chosen to reproduce a level near 74 for
+a β target. These tests do not establish independent selection of k_cs or a
+physical derivation of the resonance.
 
 Under this resonance condition the braided sound speed is:
 
@@ -24,9 +23,8 @@ The resulting effective tensor-to-scalar ratio is:
 
     r_eff = r_bare × c_s ≈ 0.097 × 12/37 ≈ 0.0315
 
-which satisfies BOTH the Planck 2018 (r < 0.056) AND the BICEP/Keck 2021
-(r < 0.036) upper limits, while ns ≈ 0.9635 is preserved at 0.33σ from
-the Planck central value.
+which is numerically below 0.056 and 0.036. Observational comparison requires
+a separate audit of the model's pivot and likelihood conventions.
 
 Test classes
 ------------
@@ -84,6 +82,7 @@ from src.core.braided_winding import (
     R_PLANCK_95,
     _ALPHA_EM_CANONICAL,
     _R_C_CANONICAL,
+    _canonical_phi_min_phys,
 )
 from src.core.inflation import (
     effective_phi0_kk,
@@ -152,17 +151,12 @@ class TestResonantKcsIdentity:
         with pytest.raises(ValueError):
             resonant_kcs(5, 0)
 
-    def test_kcs_equals_birefringence_derived_value(self):
-        """k_cs=74 is independently derived from the birefringence measurement.
-        The resonance k_cs = 5²+7² is therefore a genuine prediction, not a
-        post-hoc choice.  Confirm by checking k_cs=74 gives β in window."""
+    def test_kcs_birefringence_scenario_value(self):
+        """The selected inputs reproduce the code's conditional beta value."""
         g_agg = cs_axion_photon_coupling(K_CS, ALPHA_EM, R_C)
-        dphi  = field_displacement_gw(R_C)
+        dphi  = field_displacement_gw(_canonical_phi_min_phys(R_C))
         beta  = float(np.degrees(birefringence_angle(g_agg, dphi)))
-        # Observational: β = 0.35 ± 0.14° (1σ, ACTPol/BK18)
-        assert abs(beta - 0.35) < 0.14, (
-            f"β = {beta:.4f}° outside the 1σ window at k_cs = {K_CS}"
-        )
+        assert beta == pytest.approx(0.3513312654810594)
 
 
 # ===========================================================================
@@ -375,16 +369,16 @@ class TestBraidedNsRPredictions:
         ns_bare, _, _, _ = ns_from_phi0(phi5)
         assert p.ns == pytest.approx(float(ns_bare), rel=1e-10)
 
-    def test_r_eff_satisfies_bicep(self):
+    def test_r_eff_below_bicep_numeric_cutoff(self):
         p = self._pred()
         assert p.r_satisfies_bicep is True
 
-    def test_r_eff_satisfies_planck(self):
+    def test_r_eff_below_planck_numeric_cutoff(self):
         p = self._pred()
         assert p.r_satisfies_planck is True
 
     def test_both_satisfied_flag(self):
-        """both_satisfied is True — this is the resolution of the r tension."""
+        """The historical numerical cuts pass, without an observational verdict."""
         p = self._pred()
         assert p.both_satisfied is True
 
@@ -867,15 +861,7 @@ class TestKKTowerCsFloor:
 # ===========================================================================
 
 class TestProjectionDegeneracy:
-    """Attack 1: prove no pure-4D EFT reproduces the 5D lock without tuning.
-
-    The 5D framework has 2 integer parameters (n1, n2) governing 3 observables
-    (ns, r, β) via the locked chain: ns=ns(n1), k_cs=n1²+n2², β=β(k_cs),
-    r_eff=r_bare(n1)×(n2²-n1²)/k_cs.
-
-    A 4D EFT has 3 free parameters.  The tuning fraction ~4×10⁻⁴ quantifies
-    how improbable it is for a 4D model to accidentally land on the 5D surface.
-    """
+    """Finite-scan arithmetic does not establish a probability or a 4D no-go."""
 
     def test_returns_projection_degeneracy_result(self):
         """projection_degeneracy_fraction returns a ProjectionDegeneracyResult."""
@@ -883,7 +869,7 @@ class TestProjectionDegeneracy:
         assert isinstance(result, ProjectionDegeneracyResult)
 
     def test_4d_has_more_free_parameters_than_5d(self):
-        """The 4D EFT needs 3 parameters vs 2 integers for the 5D framework."""
+        """The result retains the historical illustrative parameter counts."""
         result = projection_degeneracy_fraction()
         assert result.n_4d_params == 3
         assert result.n_5d_params == 2
@@ -896,13 +882,12 @@ class TestProjectionDegeneracy:
         assert result.n_viable_points == 2
 
     def test_tuning_fraction_is_small(self):
-        """The tuning fraction is < 10⁻² — a 4D EFT needs to be fine-tuned
-        to better than 1% to accidentally reproduce the 5D constraint."""
+        """The default nominal box-volume ratio is below 10⁻²."""
         result = projection_degeneracy_fraction()
         assert result.tuning_fraction < 1e-2
 
     def test_tuning_fraction_is_very_small(self):
-        """The tuning fraction is < 10⁻³ with default LiteBIRD resolution."""
+        """The default nominal box-volume ratio is below 10⁻³."""
         result = projection_degeneracy_fraction()
         assert result.tuning_fraction < 1e-3
 
@@ -917,19 +902,20 @@ class TestProjectionDegeneracy:
         result = projection_degeneracy_fraction()
         assert result.viable_volume < result.prior_volume / 100.0
 
-    def test_constraint_not_violated_at_canonical_params(self):
-        """The default (canonical) parameter set has viable solutions —
-        the framework is not self-contradictory."""
+    def test_default_scan_is_not_empty(self):
+        """The default finite scan has selected points."""
         result = projection_degeneracy_fraction()
-        assert result.constraint_violated is False
+        assert result.scan_empty is False
+        assert result.constraint_violated is None
 
-    def test_constraint_violated_for_impossible_beta(self):
+    def test_empty_scan_for_restricted_beta(self):
         """With β prior restricted to [0.6°, 1.0°] — far from both viable
-        states — the constraint IS violated (zero viable points)."""
+        states — no points pass these finite scan cuts."""
         result = projection_degeneracy_fraction(
             beta_prior=(0.6, 1.0),
         )
-        assert result.constraint_violated is True
+        assert result.scan_empty is True
+        assert result.constraint_violated is None
         assert result.n_viable_points == 0
 
     def test_tuning_fraction_scales_with_resolution(self):
@@ -947,7 +933,7 @@ class TestProjectionDegeneracy:
 
     def test_5d_prediction_is_discrete_not_continuous(self):
         """The viable set is a discrete collection of (n1,n2) integer pairs,
-        not a continuous manifold — confirming topological origin."""
+        not a continuous manifold; this does not prove a topological origin."""
         result = projection_degeneracy_fraction()
         # Discrete means n_viable_points is a small integer, not O(10^3)
         assert result.n_viable_points < 10
@@ -958,65 +944,73 @@ class TestProjectionDegeneracy:
         result = projection_degeneracy_fraction()
         assert result.n_candidates == 15 * 14 // 2  # 105
 
-    def test_lee_trials_factor_equals_n_candidates(self):
-        """lee_trials_factor is identical to n_candidates — it is the number
-        of distinct integer-pair hypotheses the LEE must account for."""
+    def test_statistical_inference_is_withheld(self):
         result = projection_degeneracy_fraction()
-        assert result.lee_trials_factor == result.n_candidates
-
-    def test_lee_corrected_tuning_exceeds_local_tuning(self):
-        """LEE correction always increases the effective p-value:
-        global_p > local_p for any non-trivial n_candidates."""
-        result = projection_degeneracy_fraction()
-        assert result.lee_corrected_tuning > result.tuning_fraction
-
-    def test_lee_corrected_tuning_below_one(self):
-        """The LEE-corrected p-value is a proper probability in (0, 1)."""
-        result = projection_degeneracy_fraction()
-        assert 0.0 < result.lee_corrected_tuning < 1.0
-
-    def test_lee_sigma_equivalent_positive(self):
-        """The Gaussian sigma equivalent of the LEE-corrected p-value is
-        a positive finite number."""
-        result = projection_degeneracy_fraction()
-        assert result.lee_sigma_equivalent > 0.0
-        assert result.lee_sigma_equivalent < float("inf")
+        assert result.statistical_status == "NOT_ASSESSED"
+        assert result.lee_trials_factor is None
+        assert result.lee_corrected_tuning is None
+        assert result.lee_sigma_equivalent is None
 
     def test_isolation_confirmed_at_canonical_params(self):
         """At canonical parameters both viable k_cs values (61 and 74) have
-        exactly one SOS decomposition within the scan range — isolation_confirmed
-        is True, meaning the conditional LEE trials factor is 1."""
+        exactly one SOS decomposition within the scan range."""
         result = projection_degeneracy_fraction()
         assert result.isolation_confirmed is True
 
     def test_each_viable_kcs_is_unique_sos(self):
         """k_cs = 74 = 5² + 7² and k_cs = 61 = 5² + 6² each decompose
         uniquely as a sum of two distinct positive squares ≤ n_max.
-        This is the mathematical core of the anti-LEE argument."""
+        This finite arithmetic does not establish statistical independence."""
         from src.core.braided_winding import _count_sos_decompositions
         # k = 74: only (5,7)
         assert _count_sos_decompositions(74, 15) == 1
         # k = 61: only (5,6)
         assert _count_sos_decompositions(61, 15) == 1
 
-    def test_lee_argument_untenable_given_independent_kcs_derivation(self):
-        """The LEE 'coincidence' argument is mathematically untenable:
-        isolation_confirmed = True certifies that k_cs = 74 was derived
-        independently from birefringence data AND has a unique SOS
-        decomposition, so no post-hoc choice among integer pairs occurred."""
+    def test_unique_decompositions_do_not_certify_significance(self):
         result = projection_degeneracy_fraction()
-        # isolation_confirmed ⟹ conditional LEE trials factor == 1
-        # ⟹ local tuning_fraction IS the relevant p-value, unchanged by LEE
         assert result.isolation_confirmed is True
-        # Under the conditional test the original tuning fraction stands
-        assert result.tuning_fraction < 1e-3
+        assert result.lee_trials_factor is None
+        assert result.lee_sigma_equivalent is None
 
-    def test_lee_corrected_tuning_zero_when_no_viable_points(self):
-        """When constraint_violated is True (zero viable points) the
-        LEE-corrected p-value is 0.0 — no trials can improve on nothing."""
+    def test_empty_scan_does_not_report_significance(self):
         result = projection_degeneracy_fraction(beta_prior=(0.6, 1.0))
-        assert result.constraint_violated is True
-        assert result.lee_corrected_tuning == 0.0
+        assert result.scan_empty is True
+        assert result.constraint_violated is None
+        assert result.tuning_fraction == 0.0
+        assert result.lee_corrected_tuning is None
+        assert result.lee_sigma_equivalent is None
+
+    def test_box_ratio_is_not_a_probability(self):
+        result = projection_degeneracy_fraction(
+            ns_resolution=1.0, r_resolution=1.0, beta_resolution=1.0
+        )
+        assert result.tuning_fraction > 1.0
+        assert result.lee_corrected_tuning is None
+
+    def test_ns_and_r_priors_are_not_selection_cuts(self):
+        result = projection_degeneracy_fraction(
+            ns_prior=(0.1, 0.2), r_prior=(0.5, 0.6)
+        )
+        assert result.n_viable_points == 2
+        assert result.statistical_status == "NOT_ASSESSED"
+
+    @pytest.mark.parametrize(
+        "kwargs",
+        [
+            {"ns_prior": (0.5, 0.5)},
+            {"r_prior": (0.2, 0.0)},
+            {"beta_prior": (0.0, float("nan"))},
+            {"ns_resolution": -0.1},
+            {"r_resolution": float("inf")},
+            {"n_max": 0},
+            {"ns_sigma_max": float("nan")},
+            {"r_limit": -1.0},
+        ],
+    )
+    def test_invalid_scenario_inputs_raise(self, kwargs):
+        with pytest.raises(ValueError):
+            projection_degeneracy_fraction(**kwargs)
 
     def test_n_candidates_scales_with_n_max(self):
         """Verify n_candidates = n_max×(n_max−1)/2 for a non-default n_max."""
@@ -1099,13 +1093,17 @@ class TestBraidedRDerivation:
         expected = 12.0 / 37.0
         assert abs(r["c_s_from_rotation"] - expected) < 1e-10
 
-    def test_wzw_derivation_chain_contains_WZW(self):
+    def test_wzw_derivation_chain_is_conditional(self):
         r = cs_wzw_dispersion(5, 7)
-        assert "WZW" in r["derivation_chain"]
+        assert r["derivation_chain"].startswith("Assumed")
 
-    def test_wzw_status_contains_DERIVED(self):
+    def test_wzw_status_withholds_physical_reduction(self):
         r = cs_wzw_dispersion(5, 7)
-        assert "DERIVED" in r["status"]
+        assert r["status"] == "CONDITIONAL_ALGEBRA; PHYSICAL_REDUCTION_UNVERIFIED"
+
+    def test_power_spectra_status_withholds_physical_derivation(self):
+        r = braided_power_spectra_derivation(0.097, 5, 7)
+        assert r["status"] == "CONDITIONAL_MODEL; PHYSICAL_DERIVATION_UNVERIFIED"
 
     def test_wzw_mode_equation_prefactor_is_1_minus_rho_sq(self):
         r = cs_wzw_dispersion(5, 7)
@@ -1137,17 +1135,17 @@ class TestBraidedRDerivation:
 
     # --- braided_r_full_derivation ---
 
-    def test_full_derivation_overall_status_is_DERIVED(self):
+    def test_full_derivation_overall_status_is_unverified(self):
         r = braided_r_full_derivation(5, 7, 1.0)
-        assert r["overall_status"] == "DERIVED"
+        assert r["overall_status"] == "PHYSICAL_DERIVATION_UNVERIFIED"
 
     def test_full_derivation_old_status_STRONGLY_MOTIVATED(self):
         r = braided_r_full_derivation(5, 7, 1.0)
         assert r["old_status"] == "STRONGLY MOTIVATED"
 
-    def test_full_derivation_new_status_DERIVED(self):
+    def test_full_derivation_new_status_is_unverified(self):
         r = braided_r_full_derivation(5, 7, 1.0)
-        assert r["new_status"] == "DERIVED"
+        assert r["new_status"] == "PHYSICAL_DERIVATION_UNVERIFIED"
 
     def test_full_derivation_r_braided_lt_r_bare(self):
         r = braided_r_full_derivation(5, 7, 1.0)

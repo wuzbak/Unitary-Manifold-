@@ -66,7 +66,7 @@ class ItemType(str, Enum):
 
 ACTIVE_DECISION_WINDOWS = [
     "DESI_DR3",         # ~2027  wₐ = 0 vs wₐ ≠ 0 at ≥3σ
-    "SO_DR1",           # ~2027  r = 0.0315 confirmation / falsification
+    "SO_DR1",           # historical scenario date; tensor comparison unverified
     "JUNO",             # ~2027  Δm²₃₁ = 2.452×10⁻³ eV² at JUNO 0.5%
     "HYPER_K_2028",     # ~2028  Δm²₃₁ cross-check
     "SPHEREX",          # ~2026-2030  f_NL ∈ [−3, 0]
@@ -79,7 +79,6 @@ ACTIVE_DECISION_WINDOWS = [
 # Active HIGH_TENSION signals (≥2σ from UM prediction)
 ACTIVE_HIGH_TENSION_SIGNALS = [
     "DESI_WA",          # wₐ ≠ 0, 2.75σ combined
-    "ACT_DR6_R",        # r < 0.016 (95%CL) vs UM r = 0.0315
 ]
 
 
@@ -101,7 +100,7 @@ class RepositoryItem:
     decision_window_years: Optional[int] = None  # Expected data year (None = no window)
 
     # Current status indicators
-    is_consistent_with_data: bool = True
+    is_consistent_with_data: Optional[bool] = True
     has_preregistered_routing: bool = False
     last_updated_sprint: str = ""
 
@@ -151,6 +150,14 @@ def classify_item(item: RepositoryItem) -> TriageResult:
         return TriageResult(item, TriageClass.ARCHIVAL_NOISE, reasons, action)
 
     # ── ACTIONABLE_SIGNAL conditions ────────────────────────────────────────
+    if item.linked_tension == "ACT_DR6_R" or item.linked_falsifier == "SO_DR1":
+        reasons.append("Tensor comparison and historical ACT attribution require source review")
+        action = (
+            "Independently verify the primary source, pivot, likelihood, and model "
+            "uncertainty; do not automatically update claim status"
+        )
+        return TriageResult(item, TriageClass.ACTIONABLE_SIGNAL, reasons, action)
+
     if item.linked_tension and item.linked_tension in ACTIVE_HIGH_TENSION_SIGNALS:
         reasons.append(f"Linked to active HIGH_TENSION signal: {item.linked_tension}")
         action = (
@@ -264,13 +271,13 @@ def get_canonical_item_registry() -> List[RepositoryItem]:
         ),
         RepositoryItem(
             name="ACT_DR6_R_TENSION",
-            item_type=ItemType.TENSION,
-            description="r = 0.0315 vs ACT DR6 r < 0.016 (95%CL); IRREDUCIBLE_IN_BRAIDED_5D_EFT",
+            item_type=ItemType.GAP,
+            description="Historical ACT 0.016 attribution and tensor comparison are unverified",
             linked_falsifier="SO_DR1",
             linked_tension="ACT_DR6_R",
             decision_window_years=2027,
-            is_consistent_with_data=False,
-            has_preregistered_routing=True,
+            is_consistent_with_data=None,
+            has_preregistered_routing=False,
             last_updated_sprint="v11.13",
         ),
         # ── NEAR-TERM DECISION WINDOWS (≤ 2028) ─────────────────────────────
@@ -287,11 +294,11 @@ def get_canonical_item_registry() -> List[RepositoryItem]:
         RepositoryItem(
             name="SO_DR1_R_PREDICTION",
             item_type=ItemType.PREDICTION,
-            description="r = 0.0315; confirmation at ~5.25σ expected at SO DR1",
+            description="Implemented r ≈ 0.0315; observational comparison and SO sensitivity unverified",
             linked_falsifier="SO_DR1",
             decision_window_years=2027,
-            is_consistent_with_data=True,
-            has_preregistered_routing=True,
+            is_consistent_with_data=None,
+            has_preregistered_routing=False,
             last_updated_sprint="v12.5",
         ),
         RepositoryItem(

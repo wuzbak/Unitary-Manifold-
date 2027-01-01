@@ -1198,6 +1198,31 @@ Results on a deterministic nontrivial state (N = 12, H ≠ 0, KK backreaction so
 
 Consequence: the Euler-Lagrange match deliverable is not earned and cannot be earned for the present flow. Within the stated class (constant, block-diagonal metrics; state-dependent or B–φ-mixing metrics are not excluded), the audit refutes the gradient-flow form. An action containing these terms would force several terms that the implementation omits: a φ-weighted back-reaction in ∂_t B, scalar stress ∂φ∂φ in T_μν (`_stress_energy` ignores φ, although the flow surface labels it T_μν[B, φ]), and the metric variation of −½αRφ². In addition, −2R_μν alone is not an L² gradient flow. Lane 1 can close only if the flow is replaced by the gradient flow of an explicit functional, which changes numerical outputs and requires steward approval. Otherwise the phenomenological label must stay. No gate, pillar count or version label changes.
 
+### Current Lean receipt re-evaluation
+
+The current P1099/P1112 implementation distinguishes structural mapping from
+compiler execution. P1099's translation audit and P1112's source/symbol checks
+do not establish Lean proof closure; the receipt gate must rerun the pinned
+toolchain on the exact declared source and reject a negative control. The
+current execution environment has no `lake` executable, and both lane callers
+provide no compiler receipt. Consequently, P1099 and P1112 are blocked, no
+Lean-outcome row is ready, and no closure unit is promoted. The historical
+Sprint CP/CR completion labels describe the prior sprint artifacts, not fresh
+Lean compiler verification.
+
+### Current tensor-ratio source re-evaluation
+
+The implementation output $r\approx0.0315$ is not an observational result.
+The repository's repeated ACT DR6 $r<0.016$ bound cites arXiv:2403.05702, which
+is an unrelated glaucoma-imaging paper. BICEP/Keck XIII reports
+$r_{0.05}<0.036$ at 95% confidence (arXiv:2110.00483); its pivot and
+likelihood conventions have not been matched to the implementation. The
+current observational tension label is therefore unverified. Pillars 303/396
+remain conditional architecture calculations over a hard-coded target, not
+evidence that ACT measured that target. Separately, the code's
+$r_\mathrm{bare}c_s$ expression conflicts with the alternative suppression
+formula in `docs/R_TENSION_FORMAL_STATUS.md`; that derivation gap remains open.
+
 ### Sprint CR master implementation packet
 
 Sprint CR implements the full ten-step master plan as one fail-closed packet without widening claim scope. The charter locks action-to-evolution as the primary closure target and keeps APS/orbifold/Dirac as support-only surfaces. The burden board then converts the remaining action/equation/domain blockers into deterministic units with explicit evidence gates.
@@ -1718,13 +1743,14 @@ completeness gap; metric ansatz non-uniqueness residual).
 P1–P8 postulates, all named Admissions, all free parameters.
 (5) Pillar 395 Derivation DAG — acyclicity certified; no circular derivations
 found; sensitivity ranking produced.
-(6) Pillar 396 ACT r-Tension Architecture Limit Certificate — formal proof that
-r<0.016 is unreachable via WZW loops before perturbativity breaks; SO DR1 ~2027
-routing pre-registered.
+(6) Historical Pillar 396 ACT r-Tension Architecture Limit report — its former
+formal-proof and pre-registration labels are superseded. The current audit
+treats `r<0.016` as a scenario target only; see the tensor-r source reassessment.
 (7) Pillar 397 Unique Discriminant Register — 28-parameter discriminant tagging;
 discriminant power = 57.1% (16/28 uniquely discriminating); signature statement produced.*
 
-*v11.19 update: Two active HIGH_TENSION signals maintained. Metric ansatz Gap 1 narrowed
+*Historical v11.19 snapshot (superseded for tensor-r status): the two-high-tension
+classification below included the unverified ACT comparator. Metric ansatz Gap 1 narrowed
 from "fully postulated" to "CONDITIONAL_DERIVATION" (Pillar 344: RS1 + CSS theorem +
 diffeomorphism invariance derive G_{55}=φ², G_{μ5}=λφB_μ; remaining postulate: Λ₅<0
 from AdS₅ bulk). Swampland audit (Pillar 339): not in Swampland by any criterion
@@ -1735,7 +1761,7 @@ Package created for the three most checkable mathematical claims.*
 *For the canonical label registry, see `docs/CLAIM_LABEL_STANDARD.md`.*
 *For the single-source claim board, see `docs/CLAIM_MASTER_BOARD.md`.*
 
-*Last updated: 2026-08-01 (v20.1 — Pillars 575–590: arXiv v20.0 + Book 27 sync (P575); F-theory DBP Rung 8 🔵 (P576–P579); DESI DR3 routing hardened + frozen radion wₐ=0 analytic certificate + v2 preregistration (P580–P582); Δm²₂₁ QUANTIFIED_RESIDUAL 2.98σ (P583–P585); NP-BC-4 sub-gaps J/K/L proved 34 theorems (P586–P588); NP-BC-4 certificate (P589); Lean4 274-theorem milestone (P590); full regression ~49,850 passed · 23 skipped · 12 deselected · 0 failed; two HIGH_TENSION signals active: r=0.0315 (ACT DR6) and wₐ=0 (DESI DR2 2.30σ; ANALYTIC_CERTIFIED conditional P581))*
+*Historical snapshot timestamp: 2026-08-01 (v20.1 — Pillars 575–590: arXiv v20.0 + Book 27 sync (P575); F-theory DBP Rung 8 🔵 (P576–P579); DESI DR3 routing hardened + frozen radion wₐ=0 analytic certificate + v2 preregistration (P580–P582); Δm²₂₁ QUANTIFIED_RESIDUAL 2.98σ (P583–P585); NP-BC-4 sub-gaps J/K/L proved 34 theorems (P586–P588); NP-BC-4 certificate (P589); Lean4 274-theorem milestone (P590); full regression ~49,850 passed · 23 skipped · 12 deselected · 0 failed; its ACT DR6 tensor-r classification is superseded by the current source audit.)*
 
 ---
 
@@ -1817,17 +1843,18 @@ The entire predictive chain of the Unitary Manifold hangs on two constants:
 Pillar 67) is found to be incomplete, all predictions built on n_w = 5 and
 K_CS = 74 would require re-derivation.
 
-### 1.2 What Follows Algebraically from (n_w, K_CS)
+### 1.2 Outputs and Conditional Relations Given (n_w, K_CS)
 
-Given n_w = 5 and K_CS = 74, the following follow as mathematical theorems
-(no additional observational input):
+Given n_w = 5 and K_CS = 74, the repository computes or asserts the following
+outputs and relations. This list is not a set of proved physical theorems;
+each item retains its own derivation assumptions and evidence limits.
 
 - N_gen = 3 (T²/Z₃ orbifold structure)
 - SM gauge group SU(3)×SU(2)×U(1) (Kawamura Z₂ orbifold, Pillar 148)
 - Braided sound speed c_s = 12/37
 - Chern-Simons level k_CS = 74
 - CMB spectral index n_s = 0.9635 (within 0.33σ of Planck 0.9649)
-- Tensor-to-scalar ratio r = 0.0315 (within BICEP/Keck < 0.036 bound)
+- Tensor-to-scalar ratio r_code ≈ 0.0315; physical derivation and pivot/likelihood compatibility with external limits remain unresolved
 - Cosmic birefringence β ∈ {0.273°, 0.331°} (LiteBIRD ~2032)
 - GW background Ω_GW ~ 10⁻¹⁵
 - m_p/m_e = K_CS²/N_c = 74²/3 ≈ 1825.3 (0.59% from 1836.15)
@@ -1879,11 +1906,11 @@ pair, and each has a residual uncertainty or documented gap:
 - Falsification: If n_s is measured to be outside [0.955, 0.972] at precision
   better than 0.001 (CMB-S4, ~2030), this prediction is falsified.
 
-**P2 — r = 0.0315 (BICEP/Keck: r < 0.036)**
-- Derivation: Braided inflation; tensor power spectrum from 5D graviton KK modes
-- Current status: Consistent with upper bound; not yet detected
-- Key uncertainty: If CMB-S4 achieves σ_r ~ 0.001 and measures r < 0.010, falsified.
-- Falsification: r < 0.010 at >3σ confidence (CMB-S4 ~2030)
+**P2 — r_code ≈ 0.0315 (nominal BICEP/Keck XIII comparator: r₀.₀₅ < 0.036)**
+- Derivation: The implementation returns this value for its declared inputs; the physical derivation and mapping to a measured pivot/likelihood are not established.
+- Current status: `OBSERVATIONAL_COMPARISON_UNVERIFIED`; the former ACT DR6 HIGH_TENSION / architecture-limit standing is unverified because its cited paper does not support the bound.
+- Key uncertainty: The code output's observable definition, pivot, transfer assumptions, and likelihood comparison require independent reconciliation.
+- Test: A compatible, independently checked tensor likelihood can constrain or falsify the model output; the historical `r < 0.010` threshold is not an established current falsifier without that mapping.
 
 **P3 — α_s(M_Z) = 0.113 (PDG: 0.1179, residual 4.1%)**
 - Derivation: 10D CY₃+flux Tier-1 hardgate; SM RGE-free from (n_w, K_CS)

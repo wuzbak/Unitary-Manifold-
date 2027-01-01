@@ -55,7 +55,7 @@ predictions are already being tested:
 | Prediction | UM Value | Current Constraint | Status |
 |-----------|----------|-------------------|--------|
 | Scalar spectral index n_s | 0.9635 | Planck: 0.9649 ± 0.0042 | ✅ CONSISTENT (0.33σ) |
-| Tensor-to-scalar ratio r | 0.0315 | BICEP/Keck: r < 0.036 | ✅ CONSISTENT (inside bound) |
+| Tensor-to-scalar ratio r | Code output ≈0.0315 | BICEP/Keck XIII: r₀.₀₅ < 0.036 | Pivot/likelihood compatibility unaudited; not confirmation |
 
 **r falsification condition:** r < 0.010 (measured with high confidence by CMB-S4 ~2030)
 would exclude the UM prediction and effectively pre-falsify a key component of

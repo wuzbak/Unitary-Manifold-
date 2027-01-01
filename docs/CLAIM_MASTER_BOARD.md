@@ -170,7 +170,9 @@ still-open physical obligations in the table.
 
 *P1113 (v37.4): Lane 3 Python↔Lean Truth Equivalence — LANE3_PYTHON_LEAN_TRUTH_EQUIVALENCE_COMPLETE. `src/core/pillar1113_lane3_python_lean_truth_equivalence.py` runs strict symbol/assumption/statement/boundary mapping for touched units and emits READY vs BLOCKED_NOT_YET_DERIVABLE gating.
 
-*P1112 (v37.4): Lane 2 Lean4 Deterministic Proof — LANE2_LEAN4_DETERMINISTIC_PROOF_COMPLETE. `src/core/pillar1112_lane2_lean4_deterministic_proof.py` formalizes touched units into deterministic Lean-lane rows and promotes only unconditional closure-eligible units.
+**Current receipt re-evaluation:** P1112 is `LANE2_LEAN4_DETERMINISTIC_PROOF_BLOCKED_NO_REAL_LEAN_RECEIPTS`. Its structural source/symbol inventory is not a Lean compiler run, and no unit is promoted without a successful local pinned-toolchain check and negative control. The Sprint CR record below is historical and does not certify current Lean proof closure.
+
+*P1112 (v37.4): Lane 2 Lean4 Deterministic Proof — LANE2_LEAN4_DETERMINISTIC_PROOF_COMPLETE (historical sprint artifact status; current receipt re-evaluation is blocked). `src/core/pillar1112_lane2_lean4_deterministic_proof.py` formalizes touched units into deterministic Lean-lane rows; only compiler-verified, unconditional closure-eligible rows may be promoted.
 
 *P1111 (v37.4): Lane 1 Action-to-Evolution Closure Attempt — LANE1_ACTION_TO_EVOLUTION_CLOSURE_ATTEMPT_COMPLETE. `src/core/pillar1111_lane1_action_to_evolution_closure_attempt.py` executes the primary closure package and emits a precise blocker certificate when closure is not earned.
 
@@ -196,7 +198,9 @@ still-open physical obligations in the table.
 
 *P1100 (v37.2): Lane 3 PsiCat Continuous Training Execution — LANE3_PSICAT_CONTINUOUS_TRAINING_EXECUTION_COMPLETE. `src/core/pillar1100_lane3_psicat_continuous_training_execution.py` binds proof-foundry ingestion, retained training queue/ledgers, benchmark-receipt visibility, and fail-closed readiness packet output with unresolved blockers explicit.
 
-*P1099 (v37.2): Lane 2 Python→Lean Translation Audit — LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_COMPLETE. `src/core/pillar1099_lane2_python_lean_translation_audit.py` emits a deterministic translation contract matrix and master-theorem READY/BLOCKED gate with explicit dependency-completeness blockers and per-unit Blocker & Fallibility Certificates for failed translations.
+**Current receipt re-evaluation:** P1099 is `LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_BLOCKED_NO_REAL_LEAN_RECEIPTS`. Its structural translation audit does not establish Lean compilation; no promotion is earned from file/symbol checks or caller-supplied metadata. The Sprint CP record below is historical and does not certify current Lean proof closure.
+
+*P1099 (v37.2): Lane 2 Python→Lean Translation Audit — LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_COMPLETE (historical sprint artifact status; current receipt re-evaluation is blocked). `src/core/pillar1099_lane2_python_lean_translation_audit.py` emits a deterministic translation contract matrix and master-theorem READY/BLOCKED gate with explicit dependency-completeness blockers and per-unit Blocker & Fallibility Certificates for failed translations.
 
 *P1098 (v37.2): Lane 1 Formal Frontier Execution — LANE1_FORMAL_FRONTIER_EXECUTION_COMPLETE. `src/core/pillar1098_lane1_formal_frontier_execution.py` structures APS/orbifold/Dirac + action-to-evolution work into deterministic theorem-burden units with linked runtime/tests/truth-layer obligations and reviewer packets.
 
@@ -550,7 +554,7 @@ still-open physical obligations in the table.
 
 *P17 note: Pillar 296 full 3×3 WS-V texture diagonalization confirms p_R upgrade is not achievable within 5D-EFT. P17 remains CONDITIONAL_DERIVATION. JUNO safety maintained (NLO chain 0.004% residual). SEESAW_TEXTURE_FULL_EXACT_WS_V_DIAGONALIZATION gap certified as architecture limit.*
 
-*P3 note (r tension): Pillar 303 (v11.11) formally demonstrates that ACT DR6 HIGH_TENSION is IRREDUCIBLE within the braided 5D-EFT model: r_NLO=0.03132, δ_loop=0.57%, ~87 loops needed to reach r<0.016 (perturbativity breaks at N~176). WZW_LOOP_CAVEAT_PILLAR97B CLOSED. Do not revisit until CMB-S4 or Simons Observatory DR1.*
+*P3 note (r provenance correction): the code output r≈0.0315 remains an implementation result, but the prior ACT DR6 r<0.016 citation (arXiv:2403.05702) is unrelated glaucoma-imaging research. The observational HIGH_TENSION label is therefore UNVERIFIED, not current evidence. Pillars 303/396 remain conditional calculations about the hard-coded r<0.016 target; the physical suppression formulas, pivot, and a valid primary observational source require reconciliation before any empirical status is restored.*
 
 *DESI wₐ note: Pillar 301 (v11.11) certifies that no rolling-radion 5D-EFT solution can produce wₐ≈-0.55 without destroying the RS1 hierarchy (ε_GW~10⁻⁸⁸ fine-tuning required). ARCHITECTURE_LIMIT_CERTIFIED. Do not revisit until DESI DR3 formally falsifies wₐ=0 at ≥3σ.*
 

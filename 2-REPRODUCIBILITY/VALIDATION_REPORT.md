@@ -285,7 +285,7 @@ find ways to break the central claim.
 
 | Attack | What it probes | Result |
 |--------|---------------|--------|
-| **Projection Degeneracy** (`projection_degeneracy_fraction`) | Can a pure 4D effective field theory reproduce the same integer lock without a fifth dimension? | Requires ~1-in-2400 fine-tuning — the 5D geometry is not mimicable cheaply |
+| **Projection Degeneracy** (`projection_degeneracy_fraction`) | Finite scan under specified scenario cuts | The nominal box-volume ratio is not a probability or a 4D no-go result; statistical inference is not assessed |
 | **Data Drift Sweep** (`birefringence_scenario_scan`) | Do any β values other than the two discrete SOS predictions survive the triple constraint (nₛ, r, β)? | Only β ∈ {≈0.273°, ≈0.331°} survive — no other values pass all three simultaneously |
 | **KK Tower Consistency** (`kk_tower_cs_floor`) | Do higher KK modes destabilise the c_s = 12/37 floor? | c_s floor is invariant under KK rescaling; |ρ_{0k}| ≥ 1 for k ≥ 2 (kinematically decoupled) |
 
