@@ -32,18 +32,14 @@ The repository and the webspace both contain something called a Python→Lean pi
 | Unit of work | A named traceability unit (`unit_id`) | A function in a source file |
 | Input | Declared metadata for a proof unit | Program text in nine languages |
 | Output | Obligations, and a promotion decision | Lean text, plus gaps |
-| Verdict source | A caller-supplied `lean_check_passed` boolean | Its own second kernel; no Lean compiler |
-| Real Lean? | No — ingests a verdict | No — except one hardcoded file (section 7.3) |
+| Verdict source | Checks the Lean version against the pin, then runs `lake build` for the obligation's exact module after checking its source path/hash and a failing negative control | Its own second kernel; no Lean compiler |
+| Real Lean? | Yes for a native repository source when local verification succeeds; no when the toolchain or receipt is missing | No — except one hardcoded file (section 7.3) |
 
 The repository's `lean_python_bridge_ir.py` (265 lines) is headed "Deterministic Python↔Lean bridge contracts for proof-foundry units" and exposes `build_formal_unit_ir`, `build_python_lean_bridge_contract` and `get_python_lean_bridge_contract`. It names `leanclient_lsp` and `leaninteract_repl` as backends in `_BACKEND_COMPARISON`; it does not call them.
 
-`lean_python_closure_pipeline.py` (162 lines) provides `emit_normalized_obligations`, `ingest_lean_outcomes`, `evaluate_no_bloat_theorem_gate` and `evaluate_closure_promotion_gate`. Line 102 reads its verdict as:
+`lean_python_closure_pipeline.py` provides `emit_normalized_obligations`, `ingest_lean_outcomes`, `evaluate_no_bloat_theorem_gate` and `evaluate_closure_promotion_gate`. Intake rejects a bare boolean, checks the installed Lean version against the repository pin, then builds the obligation's exact module with `lake build` and runs a failing negative control. These checks are diagnostic only: a module build does not verify required theorem statements or axioms, freshness of build artifacts, or correspondence with Python behavior. All closure promotion remains blocked until those obligations have independently verified evidence; a caller-supplied readiness label cannot bypass the block.
 
-```python
-lean_check_passed = bool(outcome.get("lean_check_passed"))
-```
-
-So the closure pipeline does not produce a verdict; it consumes one. That is a defensible design for a governance layer, and it is the seam discussed in section 9.
+This receipt check covers the native Lean source attached to a repository obligation. It does not compile or authenticate fragments emitted by the separate webspace translator.
 
 **The word "translation" in the repository subsystem refers to auditing whether a named unit's Python and Lean agree — not to lowering arbitrary source.** There is no source-to-source compiler in `src/core/`.
 
@@ -318,15 +314,15 @@ The pipeline therefore can claim structural fidelity and cannot claim proof. Tha
 
 ## 9. The open gap
 
-No fragment emitted by `src/lib/lean4/pipeline.js` is ever compiled by Lean. Its only judge is the second kernel, which by its own words cannot say Lean accepts it. Meanwhile the repository's `ingest_lean_outcomes` is built to gate promotion on a real compiler verdict and takes that verdict as a caller-supplied boolean.
+No fragment emitted by `src/lib/lean4/pipeline.js` is ever compiled by Lean. Its only judge is the second kernel, which by its own words cannot say Lean accepts it. The repository's `ingest_lean_outcomes` now rejects a boolean-only verdict and independently builds the exact native obligation module with the pinned Lean toolchain, after checking the source hash and running a negative control. This does not connect the webspace translator to the repository verifier.
 
-**The hazard.** `checkLeanFragment(...).ok === true` is exactly the shape that could be passed as `lean_check_passed`, and it would be wrong. `evaluate_closure_promotion_gate` would then return `PROMOTED_EARNED_CLOSURE` on a fragment Lean rejects. Closing the gap incorrectly is worse than leaving it open, because the result would be a promotion receipt that looks earned.
+**The remaining hazard.** `checkLeanFragment(...).ok === true` is not compiler evidence and cannot pass the repository receipt gate. No row is promoted merely because translator-side checks or caller-supplied metadata say it passed. Closing the remaining webspace-to-repository gap incorrectly is worse than leaving it open, because the result would be a promotion receipt that looks earned.
 
 **The join also needs keys the translator does not have.** `ingest_lean_outcomes` and `evaluate_closure_promotion_gate` expect `unit_id`, `result_class` and `returned_certificate_types`. pillar1099's `_result_class_for_proof_class` fixes the vocabulary: `LEAN_UNCONDITIONAL` → `UNCONDITIONAL_THEOREM`, `LEAN_CONDITIONAL_WITH_NAMED_AXIOMS` → `CONDITIONAL_THEOREM`, else `EXECUTABLE_AUDIT`. A `translate()` result carries none of these, so even a correct verdict currently has nowhere to be filed.
 
 **A constraint worth stating before this is built.** `lean/VerdictLattice.lean` has no `import` lines, which is why it compiles standalone. Compiling a translated fragment against `lean4/` pulls in mathlib at `v4.22.0-rc2` and a full build. The honest split is a standalone fragment check first — no mathlib, fast, usable in CI as the current verifier is — and project integration as a separate, heavier lane that states its own cost. The fast lane must not be allowed to imply the heavy one.
 
-Filed as **#1388**, with four ordered steps: parameterise the verifier's input, keep two labelled verdicts, map fragments to `unit_id`/`result_class`, and make `ingest_lean_outcomes` refuse a boolean that did not arrive with a compiler receipt.
+Filed as **#1388**. The boolean-only intake guard is implemented. Remaining integration work is to parameterise the webspace verifier, retain two explicitly labelled verdicts, and map a compiled fragment to `unit_id`/`result_class` without treating translator-side checks as compiler evidence.
 
 ---
 
@@ -393,7 +389,7 @@ Every count in this document was read from the source. The line numbers are give
 | CI | `.github/workflows/lean4-check.yml`, `kernel-ci.yml` |
 | Bridge contract | `src/core/lean_python_bridge_ir.py` (265 lines) |
 | Closure pipeline | `src/core/lean_python_closure_pipeline.py` (162 lines) |
-| Verdict intake | `bool(outcome.get("lean_check_passed"))`, line 102 |
+| Verdict intake | Local pinned-toolchain module build plus negative control; see `src/core/lean_python_closure_pipeline.py` |
 
 The repository compiles its own Lean. The webspace translates into Lean. Nothing yet carries a translated fragment from the second to the first.
 

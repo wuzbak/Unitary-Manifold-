@@ -20,7 +20,7 @@ from src.core.pillar1111_lane1_action_to_evolution_closure_attempt import PILLAR
 
 PILLAR_NUMBER: int = 1112
 PILLAR_GATE: str = 'LANE2_LEAN4_DETERMINISTIC_PROOF'
-PILLAR_STATUS: str = 'LANE2_LEAN4_DETERMINISTIC_PROOF_COMPLETE'
+PILLAR_STATUS: str = 'LANE2_LEAN4_DETERMINISTIC_PROOF_BLOCKED_NO_REAL_LEAN_RECEIPTS'
 NEXT_PILLAR_SLOT: int = 1113
 _ROOT = Path(__file__).resolve().parents[2]
 
@@ -74,7 +74,8 @@ def lane2_lean4_deterministic_proof() -> Dict[str, Any]:
             {
                 'unit_id': unit_id,
                 'result_class': _result_class_for_proof_class(epistemic_class),
-                'lean_check_passed': compile_ready,
+                'lean_compiler_receipt': None,
+                'structural_compile_surface_present': compile_ready,
                 'returned_certificate_types': list(obligation.get('required_certificate_types') or []) if compile_ready else [],
             }
         )
@@ -111,7 +112,12 @@ def lane2_lean4_deterministic_proof() -> Dict[str, Any]:
     promoted = [u['unit_id'] for u in units if u['unit_outcome'] == 'CLOSED_NOW']
     blocked = [u['unit_id'] for u in units if u['unit_outcome'] != 'CLOSED_NOW']
     truth_sync = _truth_surface_sync_status()
-    valid = bool(P1111_VALID) and bool(truth_sync.get('all_pass')) and len(units) == len(touched_ids)
+    valid = (
+        bool(P1111_VALID)
+        and bool(truth_sync.get('all_pass'))
+        and len(units) == len(touched_ids)
+        and not blocked
+    )
     return {
         'pillar': PILLAR_NUMBER,
         'gate': PILLAR_GATE,
@@ -123,6 +129,7 @@ def lane2_lean4_deterministic_proof() -> Dict[str, Any]:
             'pillar1111_valid': bool(P1111_VALID),
             'truth_surfaces_synchronized_to_v37_4': bool(truth_sync.get('all_pass')),
             'touched_units_covered': len(units) == len(touched_ids),
+            'all_units_promoted_after_compiler_verification': not blocked,
         },
         'deterministic_proof_units': units,
         'compartmentalized_harvest': {
@@ -131,6 +138,7 @@ def lane2_lean4_deterministic_proof() -> Dict[str, Any]:
         },
         'closure_pipeline': {
             'lean_outcome_summary': dict(ingestion.get('summary') or {}),
+            'real_compiler_receipt_required': True,
             'promotion_eligible_units': promoted,
             'blocked_or_conditional_units': blocked,
         },
