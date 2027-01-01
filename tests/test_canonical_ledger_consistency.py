@@ -11,6 +11,7 @@ from src.core.canonical_ledger_consistency import (
     canonical_ledger_sync_requirement,
     canonical_status_token_report,
     canonical_ledger_snapshot,
+    _extract_changelog_version,
     closure_gate_label_discipline_report,
     historical_snapshot_disclaimer_report,
     onboarding_docs_consistency_report,
@@ -44,6 +45,11 @@ def test_consistency_report_passes():
     assert report["public_version_consistent"] is True
     assert report["public_regression_consistent"] is True
     assert report["all_pass"] is True
+
+
+def test_wave_changelog_version_ignores_inline_historical_references():
+    text = "## 2027 audit\nPillar 552 preserves the v19.1 historical inventory.\n## v38.9"
+    assert _extract_changelog_version(text) == "v38.9"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
