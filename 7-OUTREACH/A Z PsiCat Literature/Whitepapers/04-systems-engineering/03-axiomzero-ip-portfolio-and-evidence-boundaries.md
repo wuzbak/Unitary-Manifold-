@@ -183,9 +183,9 @@ work includes:
   Spaces, and Zenodo record, keeping each revision distinct.
 
 The [Master Coverage Map](../MASTER_COVERAGE_MAP.md) tracks these as remaining
-coverage rather than implying completion. This paper itself has received
-internal editorial review only; independent product and scientific review has
-not been performed.
+coverage rather than implying completion. This paper has completed author
+self-check only; independent internal editorial, product, and scientific
+reviews have not been performed.
 
 ## Appendix A — Source register
 

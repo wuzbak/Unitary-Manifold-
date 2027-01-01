@@ -300,8 +300,8 @@ Useful reproducibility pointers are:
 - `python -m pytest tests/test_psychology.py -q`
 - `python -m pytest tests/test_genetics.py -q`
 - `python -m pytest tests/test_consciousness_research_boundaries.py tests/test_consciousness_deployment.py tests/test_pillar249_consciousness_state_cartography_engine.py -q`
-- `python src/neuroscience/empirical_benchmark.py`
-- `python src/core/pillar_1129_1168/pillar1129_malecns_connectome_empirical_bridge.py`
+- `python -m src.neuroscience.empirical_benchmark`
+- `python -m pytest tests/test_neuroscience_empirical_benchmark.py tests/test_pillar1129_malecns_connectome_empirical_bridge.py -q`
 
 The commands point to source and tests in the checked-out mainline. They are not a historical execution receipt.
 

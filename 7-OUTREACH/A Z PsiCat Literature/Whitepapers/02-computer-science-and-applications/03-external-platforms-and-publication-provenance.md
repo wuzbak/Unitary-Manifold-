@@ -86,9 +86,9 @@ the current deposit matches the repository.
 ## 3. Repository and public webspace
 
 The source snapshot used as the base for this paper set is commit
-`fbd745261575f539fa43a387a3096fe41cec90d3`; the whitepaper files and the
-metadata refresh described below are additions or edits in the working tree,
-not contents of that pinned commit. They remain uncommitted in this snapshot.
+`fbd745261575f539fa43a387a3096fe41cec90d3`; the whitepapers are additions
+after that snapshot. This paper does not claim that its change refreshes
+repository citation or Zenodo metadata.
 The repository has an explicit
 status rule: framework numbers and current scope should be read from its
 canonical status/truth sources, not inferred from web marketing or archived
@@ -165,10 +165,10 @@ current hosted environment.
 
 At the pinned source revision, [`CITATION.cff`](../../../../CITATION.cff)
 identified `10.5281/zenodo.19584531` and described a v34.0 release dated
-2026-09-02; the two local `.zenodo.json` files carried v35.7 metadata. This
-working-tree candidate refreshes local citation metadata to v38.9 and
-documents the current evidence boundary; those local edits are not part of
-the pinned commit and do not update a public record. The
+2026-09-02; the two local `.zenodo.json` files carried v35.7 metadata. These
+are the versions at the pinned source boundary; this paper does not claim a
+metadata refresh. Neither repository metadata nor local edits establish the
+contents of a public record. The
 repository's [`Zenodo submission guide`](../../../../6-MONOGRAPH/zenodo/SUBMISSION_GUIDE.md)
 calls the DOI a concept DOI and requires an actual new-version deposit.
 
@@ -211,7 +211,7 @@ content identity only within the stated hash and provenance assumptions.
 | The public webspace published a machine index tied to a dated build and hash sidecar. | Retrieved `machine-hashes.json`; webspace guide/index | Directly observed in the retrieved public artifacts | Accuracy of all indexed content or equivalence to current repository state |
 | The webspace says framework numbers belong to repository status sources. | Retrieved `agent-guide.txt` and `llms.txt` | Directly observed as the site's declared policy | That the site or repository always follows the policy |
 | Hugging Face search surfaced two named Spaces. | Search results indexed 2026-12-24; consulted 2027-01-01 | Search-index evidence only | Completeness, current state, content, or behavior of the account/Spaces |
-| The pinned repository identifies Zenodo DOI `10.5281/zenodo.19584531`; the working tree contains a v38.9 local metadata candidate. | Pinned `CITATION.cff`; working-tree metadata; submission guide | Directly observed at each stated revision boundary | Current Zenodo record contents, version, or status |
+| The pinned repository identifies Zenodo DOI `10.5281/zenodo.19584531`; its citation file is v34.0 and local Zenodo metadata files are v35.7 at that boundary. | Pinned `CITATION.cff`; pinned local metadata; submission guide | Directly observed at the pinned revision boundary | Current Zenodo record contents, version, or status |
 | The four surfaces are fully synchronized. | No sufficient evidence gathered | **Not established** | Nothing; this is a required future audit, not a conclusion |
 
 ## 9. Limitations and next verification

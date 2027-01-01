@@ -149,7 +149,7 @@ measured values.
 
 Two external Planck-era analyses report positive isotropic estimates near
 these values: Minami and Komatsu (2020) report
-\(0.35^\circ\pm0.14^\circ\) (68% confidence), while Diego-Palazuelos et al.
+\(0.35^\circ\pm0.14^\circ\) (68% confidence), while Eskilt and Komatsu
 (2022), using Planck PR4 and WMAP, report
 \(0.342^\circ{}^{+0.094^\circ}_{-0.091^\circ}\) (68% confidence) for their
 baseline. These estimates are statistically broad and analysis-dependent.
@@ -254,7 +254,7 @@ before the same threshold is copied into every broadcast surface.
 | A Chern-Simons coupling can rotate CMB polarization in the cited model. | Established mechanism in external literature; repository equation implementation | Feng et al. (2006); `src/core/inflation.py` | The UM coupling, field history, or its predicted angle |
 | Canonical values \(0.331^\circ\) and \(0.273^\circ\) are preregistered. | Repository prediction/preregistration | `3-FALSIFICATION/PREREGISTRATION/LITEBIRD_BETA_PREREGISTRATION.md` | Independent derivation, a current measurement, or external acceptance |
 | A radion path yields variants around \(0.351^\circ\) and \(0.290^\circ\). | Model-dependent repository calculation as documented | Same preregistration addendum; `3-FALSIFICATION/FALSIFICATION_CONDITIONS.md` | Equivalence to the canonical path or a unique parameter-free prediction |
-| Planck-era analyses report nonzero rotation estimates near the predicted range. | External data analysis | Minami & Komatsu (2020); Diego-Palazuelos et al. (2022) | A detection of the repository's mechanism, freedom from all systematics, or a discriminating test of the two canonical values |
+| Planck-era analyses report nonzero rotation estimates near the predicted range. | External data analysis | Minami & Komatsu (2020); Eskilt & Komatsu (2022) | A detection of the repository's mechanism, freedom from all systematics, or a discriminating test of the two canonical values |
 | P118 defines an E2/E3 anisotropic modulation model. | Implemented model definition | `src/core/anisotropic_birefringence.py` | That the holonomies exist or the modulation is observed |
 | P118's docstring SNR around \(0.5\) matches the executable forecast. | **Not supported by its displayed constants**; the routine returns about \(0.31\) and `detection_feasible=False` | P118 constants and `litebird_sensitivity_forecast()` | A trustworthy instrument forecast without a corrected, independently documented estimator |
 | LiteBIRD has established the repository's prediction. | **Not established** | Future mission; official mission paper | Any present empirical confirmation |
@@ -311,8 +311,8 @@ inputs do not directly yield its stated approximate SNR of \(0.5\).
 - [`docs/TRUTH_LAYER.md`](../../../../docs/TRUTH_LAYER.md): current primary
   falsifier framing and repository qualifications.
 - [`3-FALSIFICATION/EXTERNAL_VALIDATION_LEDGER.md`](../../../../3-FALSIFICATION/EXTERNAL_VALIDATION_LEDGER.md):
-  repository-recorded observational comparisons; the PR4 paper identifier
-  should be checked against the primary publication source.
+  repository-recorded observational comparisons; its Planck PR4 + WMAP
+  estimate is attributed to Eskilt and Komatsu (2022).
 - [`STATUS.md`](../../../../STATUS.md): canonical current repository status.
 
 The arithmetic in Appendix A was checked directly from the constants and
@@ -325,7 +325,7 @@ for this paper.
 |---|---|---|
 | Feng, B., Li, M., Xia, J.-Q., Chen, X., and Zhang, X. (2006), “Searching for CPT Violation with CMB Data from WMAP and BOOMERANG,” *Physical Review Letters* 96, 221302. [doi:10.1103/PhysRevLett.96.221302](https://doi.org/10.1103/PhysRevLett.96.221302) | Example of the Chern-Simons polarization-rotation mechanism and an early CMB analysis | Does not evaluate or endorse the UM prediction |
 | Minami, Y. and Komatsu, E. (2020), “New Extraction of the Cosmic Birefringence from the Planck 2018 Polarization Data,” *Physical Review Letters* 125, 221301. [arXiv:2011.11254](https://arxiv.org/abs/2011.11254) | Reports \(\beta=0.35^\circ\pm0.14^\circ\) (68% CL), accounting jointly for cosmic rotation and detector-angle miscalibration | An observational hint with substantial uncertainty; not a mechanism identification or confirmation |
-| Diego-Palazuelos, P. et al. (2022), “Improved Constraints on Cosmic Birefringence from the WMAP and Planck Cosmic Microwave Background Polarization Data,” *Physical Review Letters* 128, 091302. [doi:10.1103/PhysRevLett.128.091302](https://doi.org/10.1103/PhysRevLett.128.091302) | Reports a Planck PR4+WMAP baseline \(\beta=0.342^\circ{}^{+0.094^\circ}_{-0.091^\circ}\) (68% CL) | Depends on foreground, calibration, and analysis choices; does not identify the UM mechanism |
+| Eskilt, J. R. and Komatsu, E. (2022), “Improved Constraints on Cosmic Birefringence from the WMAP and Planck Cosmic Microwave Background Polarization Data,” *Physical Review D* 106, 063503. [doi:10.1103/PhysRevD.106.063503](https://doi.org/10.1103/PhysRevD.106.063503); [arXiv:2205.13962](https://arxiv.org/abs/2205.13962) | Reports a Planck PR4 + WMAP baseline \(\beta=0.342^\circ{}^{+0.094^\circ}_{-0.091^\circ}\) (68% CL) | Depends on foreground, calibration, and analysis choices; does not identify the UM mechanism |
 | LiteBIRD Collaboration (2022), “Probing Cosmic Inflation with the LiteBIRD Cosmic Microwave Background Polarization Survey,” [arXiv:2202.02773](https://arxiv.org/abs/2202.02773) | Official mission concept and survey scope | Mission sensitivity is not by itself a birefringence-angle forecast for the repository's estimator |
 
 ## Glossary
