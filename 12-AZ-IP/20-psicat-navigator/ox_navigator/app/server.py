@@ -115,7 +115,10 @@ from ox_navigator.engine.merlin_training_execution import (
     get_merlin_training_challenge_pack,
     run_merlin_training_cycle,
 )
-from ox_navigator.engine.merlin_tools import get_toolkit_view, orchestrate_steps, route_tool
+from ox_navigator.engine.merlin_tools import (
+    get_toolkit_view, orchestrate_steps, route_tool,
+    validate_tori_demo_args, validate_tori_geometry_args,
+)
 from ox_navigator.engine.session import OxSession
 
 PRODUCT_ROOT = Path(__file__).resolve().parents[2]
@@ -1749,10 +1752,23 @@ class OxRequestHandler(SimpleHTTPRequestHandler):
                     if error:
                         self._json({'ok': False, 'error': error}, status=400)
                         return
+                    try:
+                        validate_tori_demo_args(seq_len, None, steps, None)
+                    except ValueError as exc:
+                        self._json({'ok': False, 'error': str(exc)}, status=400)
+                        return
                     tool_args.update({'shift': shift, 'steps': min(steps, 500)})
                 else:
+                    try:
+                        validate_tori_geometry_args(head_dim, seq_len)
+                    except ValueError as exc:
+                        self._json({'ok': False, 'error': str(exc)}, status=400)
+                        return
                     tool_args['head_dim'] = head_dim
                 status, payload = _tool_data_or_error(route_tool(tool_name, tool_args, session=merlin_session))
+                if not payload['ok']:
+                    self._json(payload, status=status)
+                    return
                 self._json({'ok': payload['ok'], 'tori_transformer': payload.get('data', {})}, status=status)
                 self._persist_session(session_id, merlin_session)
                 return

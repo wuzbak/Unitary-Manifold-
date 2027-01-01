@@ -2,9 +2,9 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8908,
+  "file_count": 8914,
   "lanes": {
-    "az_ip": 2697,
+    "az_ip": 2703,
     "compactification": 9,
     "other": 5786,
     "psicat_articles": 357,
@@ -23,7 +23,7 @@
     "1-THEORY": 50,
     "10-UM-SOS": 1,
     "11-AZ-OS": 2,
-    "12-AZ-IP": 2697,
+    "12-AZ-IP": 2703,
     "2-REPRODUCIBILITY": 12,
     "3-FALSIFICATION": 45,
     "4-IMPLICATIONS": 55,
@@ -2084,6 +2084,7 @@
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_admission.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_behavioral_audit.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_benchmark.py",
+      "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_braid_intake.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_braided_gut_microbiome.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_compactification.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_counterexample.py",
@@ -2135,6 +2136,8 @@
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_index.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_provenance.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_remediation.py",
+      "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_skills.py",
+      "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_source_search.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_workspace.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/pillar_graph.py",
       "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/session.py",
@@ -2147,6 +2150,7 @@
       "12-AZ-IP/20-psicat-navigator/tests/__init__.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_browser_contract.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_lean4_pillar_graph.py",
+      "12-AZ-IP/20-psicat-navigator/tests/test_merlin_braid_intake.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_merlin_braided_gut_microbiome.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_merlin_execution_spine.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_merlin_grid_world.py",
@@ -2173,6 +2177,8 @@
       "12-AZ-IP/20-psicat-navigator/tests/test_merlin_v1.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_index.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_provenance.py",
+      "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_skills.py",
+      "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_source_search.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_ox_navigator.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_science_evidence.py",
       "12-AZ-IP/20-psicat-navigator/tests/test_vite_workbench.py",
@@ -17484,6 +17490,13 @@
       "product": "20-psicat-navigator"
     },
     {
+      "path": "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_braid_intake.py",
+      "top_level": "12-AZ-IP",
+      "kind": "file",
+      "lane": "az_ip",
+      "product": "20-psicat-navigator"
+    },
+    {
       "path": "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_braided_gut_microbiome.py",
       "top_level": "12-AZ-IP",
       "kind": "file",
@@ -17841,6 +17854,20 @@
       "product": "20-psicat-navigator"
     },
     {
+      "path": "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_skills.py",
+      "top_level": "12-AZ-IP",
+      "kind": "file",
+      "lane": "az_ip",
+      "product": "20-psicat-navigator"
+    },
+    {
+      "path": "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_webspace_source_search.py",
+      "top_level": "12-AZ-IP",
+      "kind": "file",
+      "lane": "az_ip",
+      "product": "20-psicat-navigator"
+    },
+    {
       "path": "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_workspace.py",
       "top_level": "12-AZ-IP",
       "kind": "file",
@@ -17919,6 +17946,13 @@
     },
     {
       "path": "12-AZ-IP/20-psicat-navigator/tests/test_lean4_pillar_graph.py",
+      "top_level": "12-AZ-IP",
+      "kind": "file",
+      "lane": "az_ip",
+      "product": "20-psicat-navigator"
+    },
+    {
+      "path": "12-AZ-IP/20-psicat-navigator/tests/test_merlin_braid_intake.py",
       "top_level": "12-AZ-IP",
       "kind": "file",
       "lane": "az_ip",
@@ -18101,6 +18135,20 @@
     },
     {
       "path": "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_provenance.py",
+      "top_level": "12-AZ-IP",
+      "kind": "file",
+      "lane": "az_ip",
+      "product": "20-psicat-navigator"
+    },
+    {
+      "path": "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_skills.py",
+      "top_level": "12-AZ-IP",
+      "kind": "file",
+      "lane": "az_ip",
+      "product": "20-psicat-navigator"
+    },
+    {
+      "path": "12-AZ-IP/20-psicat-navigator/tests/test_merlin_webspace_source_search.py",
       "top_level": "12-AZ-IP",
       "kind": "file",
       "lane": "az_ip",

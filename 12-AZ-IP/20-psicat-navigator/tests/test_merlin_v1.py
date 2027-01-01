@@ -978,6 +978,102 @@ def test_route_tool_fetch_repo_context():
     assert 'meta' in result['result']['data']
 
 
+@pytest.mark.parametrize("seq_len", [3, 8, 1000000])
+def test_tori_geometry_builds_only_the_returned_bias_sample(monkeypatch, seq_len):
+    merlin_tools._ensure_product43_on_path()
+    import az_tori_transformer
+
+    original = az_tori_transformer.toroidal_relative_bias_indices
+    expected = original(min(seq_len, 8)).tolist()
+    calls = []
+
+    def bounded_sample(length):
+        calls.append(length)
+        assert length <= 8
+        return original(length)
+
+    monkeypatch.setattr(az_tori_transformer, "toroidal_relative_bias_indices", bounded_sample)
+    result = route_tool('getToriTransformerGeometry', {'seq_len': seq_len, 'head_dim': 8})
+    assert result['ok'] is True
+    assert result['result']['data']['seq_len'] == seq_len
+    assert result['result']['data']['relative_bias_index_sample'] == expected
+    assert calls == [min(seq_len, 8)]
+
+
+@pytest.mark.parametrize(("tool", "arguments", "field"), [
+    ("getToriTransformerGeometry", {"head_dim": 1026}, "head_dim"),
+    ("getToriTransformerGeometry", {"head_dim": 3}, "head_dim"),
+    ("getToriTransformerDemo", {"seq_len": 65}, "seq_len"),
+    ("getToriTransformerDemo", {"vocab_size": 257}, "vocab_size"),
+    ("getToriTransformerDemo", {"steps": 0}, "steps"),
+    ("getToriTransformerDemo", {"seed": -1}, "seed"),
+])
+def test_tori_tool_rejects_out_of_budget_inputs(tool, arguments, field):
+    result = route_tool(tool, arguments)
+    assert result["ok"] is False
+    assert field in result["error"]
+
+
+def test_tori_demo_caps_steps_and_preserves_allowed_boundary(monkeypatch):
+    merlin_tools._ensure_product43_on_path()
+    import az_tori_transformer
+
+    calls = []
+
+    def demo(**kwargs):
+        calls.append(kwargs)
+        return {"config": kwargs, "loss_trace": [1.0]}
+
+    monkeypatch.setattr(az_tori_transformer, "run_toroidal_copy_demo", demo)
+    result = route_tool("getToriTransformerDemo", {"seq_len": 64, "vocab_size": 256, "steps": 501})
+    assert result["ok"] is True
+    assert calls[0]["steps"] == 500
+    assert calls[0]["seq_len"] == 64 and calls[0]["vocab_size"] == 256
+    assert "loss_trace" not in result["result"]["data"]
+
+
+def test_tori_http_rejects_invalid_inputs_and_preserves_error():
+    httpd = serve(port=0)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with httpx.Client(base_url=f'http://127.0.0.1:{httpd.server_address[1]}',
+                          timeout=SERVER_TEST_TIMEOUT_SECONDS) as client:
+            for query, field in [
+                ("head_dim=3", "head_dim"),
+                ("head_dim=1026", "head_dim"),
+                ("demo=true&seq_len=65", "seq_len"),
+                ("demo=true&steps=0", "steps"),
+            ]:
+                response = client.get(f"/api/psicat/tori-transformer?{query}")
+                assert response.status_code == 400
+                assert field in response.json()["error"]
+            response = client.get("/api/psicat/tori-transformer?seq_len=1000000")
+            assert response.status_code == 200
+            assert response.json()["tori_transformer"]["seq_len"] == 1000000
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+def test_tori_http_surfaces_tool_failure(monkeypatch):
+    monkeypatch.setattr(merlin_server, "route_tool", lambda *args, **kwargs: {
+        "ok": False, "error": "Tori backend unavailable",
+    })
+    httpd = serve(port=0)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with httpx.Client(base_url=f'http://127.0.0.1:{httpd.server_address[1]}',
+                          timeout=SERVER_TEST_TIMEOUT_SECONDS) as client:
+            response = client.get("/api/psicat/tori-transformer")
+            assert response.status_code == 500
+            assert response.json() == {"ok": False, "error": "Tori backend unavailable"}
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
 def test_route_tool_context_scaffold_returns_scaffold_only_prompt():
     result = route_tool('getMerlinContextScaffold', {'query': 'birefringence tool routing', 'ast_file_limit': 3})
     assert result['ok'] is True

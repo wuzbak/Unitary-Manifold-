@@ -10,6 +10,7 @@ import hashlib
 import json
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from .flashcard import get_categories, load_flashcards
@@ -161,6 +162,7 @@ from .merlin_meta_learning import (
 )
 from .merlin_grid_world import run_grid_world_episode, run_navigation_driven_episode
 from .merlin_braided_gut_microbiome import braided_gut_microbiome_report
+from .merlin_braid_intake import inspect_braid_reading
 from .merlin_phicat_protocol import run_phicat_protocol
 from .merlin_reasoning_graph import get_reasoning_chain
 from .merlin_repo_graph import build_repo_graph, route_context_via_repo_graph
@@ -471,6 +473,8 @@ def _tool_manifest() -> dict[str, Any]:
             {"name": "getMerlinGridWorld", "summary": "Run a deterministic text/grid event-simulation episode (toroidal wrap + orbifold crease boundaries)", "domain": "functions"},
             {"name": "getMerlinNavigationDrivenGridWorld", "summary": "Run a grid-world episode whose actions are read out from the Navigator's own toroidal phase-sketch code for a query", "domain": "functions"},
             {"name": "getMerlinPhiCatProtocol", "summary": "Run the opt-in golden-ratio parallel braid-strand fusion ranker (PhiCat Protocol) for a query", "domain": "functions"},
+            {"name": "inspectMerlinBraidReading", "summary": "Inspect an untrusted webspace braid reading without authorizing publication", "domain": "functions"},
+            {"name": "searchMerlinWebspaceSnapshot", "summary": "Search an operator-configured local webspace source snapshot without executing it", "domain": "functions"},
             {"name": "getMerlinBraidedGutMicrobiome", "summary": "Braid the (5,7) observable pair against the (5,6) shadow-parent pair for the gut-brain/microbiome lane", "domain": "functions"},
             {"name": "getMerlinUnitaryLab", "summary": "Run the unitary operator lab: L1 Clarke-subgradient fit on U(n) vs Procrustes", "domain": "functions"},
             {"name": "getMerlinPhaseIsaVectors", "summary": "Return phase-index ISA golden vectors with a SHA-256 fingerprint", "domain": "functions"},
@@ -722,6 +726,8 @@ def _tool_manifest() -> dict[str, Any]:
         },
         "getMerlinPhaseIsaVectors": {"args_schema": {"type": "object", "properties": {}, "additionalProperties": False}},
         "getMerlinWebspaceProvenance": {"args_schema": {"type": "object", "properties": {}, "additionalProperties": False}},
+        "inspectMerlinBraidReading": {"args_schema": {"type": "object", "properties": {"reading": {"type": "object"}}, "required": ["reading"], "additionalProperties": False}},
+        "searchMerlinWebspaceSnapshot": {"args_schema": {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer"}}, "required": ["query"], "additionalProperties": False}},
         "getMerlinWebspaceIndex": {"args_schema": {"type": "object", "properties": {}, "additionalProperties": False}},
         "getMerlinWebspaceRemediation": {"args_schema": {"type": "object", "properties": {}, "additionalProperties": False}},
         "getMerlinPublicationAudit": {"args_schema": {"type": "object", "properties": {}, "additionalProperties": False}},
@@ -1340,7 +1346,10 @@ def _tool_manifest() -> dict[str, Any]:
         "getToriTransformerGeometry": {
             "args_schema": {
                 "type": "object",
-                "properties": {"head_dim": {"type": "integer"}, "seq_len": {"type": "integer"}},
+                "properties": {
+                    "head_dim": {"type": "integer", "minimum": 1, "maximum": 1024},
+                    "seq_len": {"type": "integer", "minimum": 1},
+                },
                 "additionalProperties": False,
             },
         },
@@ -1348,11 +1357,11 @@ def _tool_manifest() -> dict[str, Any]:
             "args_schema": {
                 "type": "object",
                 "properties": {
-                    "seq_len": {"type": "integer"},
-                    "vocab_size": {"type": "integer"},
+                    "seq_len": {"type": "integer", "minimum": 1, "maximum": 64},
+                    "vocab_size": {"type": "integer", "minimum": 1, "maximum": 256},
                     "shift": {"type": "integer"},
-                    "steps": {"type": "integer"},
-                    "seed": {"type": "integer"},
+                    "steps": {"type": "integer", "minimum": 1, "description": "Capped at 500."},
+                    "seed": {"type": "integer", "minimum": 0},
                 },
                 "additionalProperties": False,
             },
@@ -1525,7 +1534,11 @@ def _build_replay_artifact(*, tool: str, args: dict[str, Any], result: Any, ok: 
     safe_args = {}
     for key, value in dict(args or {}).items():
         lower = str(key).lower()
-        safe_args[key] = "***REDACTED***" if any(marker in lower for marker in secret_markers) else value
+        sensitive_reading = (
+            (tool == "inspectMerlinBraidReading" and key == "reading")
+            or (tool == "searchMerlinWebspaceSnapshot" and key == "query")
+        )
+        safe_args[key] = "***REDACTED***" if sensitive_reading or any(marker in lower for marker in secret_markers) else value
     replay = {
         "generated_at": _utcnow(),
         "tool": tool,
@@ -1810,6 +1823,33 @@ def _ensure_product43_on_path() -> None:
         sys.path.insert(0, product_root_str)
 
 
+def _require_tori_bounded_int(value: Any, *, field_name: str, default: int, maximum: int) -> int:
+    resolved = _require_positive_int(value, field_name=field_name, default=default)
+    if resolved > maximum:
+        raise ValueError(f"Argument '{field_name}' must be <= {maximum}.")
+    return resolved
+
+
+def validate_tori_geometry_args(head_dim: int | None, seq_len: int | None) -> tuple[int, int]:
+    resolved_head_dim = _require_tori_bounded_int(head_dim, field_name="head_dim", default=8, maximum=1024)
+    resolved_seq_len = _require_positive_int(seq_len, field_name="seq_len", default=16)
+    if resolved_head_dim % 2:
+        raise ValueError("head_dim must be even (rotation acts on channel pairs)")
+    return resolved_head_dim, resolved_seq_len
+
+
+def validate_tori_demo_args(
+    seq_len: int | None, vocab_size: int | None, steps: int | None, seed: int | None,
+) -> tuple[int, int, int, int]:
+    resolved_seq_len = _require_tori_bounded_int(seq_len, field_name="seq_len", default=16, maximum=64)
+    resolved_vocab_size = _require_tori_bounded_int(vocab_size, field_name="vocab_size", default=12, maximum=256)
+    bounded_steps = min(_require_positive_int(steps, field_name="steps", default=200), 500)
+    resolved_seed = int(seed) if seed is not None else 0
+    if resolved_seed < 0:
+        raise ValueError("Argument 'seed' must be non-negative.")
+    return resolved_seq_len, resolved_vocab_size, bounded_steps, resolved_seed
+
+
 def get_tori_transformer_geometry(head_dim: int | None = None, seq_len: int | None = None) -> dict[str, Any]:
     """Product 43's toroidal rotary-encoding orbit periods and relative-bias index report."""
     _ensure_product43_on_path()
@@ -1818,19 +1858,16 @@ def get_tori_transformer_geometry(head_dim: int | None = None, seq_len: int | No
     except ImportError as exc:  # pragma: no cover - defensive, Product 43 always ships with this repo
         return {"error": f"Product 43 is unavailable: {exc}"}
 
-    resolved_head_dim = _require_positive_int(head_dim, field_name="head_dim", default=8)
-    resolved_seq_len = _require_positive_int(seq_len, field_name="seq_len", default=16)
-    if resolved_head_dim % 2 != 0:
-        return {"error": "head_dim must be even (rotation acts on channel pairs)"}
+    resolved_head_dim, resolved_seq_len = validate_tori_geometry_args(head_dim, seq_len)
     periods = rotation_orbit_periods(resolved_head_dim)
-    bias_idx = toroidal_relative_bias_indices(resolved_seq_len)
     sample_n = min(resolved_seq_len, 8)
+    bias_idx = toroidal_relative_bias_indices(sample_n)
     return {
         "data": {
             "head_dim": resolved_head_dim,
             "seq_len": resolved_seq_len,
             "rotation_orbit_periods": periods.tolist(),
-            "relative_bias_index_sample": bias_idx[:sample_n, :sample_n].tolist(),
+            "relative_bias_index_sample": bias_idx.tolist(),
         }
     }
 
@@ -1849,13 +1886,15 @@ def run_tori_transformer_demo(
     except ImportError as exc:  # pragma: no cover - defensive, Product 43 always ships with this repo
         return {"error": f"Product 43 is unavailable: {exc}"}
 
-    bounded_steps = min(_require_positive_int(steps, field_name="steps", default=200), 500)
+    resolved_seq_len, resolved_vocab_size, bounded_steps, resolved_seed = validate_tori_demo_args(
+        seq_len, vocab_size, steps, seed,
+    )
     report = run_toroidal_copy_demo(
-        seq_len=_require_positive_int(seq_len, field_name="seq_len", default=16),
-        vocab_size=_require_positive_int(vocab_size, field_name="vocab_size", default=12),
+        seq_len=resolved_seq_len,
+        vocab_size=resolved_vocab_size,
         shift=int(shift) if shift is not None else 5,
         steps=bounded_steps,
-        seed=int(seed) if seed is not None else 0,
+        seed=resolved_seed,
     )
     report.pop("loss_trace", None)
     return {"data": report}
@@ -1907,6 +1946,28 @@ def compute_axiomzero_weave(action: str, arguments: dict[str, Any]) -> dict[str,
         return {"data": compute_readonly(action, arguments)}
     except (ImportError, ValueError, RuntimeError) as exc:
         return {"error": f"Product 44 read-only Weave compute is unavailable: {exc}"}
+
+
+def search_merlin_webspace_snapshot(query: str, limit: int = 20) -> dict[str, Any]:
+    """Search only the operator-configured local source snapshot."""
+    from .merlin_webspace_source_search import search_source_file
+
+    source = os.environ.get("PSICAT_WEBSPACE_SOURCE_EXPORT")
+    if not source:
+        raise ValueError("Webspace source snapshot is not configured.")
+    try:
+        report = search_source_file(Path(source), query, limit=limit)
+    except OSError as exc:
+        raise ValueError("Configured webspace source snapshot could not be read.") from exc
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise ValueError(f"Invalid webspace source snapshot or query: {exc}") from exc
+    if any(
+        not item["exported_content_matches_digest"]
+        or (not item["redacted"] and not item["original_bytes_match"])
+        for item in report["results"]
+    ):
+        raise ValueError("Matched webspace source content failed its declared digest check.")
+    return {"data": report}
 
 
 _FUNCTIONS = {
@@ -2216,6 +2277,8 @@ _FUNCTIONS = {
         str(args.get("query", ""))[:4000],
         top_k=min(_coerce_positive_int(args.get("top_k"), 5), 20),
     )},
+    "inspectMerlinBraidReading": lambda **args: {"data": inspect_braid_reading(args["reading"])},
+    "searchMerlinWebspaceSnapshot": lambda **args: search_merlin_webspace_snapshot(args["query"], args.get("limit", 20)),
     "getMerlinBraidedGutMicrobiome": lambda **args: {"data": braided_gut_microbiome_report(
         str(args.get("query", ""))[:4000],
     )},
