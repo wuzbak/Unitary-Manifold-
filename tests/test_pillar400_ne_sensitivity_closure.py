@@ -118,12 +118,10 @@ class TestRBraidedFromNe:
         """Larger N_e → smaller r."""
         assert r_braided_from_ne(65.0) < r_braided_from_ne(55.0)
 
-    def test_below_bicep_keck_limit_at_ne58(self):
-        """At N_e=58.3, the simple slow-roll r is an approximation.
-        The exact UM r=0.0315 comes from Pillar 387 derivation.
-        We test that r is positive and finite."""
+    def test_scenario_differs_from_separately_assigned_tensor_output(self):
         r = r_braided_from_ne(58.3)
-        assert 0.0 < r < 0.5  # just sanity check on the formula
+        assert r == pytest.approx(0.0445, abs=0.0001)
+        assert r != pytest.approx(0.0315, abs=0.001)
 
     def test_raises_on_negative(self):
         with pytest.raises(ValueError):
@@ -134,6 +132,14 @@ class TestRBraidedFromNe:
         r1 = r_braided_from_ne(60.0, 0.5)
         r2 = r_braided_from_ne(60.0, 1.0)
         assert r2 == pytest.approx(2.0 * r1, rel=1e-9)
+
+    @pytest.mark.parametrize("ne,cs", [
+        (float("nan"), 0.3), (float("inf"), 0.3),
+        (60.0, float("nan")), (60.0, float("inf")), (60.0, -0.1),
+    ])
+    def test_invalid_scenario_inputs(self, ne, cs):
+        with pytest.raises(ValueError):
+            r_braided_from_ne(ne, cs)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -179,11 +185,15 @@ class TestNeSensitivityToNsR:
     def test_planck_consistent(self, result):
         assert result["ns_planck_1sigma_consistent"] is True
 
-    def test_r_formula_is_approximation(self, result):
-        """r from simple slow-roll formula — actual UM r=0.0315 is from Pillar 387."""
+    def test_r_formula_is_conditional_scenario(self, result):
         r = result["r_braided"]
         assert r > 0.0
         assert r < 0.5  # sanity check
+
+    def test_bicep_keck_comparison_is_unverified(self, result):
+        assert result["r_consistent_with_bicep_keck"] is None
+        assert result["r_comparison_status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert "comparison unverified" in result["verdict"]
 
     def test_precision_required_efolds(self, result):
         """Planck N_e precision ≈ 1σ_nₛ / (dnₛ/dN_e) ≥ 5 e-folds."""

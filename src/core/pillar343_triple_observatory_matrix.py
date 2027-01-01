@@ -1,74 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
-"""Pillar 343 — 2027 Triple-Observatory Unified Decision Matrix.
+"""Pillar 343 — historical triple-observatory scenario matrix.
 
-🔵 ADJACENT TRACK — HARDGATE_ADJACENT (extends ORD, Pillars 334/335/336)
-
-══════════════════════════════════════════════════════════════════════════════
-THE 2027 MOMENT: THREE EXPERIMENTS, ONE VERDICT
-══════════════════════════════════════════════════════════════════════════════
-
-The Observatory Routing Daemon (v11.18) handles each 2027 experiment
-independently:
-  - Simons Observatory (SO): routes r measurement → P2/P3 verdict
-  - DESI DR3: routes wₐ measurement → P4/wₐ=0 verdict
-  - JUNO: routes mass ordering → P42/P11 verdict
-
-This pillar builds the JOINT Bayesian decision node.  Given simultaneous
-outcomes from all three experiments, what is the combined framework verdict?
-
-This is the pre-computation of the "2027 moment" — the joint verdict matrix
-and Bayes factor tree are ready on publication day for any combination of
-results.
-
-══════════════════════════════════════════════════════════════════════════════
-JOINT OUTCOME SPACE
-══════════════════════════════════════════════════════════════════════════════
-
-Each experiment has three possible outcomes:
-  SO:   CONFIRMED (r ≈ 0.03) | CONSISTENT (r ∈ [0.01, 0.05]) | FALSIFIED (r < 0.01)
-  DESI: RESOLVED (wₐ < 2σ)  | HIGH_TENSION (2–3σ)           | FALSIFIED (wₐ ≥ 3σ)
-  JUNO: CONFIRMED (normal)   | CONSISTENT                    | FALSIFIED (inverted)
-
-Binary simplification for the 8-scenario matrix:
-  SO:   PASS (r not excluded at > 3σ) | FAIL (r < 0.010 at ≥ 3σ)
-  DESI: PASS (wₐ = 0 not 3σ-excluded) | FAIL (wₐ ≠ 0 at ≥ 3σ)
-  JUNO: PASS (normal ordering or inconclusive) | FAIL (inverted at ≥ 3σ)
-
-Eight joint scenarios (3 binary variables → 2³ = 8 outcomes):
-
-  #  SO   DESI  JUNO  |  Framework verdict
-  1  PASS PASS  PASS  |  STANDING — all three pass; continue to LiteBIRD
-  2  PASS PASS  FAIL  |  PARTIALLY_FALSIFIED — neutrino sector fails; core survives
-  3  PASS FAIL  PASS  |  HIGH_TENSION — dark energy fails; ACT+DESI converge
-  4  PASS FAIL  FAIL  |  SUBSTANTIALLY_FALSIFIED — two pillars fail
-  5  FAIL PASS  PASS  |  HIGH_TENSION — r sector fails; dark energy and ν survive
-  6  FAIL PASS  FAIL  |  SUBSTANTIALLY_FALSIFIED — two independent sectors fail
-  7  FAIL FAIL  PASS  |  SUBSTANTIALLY_FALSIFIED — two independent sectors fail
-  8  FAIL FAIL  FAIL  |  FALSIFIED — all three fail; framework FALSIFIED
-
-══════════════════════════════════════════════════════════════════════════════
-BAYES FACTOR COMPUTATION
-══════════════════════════════════════════════════════════════════════════════
-
-For each experiment, the Bayes factor (UM vs ΛCDM free-parameter model):
-
-  SO (r measurement):
-    B_r = P(data | r_UM = 0.0315) / P(data | r_ΛCDM free)
-        = L(r_meas | r=0.0315) / ∫ L(r_meas | r) × π(r) dr
-    where π(r) is flat prior on r ∈ [0, 0.2]
-
-  DESI (wₐ measurement):
-    B_wₐ = P(data | wₐ=0) / P(data | wₐ free)
-
-  JUNO (mass ordering):
-    B_ord = P(data | NO) / P(data | NO + IO uniform prior)
-           = 2 if NO confirmed, = 0 if IO confirmed
-
-  Joint Bayes factor:
-    B_joint = B_r × B_wₐ × B_ord  [assuming independent measurements]
-
-══════════════════════════════════════════════════════════════════════════════
+The ACT 0.016 value, sensitivities and decision rules are historical scenario
+inputs, not verified observations. The Gaussian/uniform-prior calculations
+are conditional toy models, not published experiment likelihoods. An
+ordering label alone supplies no ordering evidence, so no joint Bayes factor
+or framework verdict is issued. LiteBIRD's primary birefringence falsifier
+remains separate from these scenarios.
 """
 import math
 
@@ -87,7 +26,7 @@ MASS_ORDERING_UM = "NORMAL"  # neutrino mass ordering
 
 # Current tensions (from v11.18)
 WA_CURRENT_SIGMA = 2.75   # DESI DR2 combined wₐ tension
-R_ACT_UPPER = 0.016       # ACT DR6 95% CL upper bound on r
+R_ACT_UPPER = 0.016       # Historical scenario target, not a verified ACT limit
 
 # DESI DR3 projected precision
 DESI_DR3_SIGMA_WA = 0.18  # projected σ(wₐ) DESI DR3
@@ -117,8 +56,7 @@ def separation_guard() -> dict:
         "toe_score_delta": 0,
         "extends": "Observatory Routing Daemon (v11.18) + Pillars 334/335/336",
         "description": (
-            "2027 Triple-Observatory Unified Decision Matrix. "
-            "Joint Bayesian decision node for SO + DESI DR3 + JUNO simultaneous results."
+            "Historical SO/DESI/JUNO scenarios; no observational joint verdict."
         ),
     }
 
@@ -127,69 +65,57 @@ def separation_guard() -> dict:
 # PER-EXPERIMENT BAYES FACTORS
 # ─────────────────────────────────────────────────────────────────────────────
 
-def bayes_factor_r(r_measured: float, sigma_r: float) -> float:
-    """Bayes factor B_r = P(data | r_UM) / P(data | r_free).
-
-    P(data | r_UM) = Gaussian likelihood at r = R_UM.
-    P(data | r_free) = marginal likelihood with flat prior on [0, R_PRIOR_MAX].
-    """
-    # Likelihood at UM point
-    chi2_um = (r_measured - R_UM) ** 2 / sigma_r ** 2
-    log_like_um = -0.5 * chi2_um
-
-    # Marginal likelihood (flat prior) — Gaussian integral over [0, R_PRIOR_MAX]
-    # Normalisation: 1/R_PRIOR_MAX × integral of Gaussian over [0, R_MAX]
-    # ≈ 1/(R_PRIOR_MAX × sqrt(2π) × sigma_r) for sigma_r << R_PRIOR_MAX
-    log_marginal = math.log(
-        math.sqrt(2 * math.pi) * sigma_r / R_PRIOR_MAX
+def _gaussian_uniform_scenario_factor(
+    measured: float, sigma: float, point: float, lower: float, upper: float,
+) -> float:
+    """Conditional point-vs-uniform factor using the finite Gaussian integral."""
+    if not math.isfinite(measured) or not math.isfinite(sigma) or sigma <= 0:
+        raise ValueError("measurement must be finite and sigma finite and positive")
+    a = (lower - measured) / (sigma * math.sqrt(2))
+    b = (upper - measured) / (sigma * math.sqrt(2))
+    if a >= 0:
+        mass = (math.erfc(a) - math.erfc(b)) / 2
+    elif b <= 0:
+        mass = (math.erfc(-b) - math.erfc(-a)) / 2
+    else:
+        mass = 1 - (math.erfc(-a) + math.erfc(b)) / 2
+    if mass <= 0:
+        raise ArithmeticError("Gaussian prior mass is below numerical precision")
+    z = (measured - point) / sigma
+    log_factor = (
+        -0.5 * z * z + math.log(upper - lower)
+        - math.log(math.sqrt(2 * math.pi) * sigma) - math.log(mass)
     )
-    # But log of likelihood at UM point is offset by log_like_um
-    log_bf_r = log_like_um - (-log_marginal)
-    # Equivalently: log B = log P(d|UM) - log P(d|free)
-    # log P(d|free) = log(1/R_PRIOR_MAX) + log(integral of L over prior)
-    # For Gaussian centred at r_measured with prior >> sigma:
-    # log P(d|free) ≈ log(1/R_PRIOR_MAX) (Occam factor)
-    log_bf_r = log_like_um + math.log(R_PRIOR_MAX / (math.sqrt(2 * math.pi) * sigma_r))
+    return math.exp(log_factor)
 
-    return math.exp(log_bf_r)
+
+def bayes_factor_r(r_measured: float, sigma_r: float) -> float:
+    """Return a conditional toy Gaussian factor, not observational evidence."""
+    return _gaussian_uniform_scenario_factor(r_measured, sigma_r, R_UM, 0.0, R_PRIOR_MAX)
 
 
 def bayes_factor_wa(wa_measured: float, sigma_wa: float) -> float:
-    """Bayes factor B_wₐ = P(data | wₐ=0) / P(data | wₐ_free)."""
-    # Likelihood at wₐ = 0
-    chi2_um = (wa_measured - WA_UM) ** 2 / sigma_wa ** 2
-    log_like_um = -0.5 * chi2_um
-
-    # Marginal likelihood with flat prior over [-2, 2] (range 4)
-    log_bf_wa = log_like_um + math.log(WA_PRIOR_RANGE / (math.sqrt(2 * math.pi) * sigma_wa))
-
-    return math.exp(log_bf_wa)
+    """Return a conditional toy Gaussian factor, not observational evidence."""
+    return _gaussian_uniform_scenario_factor(
+        wa_measured, sigma_wa, WA_UM, -WA_PRIOR_RANGE / 2, WA_PRIOR_RANGE / 2,
+    )
 
 
-def bayes_factor_ordering(ordering_result: str) -> float:
-    """Bayes factor for neutrino mass ordering.
-
-    B_ord = P(data | NO) / P(data | uniform prior NO+IO)
-          = 2 if JUNO confirms NO at ≥3σ
-          = 0 if JUNO confirms IO at ≥3σ
-          = 1 if inconclusive
-    """
-    if ordering_result.upper() in ("NORMAL", "NO", "PASS"):
-        return 2.0
-    elif ordering_result.upper() in ("INVERTED", "IO", "FAIL"):
-        return 0.0
-    else:
-        return 1.0
+def bayes_factor_ordering(ordering_result: str) -> None:
+    """Withhold ordering evidence: a label does not specify likelihoods."""
+    if ordering_result.upper() not in ("NORMAL", "NO", "PASS", "INVERTED", "IO", "FAIL", "INCONCLUSIVE"):
+        raise ValueError("unknown ordering result")
+    return None
 
 
 def joint_bayes_factor(r_measured: float, sigma_r: float,
                         wa_measured: float, sigma_wa: float,
-                        ordering: str) -> float:
-    """Joint Bayes factor: B_joint = B_r × B_wₐ × B_ordering."""
-    b_r = bayes_factor_r(r_measured, sigma_r)
-    b_wa = bayes_factor_wa(wa_measured, sigma_wa)
-    b_ord = bayes_factor_ordering(ordering)
-    return b_r * b_wa * b_ord
+                        ordering: str) -> None:
+    """Withhold joint evidence without ordering likelihoods and dependence review."""
+    bayes_factor_r(r_measured, sigma_r)
+    bayes_factor_wa(wa_measured, sigma_wa)
+    bayes_factor_ordering(ordering)
+    return None
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -197,91 +123,52 @@ def joint_bayes_factor(r_measured: float, sigma_r: float,
 # ─────────────────────────────────────────────────────────────────────────────
 
 SCENARIO_VERDICTS = {
-    # (so_pass, desi_pass, juno_pass) → (verdict, description)
-    (True, True, True): (
-        "STANDING",
-        "All three 2027 experiments pass. Framework STANDING. "
-        "Continue to LiteBIRD 2032 as primary falsifier. "
-        "Bayes factor: strongly positive from SO r confirmation."
-    ),
-    (True, True, False): (
-        "PARTIALLY_FALSIFIED",
-        "Neutrino sector (JUNO inverted ordering) falsifies Pillar 42/332. "
-        "Core dark energy and inflation predictions survive. "
-        "Required: mark Pillar 42 FALSIFIED; initiate neutrino sector review."
-    ),
-    (True, False, True): (
-        "HIGH_TENSION",
-        "Dark energy wₐ≠0 at ≥3σ (DESI DR3). Pillar P4/wₐ=0 FALSIFIED. "
-        "r prediction survives (if SO confirms r≈0.03). "
-        "Required: mark wₐ=0 FALSIFIED; frozen radion mechanism examined. "
-        "LiteBIRD 2032 remains as partial arbiter."
-    ),
-    (True, False, False): (
-        "SUBSTANTIALLY_FALSIFIED",
-        "Two independent sectors fail: dark energy (DESI) and neutrino ordering (JUNO). "
-        "Only inflation (SO) passes. Framework substantially falsified. "
-        "Required: full retraction protocol for Pillars 42, P4."
-    ),
-    (False, True, True): (
-        "HIGH_TENSION",
-        "Inflation sector (SO r < 0.010) falsified. Dark energy and ν survive. "
-        "r prediction is the most IRREDUCIBLE tension (Pillar 303). "
-        "Required: mark r=0.0315 FALSIFIED; examine ACT+SO combined."
-    ),
-    (False, True, False): (
-        "SUBSTANTIALLY_FALSIFIED",
-        "Two independent sectors fail: inflation (SO) and neutrino ordering (JUNO). "
-        "Framework substantially falsified. Required: Pillars 2, 42 retraction."
-    ),
-    (False, False, True): (
-        "SUBSTANTIALLY_FALSIFIED",
-        "Two independent sectors fail: inflation (SO) and dark energy (DESI). "
-        "Framework substantially falsified. Required: Pillars 2, P4 retraction."
-    ),
-    (False, False, False): (
-        "FALSIFIED",
-        "All three 2027 experiments fail. Framework FALSIFIED by three independent tests. "
-        "Full retraction protocol: archive repository; publish falsification notice. "
-        "Birefringence prediction (LiteBIRD) no longer relevant as primary arbiter."
-    ),
+    (True, True, True): ("SCENARIO_ALL_PASS", "Hypothetical three-pass combination."),
+    (True, True, False): ("SCENARIO_JUNO_FAIL", "Hypothetical JUNO-fail combination."),
+    (True, False, True): ("SCENARIO_DESI_FAIL", "Hypothetical DESI-fail combination."),
+    (True, False, False): ("SCENARIO_DESI_JUNO_FAIL", "Hypothetical DESI/JUNO-fail combination."),
+    (False, True, True): ("SCENARIO_SO_FAIL", "Hypothetical SO-fail combination."),
+    (False, True, False): ("SCENARIO_SO_JUNO_FAIL", "Hypothetical SO/JUNO-fail combination."),
+    (False, False, True): ("SCENARIO_SO_DESI_FAIL", "Hypothetical SO/DESI-fail combination."),
+    (False, False, False): ("SCENARIO_ALL_FAIL", "Hypothetical three-fail combination."),
 }
 
 
 def classify_so_result(r_measured: float, sigma_r: float) -> tuple:
-    """Classify SO result as PASS or FAIL.
-
-    PASS: r prediction not excluded at ≥3σ.
-    FAIL: r < 0.010 measured at ≥3σ.
-    """
-    # Check if UM prediction r=0.0315 is excluded
-    if r_measured < 0.010 and (0.010 - r_measured) / sigma_r >= SIGMA_FALSIFIED:
-        return False, "FALSIFIED", r_measured, sigma_r
-    # Also check if r is dramatically above UM prediction
-    if r_measured > 0.060:
-        return False, "TENSION_HIGH", r_measured, sigma_r
-    return True, "CONSISTENT", r_measured, sigma_r
+    """Withhold tensor classification until an independent comparison exists."""
+    if not math.isfinite(r_measured) or not math.isfinite(sigma_r) or sigma_r <= 0:
+        raise ValueError("r_measured must be finite and sigma_r finite and positive")
+    return None, "OBSERVATIONAL_COMPARISON_UNVERIFIED", r_measured, sigma_r
 
 
 def classify_desi_result(wa_measured: float, sigma_wa: float) -> tuple:
-    """Classify DESI DR3 result as PASS or FAIL."""
+    """Apply the historical DESI scenario threshold, not an observational verdict."""
+    if not math.isfinite(wa_measured) or not math.isfinite(sigma_wa) or sigma_wa <= 0:
+        raise ValueError("wa_measured must be finite and sigma_wa finite and positive")
     sigma_tension = abs(wa_measured - WA_UM) / sigma_wa
     if sigma_tension >= SIGMA_FALSIFIED:
-        return False, "FALSIFIED", wa_measured, sigma_wa
-    return True, "CONSISTENT", wa_measured, sigma_wa
+        return False, "SCENARIO_FAIL", wa_measured, sigma_wa
+    return True, "SCENARIO_PASS", wa_measured, sigma_wa
 
 
 def classify_juno_result(ordering: str, sigma: float = 0.0) -> tuple:
-    """Classify JUNO ordering result as PASS or FAIL."""
-    if ordering.upper() in ("INVERTED", "IO") and sigma >= SIGMA_FALSIFIED:
-        return False, "FALSIFIED", ordering, sigma
-    return True, "CONSISTENT", ordering, sigma
+    """Apply historical ordering categories; inconclusive is not a pass."""
+    normalized = ordering.upper()
+    if normalized not in ("NORMAL", "NO", "INVERTED", "IO", "INCONCLUSIVE"):
+        raise ValueError("unknown ordering result")
+    if not math.isfinite(sigma) or sigma < 0:
+        raise ValueError("ordering sigma must be finite and non-negative")
+    if normalized == "INCONCLUSIVE" or sigma < SIGMA_FALSIFIED:
+        return None, "SCENARIO_INCONCLUSIVE", ordering, sigma
+    if normalized in ("INVERTED", "IO"):
+        return False, "SCENARIO_FAIL", ordering, sigma
+    return True, "SCENARIO_PASS", ordering, sigma
 
 
 def run_joint_verdict(r_measured: float, sigma_r: float,
                       wa_measured: float, sigma_wa: float,
                       ordering: str, ordering_sigma: float = 0.0) -> dict:
-    """Run the full joint verdict for the 2027 triple-observatory scenario.
+    """Return scenario categories while withholding an observational verdict.
 
     Parameters
     ----------
@@ -302,24 +189,19 @@ def run_joint_verdict(r_measured: float, sigma_r: float,
     desi_pass, desi_verdict, _, _ = classify_desi_result(wa_measured, sigma_wa)
     juno_pass, juno_verdict, _, _ = classify_juno_result(ordering, ordering_sigma)
 
-    scenario_key = (so_pass, desi_pass, juno_pass)
-    joint_verdict, joint_description = SCENARIO_VERDICTS[scenario_key]
-
-    b_joint = joint_bayes_factor(r_measured, sigma_r, wa_measured, sigma_wa, ordering)
-
     return {
-        "scenario_key": str(scenario_key),
+        "scenario_key": None,
         "so_result": {"r_measured": r_measured, "sigma_r": sigma_r, "pass": so_pass,
                       "verdict": so_verdict},
         "desi_result": {"wa_measured": wa_measured, "sigma_wa": sigma_wa,
-                        "pass": desi_pass, "verdict": desi_verdict},
+                        "scenario_pass": desi_pass, "scenario_verdict": desi_verdict},
         "juno_result": {"ordering": ordering, "sigma": ordering_sigma,
-                        "pass": juno_pass, "verdict": juno_verdict},
-        "joint_verdict": joint_verdict,
-        "joint_description": joint_description,
-        "bayes_factor_joint": b_joint,
-        "log10_bayes": math.log10(b_joint) if b_joint > 0 else float("-inf"),
-        "action": joint_description,
+                        "scenario_pass": juno_pass, "scenario_verdict": juno_verdict},
+        "joint_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "joint_description": "Historical scenarios do not establish a framework verdict.",
+        "bayes_factor_joint": None,
+        "log10_bayes": None,
+        "action": "Independently review source likelihoods, model assumptions and dependencies before claim updates.",
     }
 
 
@@ -334,7 +216,7 @@ def precompute_all_scenarios() -> list:
     # Representative values for pass/fail
     so_configs = [
         (0.0315, SO_SIGMA_R, True),   # PASS: r ≈ 0.03, detected
-        (0.005, SO_SIGMA_R, False),   # FAIL: r ≈ 0.005, excludes UM
+        (0.001, 0.001, False),        # Hypothetical fail label, not a verdict
     ]
     desi_configs = [
         (0.0, DESI_DR3_SIGMA_WA, True),    # PASS: wₐ = 0 consistent
@@ -354,10 +236,12 @@ def precompute_all_scenarios() -> list:
                     ordering=juno_ord, ordering_sigma=juno_sig,
                 )
                 scenarios.append({
+                    "scope": "HYPOTHETICAL_LABELS_ONLY",
                     "so_pass": so_p,
                     "desi_pass": desi_p,
                     "juno_pass": juno_p,
                     "joint_verdict": result["joint_verdict"],
+                    "scenario_label": SCENARIO_VERDICTS[(so_p, desi_p, juno_p)][0],
                     "log10_bayes": result["log10_bayes"],
                 })
 
@@ -374,11 +258,7 @@ def best_case_scenario() -> dict:
 
 
 def worst_case_scenario() -> dict:
-    """Worst case: all three fail. Scenario #8.
-
-    Uses r=0.001 with σ=0.001 so that (0.010−0.001)/0.001 = 9σ — clearly
-    below the SO detection threshold → SO fails (FALSIFIED).
-    """
+    """Historical hypothetical inputs associated with scenario #8."""
     return run_joint_verdict(
         r_measured=0.001, sigma_r=0.001,
         wa_measured=-0.90, sigma_wa=DESI_DR3_SIGMA_WA,
@@ -396,10 +276,7 @@ def desi_fails_only_scenario() -> dict:
 
 
 def so_fails_only_scenario() -> dict:
-    """SO fails, DESI and JUNO pass. Scenario #5.
-
-    Uses r=0.001 with σ=0.001 so that (0.010−0.001)/0.001 = 9σ → SO fails.
-    """
+    """Historical hypothetical inputs associated with scenario #5."""
     return run_joint_verdict(
         r_measured=0.001, sigma_r=0.001,
         wa_measured=0.0, sigma_wa=DESI_DR3_SIGMA_WA,
@@ -417,13 +294,13 @@ def pillar343_full_report() -> dict:
         "pillar": 343,
         "title": "2027 Triple-Observatory Unified Decision Matrix",
         "status": "NON_HARDGATE_ADJACENT",
-        "epistemic_label": "PREREGISTERED_JOINT_VERDICT",
+        "epistemic_label": "HISTORICAL_SCENARIOS_NOT_OBSERVATIONAL_VERDICTS",
         "experiments": {
             "SIMONS_OBSERVATORY": {
                 "observable": "r (tensor-to-scalar ratio)",
                 "um_prediction": R_UM,
                 "sigma_projected": SO_SIGMA_R,
-                "falsification": "r < 0.010 at ≥3σ",
+                "falsification": "Historical rule unverified; compare published likelihood and model first.",
             },
             "DESI_DR3": {
                 "observable": "wₐ (dark energy EoS evolution)",
@@ -445,11 +322,12 @@ def pillar343_full_report() -> dict:
         "best_case_log10_bayes": best["log10_bayes"],
         "worst_case_log10_bayes": worst["log10_bayes"],
         "execution_protocol": (
-            "On publication day for any 2027 experiment: "
-            "(1) Extract measured values and uncertainties; "
-            "(2) Call run_joint_verdict() with all three results; "
-            "(3) Read joint_verdict and execute action; "
-            "(4) Update CLAIM_MASTER_BOARD.md and STATUS.md within 24 hours."
+            "Independently review each published likelihood, model assumptions, "
+            "uncertainty and dependencies before any claim update."
         ),
-        "priority_date": "2027 (SO DR1 expected first; DESI DR3 and JUNO may follow)",
+        "priority_date": None,
+        "primary_birefringence_falsifier": (
+            "β outside [0.22°, 0.38°] or in the predicted gap [0.29°, 0.31°] "
+            "falsifies the braided-winding mechanism."
+        ),
     }

@@ -111,7 +111,8 @@ def test_separation_guard_not_hardgate():
 
 def test_separation_guard_preregistration():
     g = separation_guard()
-    assert g["preregistration"] is True
+    assert g["preregistration"] is None
+    assert g["status"] == "HISTORICAL_PROPOSAL_UNVERIFIED"
 
 
 def test_separation_guard_experiment():
@@ -147,6 +148,7 @@ def test_so_r_snr_formula():
     s = so_r_detection_snr(r_true=0.030, sigma_r=0.005)
     expected = 0.030 / 0.005
     assert abs(s["snr"] - expected) < 1e-6
+    assert s["scope"] == "HISTORICAL_SCENARIO_ONLY"
 
 
 def test_so_r_snr_bad_sigma():
@@ -186,32 +188,16 @@ def test_so_ns_pull_bad_sigma():
 # ── so_dr1_r_routing ─────────────────────────────────────────────────────
 
 
-def test_dr1_routing_consistent():
-    # r = 0.025 (central value) → CONSISTENT
-    v = so_dr1_r_routing(r_measured=0.025, sigma_r=0.005)
-    assert v["verdict"] == "CONSISTENT"
-    assert v["p2_falsifier_triggered"] is False
-
-
-def test_dr1_routing_tension():
-    # r = 0.015 → between 0.010 and 0.020 → TENSION_MAINTAINED
-    v = so_dr1_r_routing(r_measured=0.015, sigma_r=0.005)
-    assert v["verdict"] == "TENSION_MAINTAINED"
-    assert v["p2_falsifier_triggered"] is False
-
-
-def test_dr1_routing_falsified():
-    # r = 0.005 at sigma=0.001 → r/sigma = 5.0 ≥ 3 and r < 0.010 → FALSIFIED
-    v = so_dr1_r_routing(r_measured=0.005, sigma_r=0.001)
-    assert v["verdict"] == "FALSIFIED"
-    assert v["p2_falsifier_triggered"] is True
-
-
-def test_dr1_routing_not_falsified_without_3sigma():
-    # r = 0.005 at sigma=0.010 → pull_from_zero = 0.5 < 3 → TENSION_MAINTAINED
-    v = so_dr1_r_routing(r_measured=0.005, sigma_r=0.010)
-    assert v["verdict"] == "TENSION_MAINTAINED"
-    assert v["p2_falsifier_triggered"] is False
+@pytest.mark.parametrize("r,sigma", [
+    (0.025, 0.005), (0.015, 0.005), (0.005, 0.001),
+    (0.005, 0.010), (-0.005, 0.003), (0.5, 0.001),
+])
+def test_dr1_routing_withholds_observational_verdict(r, sigma):
+    v = so_dr1_r_routing(r_measured=r, sigma_r=sigma)
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["p2_falsifier_triggered"] is None
+    assert v["pull_from_um"] is None and v["pull_from_zero"] is None
+    assert "before any claim update" in v["action"]
 
 
 def test_dr1_routing_keys():
@@ -225,14 +211,18 @@ def test_dr1_routing_bad_sigma():
     with pytest.raises(ValueError):
         so_dr1_r_routing(r_measured=0.020, sigma_r=0.0)
 
+@pytest.mark.parametrize("r,sigma", [(float("nan"), 0.003), (0.02, float("inf"))])
+def test_dr1_routing_rejects_nonfinite_inputs(r, sigma):
+    with pytest.raises(ValueError):
+        so_dr1_r_routing(r, sigma)
 
 # ── so_5yr_r_routing ──────────────────────────────────────────────────────
 
 
 def test_5yr_routing_consistent_um_prediction():
-    # If UM prediction is correct, SO 5-yr should route CONSISTENT
     v = so_5yr_r_routing(r_measured=UM_R_HARDGATED, sigma_r=SO_SIGMA_R_5YR)
-    assert v["verdict"] == "CONSISTENT"
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["experiment"] == "Simons Observatory 5-year"
 
 
 # ── so_ns_routing ─────────────────────────────────────────────────────────
@@ -240,15 +230,20 @@ def test_5yr_routing_consistent_um_prediction():
 
 def test_ns_routing_consistent():
     v = so_ns_routing(ns_measured=0.963, sigma_ns=0.002)
-    assert v["verdict"] == "CONSISTENT"
-    assert v["p1_falsifier_triggered"] is False
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["scenario_verdict"] == "CONSISTENT"
+    assert v["p1_falsifier_triggered"] is None
+    assert v["scenario_falsifier_category"] is False
+    assert v["scope"] == "HISTORICAL_UNVERIFIED_RULE"
 
 
 def test_ns_routing_falsified():
     # n_s outside falsifier window → FALSIFIED
     v = so_ns_routing(ns_measured=0.940, sigma_ns=0.001)
-    assert v["verdict"] == "FALSIFIED"
-    assert v["p1_falsifier_triggered"] is True
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["scenario_verdict"] == "FALSIFIED"
+    assert v["p1_falsifier_triggered"] is None
+    assert v["scenario_falsifier_category"] is True
 
 
 def test_ns_routing_tension():
@@ -313,7 +308,8 @@ def test_report_pillar():
 
 def test_report_status():
     r = so_preregistration_report()
-    assert r["status"] == "PREREGISTRATION_LOCKED"
+    assert r["status"] == "HISTORICAL_PROPOSAL_UNVERIFIED"
+    assert r["routing_thresholds"]["scope"] == "HISTORICAL_UNVERIFIED_RULES"
 
 
 def test_report_routing_thresholds_version():

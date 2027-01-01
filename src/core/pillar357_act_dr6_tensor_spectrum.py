@@ -1,96 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
-"""
-src/core/pillar357_act_dr6_tensor_spectrum.py
-=============================================
-Pillar 357 — ACT DR6 r-Tension: Scale-Dependent Tensor Spectrum Analysis.
+"""Pillar 357 — historical scale-dependence scenario.
 
-🔵 ADJACENT TRACK — HARDGATE_ADJACENT (extends P2/P3 — n_s, r predictions)
-
-════════════════════════════════════════════════════════════════════════════
-MOTIVATION: THE ACT DR6 / UM TENSOR TENSION
-════════════════════════════════════════════════════════════════════════════
-
-The Unitary Manifold predicts r_braided = 0.0315 (Pillar 97B / Pillar 303).
-ACT DR6 (Madhavacheril et al. 2024, arXiv:2307.01258) places r < 0.016 at
-95% CL — a bound roughly 2× smaller than the UM prediction.
-
-Pillar 303 (IRREDUCIBLE_IN_BRAIDED_5D_EFT) established that the WZW loop
-chain cannot close this gap (~87 loops needed; perturbativity breaks at
-N ~ 176). Pillar 335 (SO preregistered) shows Simons Observatory will
-definitively resolve this tension in ~2027.
-
-This pillar performs the MISSING PHYSICS ANALYSIS: whether r is
-scale-dependent in the UM, so that the ACT DR6 constraint (driven by
-higher-ℓ B-modes probing k > k_pivot) and BICEP/Keck (which probes
-r near k_pivot ≈ 0.05 Mpc⁻¹) could see different effective r values.
-
-════════════════════════════════════════════════════════════════════════════
-THE SCALE-DEPENDENT TENSOR SPECTRUM
-════════════════════════════════════════════════════════════════════════════
-
-The standard inflationary tensor spectrum is:
-
-    P_T(k) = A_T × (k / k_pivot)^{n_T}
-
-where n_T = −r/8 (consistency relation) and A_T = r × A_s.
-
-In the braided (5,7) UM, the tensor spectrum receives a correction from the
-scale-dependence of the CS coupling. The running of the CS level:
-
-    k_CS(k) = k_CS^{(0)} × [1 + β_CS × ln(k / k_pivot)]
-
-where β_CS is the CS β-function. This produces a scale-dependent r:
-
-    r(k) = r_0 × (k / k_pivot)^{α_r}
-
-where α_r = 2 × β_CS × (r_0 / k_CS^{(0)}) is the running of the
-tensor-to-scalar ratio.
-
-RESULT: For natural UM parameters, α_r is O(10⁻³) — the running of r
-is completely negligible at the 1–2% level between k = 0.002 Mpc⁻¹
-(BICEP) and k = 0.1 Mpc⁻¹ (ACT).
-
-CONCLUSION: The ACT DR6 / BICEP discrepancy CANNOT be explained by
-scale-dependence of r within the braided 5D-EFT. The tension is
-IRREDUCIBLE at this level of analysis. The SO measurement (~2027) is the
-resolution.
-
-════════════════════════════════════════════════════════════════════════════
-ACT DR6 SENSITIVITY ANALYSIS
-════════════════════════════════════════════════════════════════════════════
-
-ACT DR6 probes B-modes primarily in the range ℓ ∈ [100, 3000], corresponding
-to k ∈ [0.007, 0.2] Mpc⁻¹. BICEP/Keck probes ℓ ∈ [20, 330], corresponding
-to k ∈ [0.001, 0.02] Mpc⁻¹.
-
-The overlap region is k ∈ [0.007, 0.02] Mpc⁻¹.
-
-For a standard power-law spectrum, the effective r seen by ACT is:
-
-    r_eff^ACT = r_0 × ∫ dℓ W_ACT(ℓ) × (ℓ/ℓ_pivot)^{n_T}
-               / ∫ dℓ W_ACT(ℓ)
-
-For n_T = −r_0/8 ≈ −0.004:
-    r_eff^ACT / r_0 ≈ 1 − (r_0/8) × ln(ℓ_ACT / ℓ_pivot) ≈ 0.99
-
-So ACT sees essentially the same r as BICEP. The 2× discrepancy cannot
-be a spectral tilt effect.
-
-HONEST VERDICT: IRREDUCIBLE HIGH_TENSION.
-
-The UM prediction r = 0.0315 is in genuine tension with ACT DR6. This is
-documented as HIGH_TENSION (not FALSIFIED because ACT DR6 provides an
-upper bound, not a direct measurement; the SO DR1 measurement in ~2027 is
-the definitive test).
-
-Formal routing protocol preregistered:
-  - r_SO ≥ 0.020 at ≥2σ: CONSISTENT (UM confirmed)
-  - r_SO ∈ [0.010, 0.020]: TENSION (UM disfavoured; not falsified)
-  - r_SO < 0.010 at ≥3σ: FALSIFIED (UM excluded)
-
-*Theory: ThomasCory Walker-Pearson.*
-*Code, tests, document engineering: GitHub Copilot (AI).*
+The cited ACT r < 0.016 bound is unverified. The implemented exponent,
+scale ranges and uniform log-scale averages are assumptions, not an
+instrument response or a derived ratio of tensor and scalar spectra.
+In particular, using the tensor tilt alone as the ratio's tilt has not been
+justified against scalar running. These calculations cannot establish an
+observational tension, a physical irreducibility result or a forecast.
 """
 from __future__ import annotations
 
@@ -131,7 +48,7 @@ PILLAR_TITLE: str = (
     "ACT DR6 r-Tension: Scale-Dependent Tensor Spectrum Analysis "
     "and 2027 SO Resolution Protocol"
 )
-PILLAR_STATUS: str = "HIGH_TENSION_IRREDUCIBLE"
+PILLAR_STATUS: str = "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 ADJACENCY_TRACK_LABEL: str = "HARDGATE_ADJACENT"
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -147,8 +64,8 @@ C_S: float = 12.0 / 37.0  # Braided sound speed
 K_PIVOT_MPC: float = 0.05  # Pivot scale [Mpc⁻¹] (Planck convention)
 A_S_PLANCK: float = 2.101e-9  # Planck 2018 scalar amplitude at k_pivot
 
-# ACT DR6 tensor constraint (Madhavacheril et al. 2024, arXiv:2307.01258)
-R_ACT_DR6_95CL: float = 0.016   # 95% CL upper bound on r
+# Historical scenario target, not a verified ACT constraint.
+R_ACT_DR6_95CL: float = 0.016
 K_MIN_ACT_MPC: float = 0.007    # ACT effective k_min [Mpc⁻¹]
 K_MAX_ACT_MPC: float = 0.20     # ACT effective k_max [Mpc⁻¹]
 
@@ -157,13 +74,10 @@ R_BICEP_95CL: float = 0.036     # 95% CL upper bound on r (BK18)
 K_MIN_BICEP_MPC: float = 0.001  # BICEP effective k_min [Mpc⁻¹]
 K_MAX_BICEP_MPC: float = 0.020  # BICEP effective k_max [Mpc⁻¹]
 
-# Simons Observatory forecast (Ade et al. 2019, arXiv:1808.07445)
-R_SO_SIGMA_5YR: float = 0.003   # 1σ sensitivity on r (5-year forecast)
+# Historical SO scenario sensitivity, not a verified forecast.
+R_SO_SIGMA_5YR: float = 0.003
 
-# Conservative ACT DR6 tension estimate
-# The posterior peaks at r=0; at r=0.0315 the tension is approximately 2σ–3σ
-# depending on likelihood shape assumptions.
-# We use 2.5σ as the central estimate (conservative).
+# Historical scenario aliases; no ACT likelihood or tension is established.
 ACT_DR6_TENSION_SIGMA_LOW: float = 2.0
 ACT_DR6_TENSION_SIGMA_CENTRAL: float = 2.5
 ACT_DR6_TENSION_SIGMA_HIGH: float = 3.9
@@ -176,9 +90,8 @@ ACT_DR6_TENSION_SIGMA_HIGH: float = 3.9
 def separation_guard() -> str:
     """Enforce adjacent-track boundary."""
     return (
-        "HARDGATE_ADJACENT: Pillar 357 extends the hardgate r prediction (P3) "
-        "with a scale-dependence analysis and SO routing protocol. "
-        "The hardgate r = 0.0315 is not modified by this pillar. "
+        "HARDGATE_ADJACENT: Pillar 357 evaluates a historical scale scenario. "
+        "It establishes no observational comparison or physical derivation. "
         "No framework derivation coverage is affected."
     )
 
@@ -188,7 +101,9 @@ def separation_guard() -> str:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def tensor_spectral_index(r: float = R_UM) -> float:
-    """Standard inflationary consistency relation n_T = −r/8.
+    """Assume the canonical single-field relation n_T = −r/8.
+
+    Applicability to this model has not been established.
 
     Parameters
     ----------
@@ -226,26 +141,14 @@ def tensor_spectrum_running(r: float = R_UM) -> float:
 
 
 def cs_beta_function() -> float:
-    """CS β-function for the running of k_CS.
-
-    In the braided (5,7) state, the CS level k_CS = 74 = 5² + 7² is a
-    topological invariant — it does not run with energy scale in the standard
-    renormalization group sense. The "running" of k_CS is O(1/K_CS) ~ 0.014,
-    arising from the anomalous dimension of the braid operator.
-
-    Returns
-    -------
-    float
-        Dimensionless CS β-function coefficient β_CS.
-    """
-    # Anomalous dimension of the CS operator: γ_CS = 1/(2K_CS)
+    """Return a historical assumed coefficient, not a derived beta function."""
     return 1.0 / (2.0 * K_CS)
 
 
 def r_running_alpha(r: float = R_UM) -> float:
     """Scale-dependence exponent α_r for r(k) = r_0 × (k/k_pivot)^α_r.
 
-    From the braid β-function:
+    Under the historical assumed coefficient:
         α_r = 2 × β_CS × (r_0 / k_CS)
 
     Parameters
@@ -267,7 +170,7 @@ def r_at_scale(
     r_pivot: float = R_UM,
     k_pivot: float = K_PIVOT_MPC,
 ) -> float:
-    """UM tensor-to-scalar ratio at scale k.
+    """Evaluate the historical power-law scenario at scale k.
 
     Combines the standard n_T running with the CS-induced braid running:
 
@@ -287,6 +190,10 @@ def r_at_scale(
     float
         r(k).
     """
+    if not math.isfinite(k_mpc) or k_mpc <= 0 or not math.isfinite(k_pivot) or k_pivot <= 0:
+        raise ValueError("scales must be finite and positive")
+    if not math.isfinite(r_pivot) or r_pivot < 0:
+        raise ValueError("r_pivot must be finite and non-negative")
     n_t = tensor_spectral_index(r_pivot)
     alpha_r = r_running_alpha(r_pivot)
     exponent = n_t + alpha_r
@@ -300,7 +207,7 @@ def r_eff_for_experiment(
     k_pivot: float = K_PIVOT_MPC,
     n_pts: int = 200,
 ) -> float:
-    """Effective r seen by an experiment probing k ∈ [k_min, k_max].
+    """Compute a uniform log-scale scenario average, not an instrument response.
 
     Computes the log-k-weighted average of r(k):
         r_eff = exp[∫ d(ln k) ln r(k) / ∫ d(ln k)]
@@ -323,6 +230,14 @@ def r_eff_for_experiment(
     float
         Effective r for the experiment.
     """
+    if not math.isfinite(k_min) or not math.isfinite(k_max) or not 0 < k_min < k_max:
+        raise ValueError("scales must be finite with 0 < k_min < k_max")
+    if not math.isfinite(k_pivot) or k_pivot <= 0:
+        raise ValueError("k_pivot must be finite and positive")
+    if not math.isfinite(r_pivot) or r_pivot <= 0:
+        raise ValueError("r_pivot must be finite and positive for a log average")
+    if isinstance(n_pts, bool) or not isinstance(n_pts, int) or n_pts < 2:
+        raise ValueError("n_pts must be an integer of at least two")
     ln_k_vals = [
         math.log(k_min) + i * (math.log(k_max) - math.log(k_min)) / (n_pts - 1)
         for i in range(n_pts)
@@ -338,57 +253,28 @@ def act_vs_bicep_tension_sigma(
     r_um: float = R_UM,
     r_act_95cl: float = R_ACT_DR6_95CL,
     r_bicep_95cl: float = R_BICEP_95CL,
-) -> Dict[str, float]:
-    """Compute approximate tension of UM r prediction with ACT DR6 and BICEP/Keck.
-
-    Since both ACT DR6 and BICEP give upper bounds (not measurements), we
-    convert the 95% CL bound to an approximate 1σ by:
-        σ_r ≈ r_95cl / 2.0  (assuming Gaussian tail)
-
-    Then tension = (r_UM − r_bound) / σ_r  (for r_UM > r_bound).
-
-    Parameters
-    ----------
-    r_um : float
-        UM prediction.
-    r_act_95cl : float
-        ACT DR6 95% CL upper bound.
-    r_bicep_95cl : float
-        BICEP/Keck 95% CL upper bound.
-
-    Returns
-    -------
-    dict
-    """
-    # ACT DR6 tension
-    sigma_act = r_act_95cl / 2.0
-    tension_act = max(0.0, (r_um - r_act_95cl) / sigma_act)
-
-    # BICEP tension (r_UM < r_BICEP so no tension)
-    tension_bicep = max(0.0, (r_um - r_bicep_95cl) / (r_bicep_95cl / 2.0))
-
+) -> Dict[str, object]:
+    """Withhold tension estimates; scenario limits do not specify likelihoods."""
+    if not math.isfinite(r_um) or r_um < 0:
+        raise ValueError("r_um must be finite and non-negative")
+    if not all(math.isfinite(x) and x > 0 for x in (r_act_95cl, r_bicep_95cl)):
+        raise ValueError("scenario targets must be finite and positive")
     return {
         "r_um": r_um,
-        "r_act_dr6_95cl": r_act_95cl,
-        "r_bicep_95cl": r_bicep_95cl,
-        "sigma_act_approx": sigma_act,
-        "tension_act_sigma": tension_act,
-        "tension_bicep_sigma": tension_bicep,
-        "status_act": "HIGH_TENSION" if tension_act >= 2.0 else "TENSION",
-        "status_bicep": "CONSISTENT" if tension_bicep < 2.0 else "HIGH_TENSION",
+        "scenario_act_target": r_act_95cl,
+        "scenario_bicep_target": r_bicep_95cl,
+        "r_act_dr6_95cl": None,
+        "r_bicep_95cl": None,
+        "sigma_act_approx": None,
+        "tension_act_sigma": None,
+        "tension_bicep_sigma": None,
+        "status_act": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "status_bicep": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
     }
 
 
 def scale_dependence_analysis() -> Dict[str, object]:
-    """Quantitative analysis of scale dependence of r in the UM.
-
-    Computes r at ACT and BICEP effective scales, and evaluates whether
-    scale dependence can resolve the ACT/UM tension.
-
-    Returns
-    -------
-    dict
-    """
+    """Evaluate the assumed power law at two historical scale ranges."""
     # Effective r at BICEP and ACT scales
     r_bicep_eff = r_eff_for_experiment(K_MIN_BICEP_MPC, K_MAX_BICEP_MPC)
     r_act_eff = r_eff_for_experiment(K_MIN_ACT_MPC, K_MAX_ACT_MPC)
@@ -415,13 +301,14 @@ def scale_dependence_analysis() -> Dict[str, object]:
         "r_act_effective": r_act_eff,
         "r_ratio_act_over_bicep": r_ratio,
         "r_change_percent": r_change_pct,
-        "required_r_ratio_to_resolve": required_ratio,
+        "required_r_ratio_to_resolve": None,
+        "scenario_target_ratio": required_ratio,
         "actual_r_ratio": actual_ratio,
-        "can_scale_dependence_resolve_tension": r_change_pct > 50.0,
+        "can_scale_dependence_resolve_tension": None,
+        "scope": "ASSUMED_POWER_LAW_SCENARIO_ONLY",
         "verdict": (
-            "SCALE_DEPENDENCE_NEGLIGIBLE: r running ≈ {:.4f}% between BICEP and ACT "
-            "scales. The ACT DR6/UM tension is irreducible at this order. "
-            "Resolution requires SO DR1 (~2027).".format(r_change_pct)
+            "The assumed power law changes by {:.4f}% across the historical ranges. "
+            "This is not an instrument-response or observational comparison.".format(r_change_pct)
         ),
     }
 
@@ -430,33 +317,19 @@ def so_resolution_forecast(
     r_so_sigma: float = R_SO_SIGMA_5YR,
     r_um: float = R_UM,
 ) -> Dict[str, object]:
-    """Forecast resolution of ACT DR6 tension by Simons Observatory.
-
-    SO 5-year projection: σ(r) ≈ 0.003, enabling ~10σ detection of r=0.0315.
-
-    Parameters
-    ----------
-    r_so_sigma : float
-        SO 1σ sensitivity on r.
-    r_um : float
-        UM prediction.
-
-    Returns
-    -------
-    dict
-    """
+    """Evaluate an assumed signal-to-noise ratio, not a verified forecast."""
+    if not math.isfinite(r_um) or r_um < 0:
+        raise ValueError("r_um must be finite and non-negative")
+    if not math.isfinite(r_so_sigma) or r_so_sigma <= 0:
+        raise ValueError("r_so_sigma must be finite and positive")
     detection_snr = r_um / r_so_sigma
     return {
         "r_um": r_um,
         "so_sigma_r": r_so_sigma,
         "detection_snr_if_correct": detection_snr,
-        "so_date": "~2027 (LAT Phase 1 science run)",
-        "routing": {
-            "r_meas_ge_020_at_2sigma": "CONSISTENT — UM r prediction confirmed",
-            "r_meas_010_to_020": "TENSION — UM disfavoured but not falsified",
-            "r_meas_lt_010_at_3sigma": "FALSIFIED — UM r prediction excluded; "
-                                        "falsifies P2 braided winding mechanism",
-        },
+        "scope": "HISTORICAL_SCENARIO_ONLY",
+        "so_date": None,
+        "routing": "BLOCKED_PENDING_INDEPENDENT_COMPARISON",
     }
 
 
@@ -464,7 +337,7 @@ def act_dr6_routing(
     r_measured: Optional[float] = None,
     r_sigma: Optional[float] = None,
 ) -> Dict[str, object]:
-    """Machine-executable routing for ACT DR6 and SO measurement.
+    """Withhold a tensor verdict until the comparison is independently audited.
 
     Parameters
     ----------
@@ -477,41 +350,22 @@ def act_dr6_routing(
     -------
     dict
     """
-    if r_measured is None:
-        return {
-            "status": "PENDING_SO_DR1",
-            "current_tension_sigma": ACT_DR6_TENSION_SIGMA_CENTRAL,
-            "label": "HIGH_TENSION_IRREDUCIBLE",
-            "action": "Await Simons Observatory DR1 (~2027). "
-                       "Scale-dependence analysis (Pillar 357) shows running "
-                       "r is O(0.01%) between BICEP and ACT scales — cannot "
-                       "resolve the tension. Tension is irreducible in 5D-EFT.",
-        }
-
-    # Compute tension with measurement
-    tension = abs(r_measured - R_UM) / r_sigma
-
-    if r_measured >= 0.020:
-        verdict = "CONSISTENT"
-        action = "SO confirms UM r prediction. Update P3 to CONFIRMED."
-    elif r_measured >= 0.010:
-        verdict = "HIGH_TENSION"
-        action = "UM r disfavoured. Await CMB-S4 for definitive verdict."
-    else:
-        verdict = "FALSIFIED"
-        action = (
-            "UM r = 0.0315 excluded at ≥3σ. Falsifies P3 and the braided "
-            "winding mechanism. Required action: mark P3 FALSIFIED in "
-            "CLAIM_MASTER_BOARD.md; open retraction issue; update WAVE_CHANGELOG."
-        )
-
+    if (r_measured is None) != (r_sigma is None):
+        raise ValueError("r_measured and r_sigma must be supplied together")
+    if r_measured is not None and not math.isfinite(r_measured):
+        raise ValueError("r_measured must be finite")
+    if r_sigma is not None and (not math.isfinite(r_sigma) or r_sigma <= 0):
+        raise ValueError("r_sigma must be finite and positive")
     return {
         "r_measured": r_measured,
         "r_sigma": r_sigma,
         "r_um": R_UM,
-        "tension_sigma": tension,
-        "verdict": verdict,
-        "action": action,
+        "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "current_tension_sigma": None,
+        "label": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "tension_sigma": None,
+        "verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "action": "Verify the likelihood, pivot, model and uncertainty before any claim update.",
     }
 
 
@@ -528,19 +382,15 @@ def pillar357_summary() -> Dict[str, object]:
         "status": PILLAR_STATUS,
         "track": ADJACENCY_TRACK_LABEL,
         "r_um": R_UM,
-        "r_act_dr6_95cl": R_ACT_DR6_95CL,
+        "r_act_dr6_95cl": None,
         "r_bicep_95cl": R_BICEP_95CL,
         "scale_dependence": analysis,
         "tension_analysis": tension,
         "so_forecast": so_forecast,
         "routing": routing,
         "key_conclusion": (
-            "The ACT DR6 / UM r-tension is IRREDUCIBLE within the braided 5D-EFT. "
-            "Scale dependence of r between BICEP and ACT k-ranges is O(0.01%) — "
-            "negligible. The WZW loop chain (Pillar 303) cannot close the gap. "
-            "The tension is HIGH_TENSION (2.0–3.9σ depending on likelihood shape). "
-            "Resolution: Simons Observatory DR1 (~2027), σ(r) ≈ 0.003, "
-            "10σ detection if r = 0.0315 is correct."
+            "The assumed power-law scenario is not an observational comparison "
+            "or a physical irreducibility certificate."
         ),
         "separation_guard": separation_guard(),
     }

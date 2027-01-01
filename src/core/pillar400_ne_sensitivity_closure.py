@@ -5,6 +5,12 @@ src/core/pillar400_ne_sensitivity_closure.py
 ============================================
 Pillar 400 — N_e Sensitivity Analysis and Conditional Closure.
 
+This is a historical conditional calculation, not a verified physical
+derivation or observational closure. In particular, its tensor formula
+8 c_s/N_e is a scenario assumption and does not reproduce the separately
+assigned r ≈ 0.0315 at N_e = 60 or 58.3. Pivot and likelihood compatibility
+with BICEP/Keck have not been established.
+
 ════════════════════════════════════════════════════════════════════════════
 MOTIVATION — Admission 11
 ════════════════════════════════════════════════════════════════════════════
@@ -18,9 +24,8 @@ FALLIBILITY.md Admission 11 (status: OPEN_GAP):
 This pillar provides THREE new results:
 
   1. SENSITIVITY MAPPING: Compute dnₛ/dN_e and dr/dN_e at the UM canonical
-     values, demonstrating that N_e ∈ [55, 65] is observationally consistent
-     with Planck at < 1σ.  This converts the N_e question from OPEN_GAP to
-     OBSERVATIONALLY_BENIGN pending CMB-S4 (Δnₛ ~ 0.002, 2031).
+     values, as a conditional comparison with the quoted Planck inputs.
+     The N_e question remains dependent on the assumptions of the model.
 
   2. NLO CORRECTION: Apply the Pillar 388 NLO metric correction (< 0.74%)
      to the KK decay rate, showing that N_e_total shifts by < 0.5 e-folds
@@ -49,7 +54,8 @@ At N_e = 60:
   Planck uncertainty σ_nₛ / (dnₛ/dN_e) = 0.0042 / (5.6×10⁻⁴) ≈ 7.5 e-folds
 
 So the N_e precision required to match Planck at 1σ is ≈ ±7.5 e-folds.
-N_e ∈ [52, 67] is fully Planck-consistent at < 1σ.
+The numerical 1σ interval implied by these inputs is approximately
+N_e ∈ [50.9, 64.7]; it is conditional on the adopted formula.
 
 The Pillar 346 result N_e = 58.3 ± 2.1 is well within this range.
 N_e = 58.3: nₛ = 1 − 2/58.3 = 0.9657 — within 0.2σ of Planck.
@@ -131,7 +137,7 @@ N_E_PILLAR346: float = 58.3
 #: Pillar 346 uncertainty (±1σ)
 N_E_UNCERTAINTY_PILLAR346: float = 2.1
 
-#: Braided sound speed c_s = n₁/(n₁+n₂) = 12/37 (from (5,7) braid)
+#: Historical scenario sound speed
 C_S_BRAIDED: float = 12.0 / 37.0
 
 #: Planck 2018 spectral index
@@ -140,9 +146,7 @@ NS_PLANCK: float = 0.9649
 #: Planck 2018 uncertainty on nₛ
 SIGMA_NS_PLANCK: float = 0.0042
 
-#: BICEP/Keck tensor-to-scalar upper limit (r < 0.036; ACT DR6 < 0.016 is
-#  separately tracked in Pillar 292 and is in HIGH_TENSION with the UM
-#  prediction of r=0.0315 — not used here as the primary consistency bound)
+#: BICEP/Keck XIII r_0.05 < 0.036 at 95% CL; model comparison is unaudited.
 R_LIMIT_BICEP_KECK: float = 0.036
 
 #: NLO correction bound from Pillar 388 (< 0.74%)
@@ -167,13 +171,13 @@ def ns_from_ne(N_e: float) -> float:
     -------
     float  Spectral index nₛ.
     """
-    if N_e <= 0.0:
-        raise ValueError(f"N_e must be positive; got {N_e}.")
+    if not math.isfinite(N_e) or N_e <= 0.0:
+        raise ValueError(f"N_e must be finite and positive; got {N_e}.")
     return 1.0 - 2.0 / N_e
 
 
 def r_braided_from_ne(N_e: float, c_s: float = C_S_BRAIDED) -> float:
-    """Compute braided tensor-to-scalar ratio at N_e.
+    """Compute a conditional tensor scenario at N_e.
 
     For the GW potential:  r_bare = 8/N_e  (slow-roll leading order)
     With braid suppression: r_braided = r_bare × c_s = 8 c_s / N_e
@@ -187,8 +191,10 @@ def r_braided_from_ne(N_e: float, c_s: float = C_S_BRAIDED) -> float:
     -------
     float  Braided tensor-to-scalar ratio.
     """
-    if N_e <= 0.0:
-        raise ValueError(f"N_e must be positive; got {N_e}.")
+    if not math.isfinite(N_e) or N_e <= 0.0:
+        raise ValueError(f"N_e must be finite and positive; got {N_e}.")
+    if not math.isfinite(c_s) or c_s < 0.0:
+        raise ValueError(f"c_s must be finite and nonnegative; got {c_s}.")
     return 8.0 * c_s / N_e
 
 
@@ -233,9 +239,6 @@ def ne_sensitivity_to_ns_r(
 
     pillar346_in_1sigma = ne_min_1sigma <= N_E_PILLAR346 <= ne_max_1sigma
 
-    # r consistency (vs BICEP/Keck; ACT DR6 tension tracked separately in Pillar 292)
-    r_consistent = r_b < R_LIMIT_BICEP_KECK
-
     return {
         "N_e": N_e,
         "c_s": c_s,
@@ -245,7 +248,9 @@ def ne_sensitivity_to_ns_r(
         "ns_planck_1sigma_consistent": ns_tension_sigma < 1.0,
         "r_braided": r_b,
         "r_bicep_keck_limit": R_LIMIT_BICEP_KECK,
-        "r_consistent_with_bicep_keck": r_consistent,
+        "r_consistent_with_bicep_keck": None,
+        "r_comparison_status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "r_scope": "Conditional 8 c_s/N_e scenario; pivot and likelihood matching not established.",
         "dns_dne": dns_dne,
         "dr_dne": dr_dne,
         "ne_range_1sigma_planck": (ne_min_1sigma, ne_max_1sigma),
@@ -255,7 +260,7 @@ def ne_sensitivity_to_ns_r(
         "precision_required_efolds_1sigma": SIGMA_NS_PLANCK / dns_dne,
         "verdict": (
             f"N_e = {N_e:.1f}: nₛ = {ns:.4f} ({ns_tension_sigma:.2f}σ from Planck).  "
-            f"r_braided = {r_b:.4f} ({'< BICEP/Keck limit ✓' if r_consistent else '> BICEP/Keck limit ✗'}).  "
+            f"Tensor scenario r = {r_b:.4f}; BICEP/Keck comparison unverified.  "
             f"Planck 1σ N_e range: [{ne_min_1sigma:.1f}, {ne_max_1sigma:.1f}].  "
             f"Pillar 346 result {N_E_PILLAR346} ± {N_E_UNCERTAINTY_PILLAR346}: "
             f"{'IN' if pillar346_in_1sigma else 'OUTSIDE'} Planck 1σ range."

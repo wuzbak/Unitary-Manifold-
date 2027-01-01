@@ -4,63 +4,11 @@
 
 🔵 ADJACENT TRACK — NON_HARDGATE_ADJACENT
 
-**Milestone Pillar 300** — The observatory network integration dashboard
-aggregates all active preregistrations from the v11.x sprint series into a
-single queryable, machine-readable status table.  Call
-`observatory_network_status()` to get the live PASS/TENSION/FALSIFIED verdict
-across all active experiments.
-
-This module is the "control tower" for the Unitary Manifold's observational
-programme.  It replaces the need to search across ten separate pillar files
-when new data arrives: one function call delivers the full network state.
-
-Active preregistrations aggregated (v11.10)
---------------------------------------------
-  Pillar | Experiment          | Observable            | Exp. Date | Status
-  -------|---------------------|-----------------------|-----------|----------
-  288    | ACT DR6             | n_s, r                | 2024 done | Routed
-  289    | IceCube / KM3NeT    | flavor ratio, θ_s     | Ongoing   | CONSISTENT
-  290    | LZ Year 2           | σ_SI dark matter      | 2024 done | CONSISTENT
-  291    | DART / Hera / NEO   | Taurid risk           | 2026–2028 | OPERATIONAL
-  292    | ACT DR6 (deep r)    | r                     | 2024 done | HIGH_TENSION
-  293    | Hyper-K             | τ(p→e⁺π⁰), τ(p→ν̄K⁺) | ~2024–34  | OBSERVABLE_WINDOW_OPEN
-  294    | LISA                | Ω_GW                  | ~2035     | PREREGISTERED
-  295    | WdW (theory)        | —                     | —         | ARCH_LIMIT_CERTIFIED
-  296    | P17 seesaw diag.    | Δm²₃₁ seesaw          | —         | UPGRADE_NOT_AVAIL_5D
-  297    | SPT-3G              | r (p→e⁺π⁰ via n_s,r)  | 2022 done | CONSISTENT
-  298    | Simons Observatory  | r, n_s                | ~2027     | PREREGISTERED
-  299    | Hyper-K timeline    | τ(p→e⁺π⁰) vs year     | 2024–34   | TIMELINE_PREREGISTERED
-
-Auxiliary preregistrations:
-  JUNO (Pillar 274)     | Δm²₃₁           | ~2027 | PREREGISTERED
-  DESI DR3 (Pillar 285) | wₐ (dark energy) | ~2027 | HIGH_TENSION (DR2)
-  CMB-S4 (Pillar 292)   | r, n_s           | ~2030 | PREREGISTERED
-  LiteBIRD (P1/P1b)     | β (birefringence)| ~2032 | PENDING — PRIMARY
-
-Design principles
-------------------
-  1. **Single entry point**: `observatory_network_status()` returns the full
-     network table, refreshable as new data is integrated.
-  2. **No post-hoc adjustment**: all routing thresholds are locked at pillar
-     preregistration (versions cited in each entry).
-  3. **Separation of concerns**: this module does not implement routing logic.
-     It calls the canonical routing functions from each pillar module.
-  4. **Queryable**: `query_experiment(name)` returns a single-experiment
-     deep-dive; `experiments_by_status(status)` filters by verdict.
-  5. **Action-oriented**: every entry includes the specific action required
-     if a measurement arrives in that experiment's observable window.
-
-Falsifier priority matrix (as of v11.10)
-------------------------------------------
-  Priority | Falsifier           | Threshold                  | Timeline
-  ---------|---------------------|----------------------------|----------
-  P.1      | LiteBIRD β          | β ∉ [0.22°, 0.38°] ≥3σ    | ~2032
-  P.2      | CMB-S4 r            | r < 0.010 ≥3σ measured     | ~2030
-  P.3      | Simons Obs. r       | r < 0.010 ≥3σ measured     | ~2027-29
-  P.4      | JUNO Δm²₃₁          | > 3% residual vs UM ≥3σ    | ~2027
-  P.5      | DESI DR3 wₐ         | wₐ ≠ 0 ≥3σ measured        | ~2027
-  P.6      | Hyper-K proton      | τ_meas < SK limit ≥3σ      | ~2024-34
-  P.7      | LiteBIRD β gap      | β ∈ (0.29°, 0.31°) ≥3σ    | ~2032
+This is a historical, largely hardcoded v11.10 snapshot, not a live feed or
+an independently verified preregistration registry. Tensor comparisons and
+decision rules require source, pivot, likelihood and derivation reassessment;
+the listed n_s and other lanes have not been independently audited here.
+LiteBIRD's primary beta window and gap remain as listed below.
 """
 from __future__ import annotations
 
@@ -111,7 +59,7 @@ def build_network_table() -> List[Dict[str, object]]:
     """Build the complete observatory network table.
 
     Each entry is a machine-readable record covering one experiment.
-    All routing thresholds are as preregistered in the cited pillar module.
+    Historical thresholds are not independently verified preregistrations.
 
     Returns
     -------
@@ -126,32 +74,33 @@ def build_network_table() -> List[Dict[str, object]]:
             "observable": "n_s, r",
             "um_prediction": {"ns": 0.9635, "r": 0.0315},
             "measurement": {"ns": 0.9660, "ns_sigma": 0.0038,
-                            "r_upper_95": 0.016},
-            "status": "ROUTED",
+                            "r_upper_95": None},
+            "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
             "ns_verdict": "CONSISTENT",
-            "r_verdict": "HIGH_TENSION",
-            "p_falsifier_triggered": False,
+            "r_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "p_falsifier_triggered": None,
             "expected_year": 2024,
             "data_available": True,
             "action": (
-                "HIGH_TENSION on r maintained. Await SPT-3G joint analysis "
-                "and Simons Observatory DR1 (~2027) for resolution."
+                "The ACT 0.016 attribution is unverified. Reassess sources, "
+                "model pivot and likelihood before a tensor verdict."
             ),
             "preregistration_version": "v11.7",
         },
         {
-            "experiment": "BICEP/Keck 2022",
+            "experiment": "BICEP/Keck XIII",
             "pillar": None,
             "observable": "r",
             "um_prediction": {"r": 0.0315},
-            "measurement": {"r_upper_95": 0.036},
-            "status": "ROUTED",
+            "measurement": {"r_upper_95": 0.036, "pivot_mpc_inverse": 0.05,
+                            "source": "arXiv:2110.00483"},
+            "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
             "ns_verdict": None,
-            "r_verdict": "CONSISTENT",
-            "p_falsifier_triggered": False,
-            "expected_year": 2022,
+            "r_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "p_falsifier_triggered": None,
+            "expected_year": 2021,
             "data_available": True,
-            "action": "CONSISTENT. P2 status unchanged.",
+            "action": "Compare only after model pivot and likelihood compatibility are established.",
             "preregistration_version": "v11.0",
         },
         {
@@ -194,16 +143,16 @@ def build_network_table() -> List[Dict[str, object]]:
             "observable": "n_s, r",
             "um_prediction": {"ns": 0.9635, "r": 0.0315},
             "measurement": {"ns": 0.9657, "ns_sigma": 0.0040,
-                            "r_upper_95": 0.036},
-            "status": "ROUTED",
+                            "r_upper_95": None},
+            "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
             "ns_verdict": "CONSISTENT",
-            "r_verdict": "CONSISTENT",
-            "p_falsifier_triggered": False,
+            "r_verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "p_falsifier_triggered": None,
             "expected_year": 2022,
             "data_available": True,
             "action": (
-                "CONSISTENT. Second ground-based instrument to confirm n_s "
-                "and r=CONSISTENT. ACT DR6 remains the only HIGH_TENSION data point."
+                "The asserted independent SPT-3G tensor bound is unverified; "
+                "audit the primary source before assigning a verdict."
             ),
             "preregistration_version": "v11.10",
         },
@@ -253,13 +202,12 @@ def build_network_table() -> List[Dict[str, object]]:
             "status": "PREREGISTERED",
             "r_verdict": "PENDING",
             "ns_verdict": "PENDING",
-            "p_falsifier_triggered": False,
+            "p_falsifier_triggered": None,
             "expected_year": 2027,
             "data_available": False,
             "action": (
-                "Run `so_dr1_r_routing(r_meas, sigma_r)` within 24 hrs of DR1. "
-                "CONSISTENT if r_meas ≥ 0.020; FALSIFIED if r_meas < 0.010 at ≥3σ. "
-                "If UM correct: SO should DETECT r at ~5σ (DR1) or ~10σ (5-yr)."
+                "Reassess the prediction, observational conventions and "
+                "historical routing thresholds before evaluating data."
             ),
             "preregistration_version": "v11.10",
         },
@@ -291,12 +239,12 @@ def build_network_table() -> List[Dict[str, object]]:
             "status": "PREREGISTERED",
             "r_verdict": "PENDING",
             "ns_verdict": "PENDING",
-            "p_falsifier_triggered": False,
+            "p_falsifier_triggered": None,
             "expected_year": 2030,
             "data_available": False,
             "action": (
-                "Run `joint_ns_r_verdict()` from cmbs4_ns_r_joint_falsifier.py. "
-                "CONSISTENT if r ≥ 0.020; FALSIFIED if r < 0.010 at ≥3σ."
+                "Reassess the prediction, observational conventions and "
+                "historical routing thresholds before evaluating data."
             ),
             "preregistration_version": "v11.9",
         },
@@ -345,8 +293,7 @@ def build_network_table() -> List[Dict[str, object]]:
 def observatory_network_status() -> Dict[str, object]:
     """Return the full observatory network status table.
 
-    This is the primary entry point for the control-tower function.
-    Refreshable when new data is integrated into any pillar module.
+    This is a hardcoded snapshot, not automatically refreshed from other modules.
 
     Returns
     -------
@@ -365,10 +312,10 @@ def observatory_network_status() -> Dict[str, object]:
         s = entry["status"]
         status_counts[s] = status_counts.get(s, 0) + 1
 
-    # Active falsifier windows (experiments not yet falsified and not archival)
+    # Unknown is distinct from an explicitly untriggered window.
     open_falsifiers = [
         e for e in table
-        if not e["p_falsifier_triggered"] and e["status"] not in ("ROUTED", "CONSISTENT")
+        if e["p_falsifier_triggered"] is False and e["status"] not in ("ROUTED", "CONSISTENT")
     ]
 
     return {
@@ -380,7 +327,10 @@ def observatory_network_status() -> Dict[str, object]:
             "total": len(table),
             "status_counts": status_counts,
             "p_falsifier_triggered_count": sum(
-                1 for e in table if e["p_falsifier_triggered"]
+                1 for e in table if e["p_falsifier_triggered"] is True
+            ),
+            "p_falsifier_unassessed_count": sum(
+                1 for e in table if e["p_falsifier_triggered"] is None
             ),
             "consistent_count": sum(
                 1 for e in table
@@ -438,8 +388,7 @@ def experiments_by_status(status: str) -> List[Dict[str, object]]:
 def falsifier_priority_matrix() -> List[Dict[str, object]]:
     """Return the falsifier priority matrix for all active UM falsifiers.
 
-    Ordered by priority (P.1 = most fundamental / earliest / highest impact).
-    Thresholds are hardgated and must not be changed post-hoc.
+    Historical list; tensor rules need independent provenance and convention review.
     """
     return [
         {
@@ -457,7 +406,8 @@ def falsifier_priority_matrix() -> List[Dict[str, object]]:
             "condition": "r < 0.010 at ≥3σ measured",
             "timeline": "~2030",
             "module": "cmbs4_ns_r_joint_falsifier.py::joint_ns_r_verdict()",
-            "impact": "Falsifies braided inflation mechanism; P2 FALSIFIED",
+            "impact": "Historical scenario only; empirical decision rule not verified.",
+            "decision_rule_status": "HISTORICAL_UNVERIFIED",
             "preregistered_version": "v11.9",
         },
         {
@@ -466,7 +416,8 @@ def falsifier_priority_matrix() -> List[Dict[str, object]]:
             "condition": "r < 0.010 at ≥3σ measured",
             "timeline": "~2027–2029",
             "module": "pillar298_simons_observatory_preregistration.py::so_dr1_r_routing()",
-            "impact": "Same as CMB-S4 P2 falsifier; earlier timeline",
+            "impact": "Historical scenario only; empirical decision rule not verified.",
+            "decision_rule_status": "HISTORICAL_UNVERIFIED",
             "preregistered_version": "v11.10",
         },
         {
@@ -528,8 +479,8 @@ def upcoming_decision_windows() -> List[Dict[str, object]]:
             "experiments": ["Simons Observatory 5-yr"],
             "primary_falsifier_window": "SO 5-yr r measurement",
             "action": (
-                "SO 5-yr should detect r = 0.0315 at ~10σ if UM is correct. "
-                "Non-detection or r < 0.010 at ≥3σ triggers P2 falsifier."
+                "The historical tensor thresholds and projected significance "
+                "require source and model-convention reassessment."
             ),
         },
         {
@@ -537,8 +488,8 @@ def upcoming_decision_windows() -> List[Dict[str, object]]:
             "experiments": ["CMB-S4"],
             "primary_falsifier_window": "CMB-S4 r measurement (definitive)",
             "action": (
-                "Decisive experiment for P2 (r) falsifier. "
-                "Combined with LiteBIRD β in 2032 completes the birefringence picture."
+                "Potential tensor measurement; empirical decision rules "
+                "require independent reassessment."
             ),
         },
         {
@@ -582,13 +533,16 @@ def network_integration_report() -> Dict[str, object]:
             "total_experiments_tracked": status["total_experiments"],
             "active_falsifier_windows": len(falsifiers),
             "upcoming_decision_years": [w["year"] for w in windows],
-            "p_falsifier_triggered": status["summary"]["p_falsifier_triggered_count"] > 0,
-            "framework_status": "STANDING",
+            "p_falsifier_triggered": (
+                True if status["summary"]["p_falsifier_triggered_count"] else
+                None if status["summary"]["p_falsifier_unassessed_count"] else False
+            ),
+            "framework_status": "PARTIALLY_UNASSESSED",
             "primary_falsifier_year": 2032,
             "primary_falsifier_experiment": "LiteBIRD",
         },
         "usage": (
-            "Call observatory_network_status() for live table. "
+            "Call observatory_network_status() for the historical snapshot. "
             "Call query_experiment(name) for single-experiment deep-dive. "
             "Call experiments_by_status(status) to filter by verdict. "
             "Call falsifier_priority_matrix() for action-ordered falsifier list. "

@@ -15,6 +15,11 @@ A systematic, honest catalogue of all predictions where the Unitary Manifold
 makes a quantitatively different prediction from standard ΛCDM+SM, ranked
 by (a) observability at upcoming instruments and (b) σ-separation from ΛCDM.
 
+Current scope: the tensor entry and its SO routing are unverified scenarios,
+not observed ACT tension, certified significance, or a discriminator against
+a model with free r. Other historical catalogue claims have not been
+independently audited.
+
 This is the primary reference document for external reviewers asking:
 "What does the UM predict that ΛCDM+SM doesn't?"
 
@@ -38,9 +43,9 @@ RANK 1: CMB birefringence β ∈ {0.273°, 0.331°}
 
 RANK 2: Tensor-to-scalar ratio r = 0.0315
     ΛCDM: free parameter (0 ≤ r; r=0 for Harrison-Zel'dovich)
-    Current: BICEP r < 0.036; ACT r < 0.016 (HIGH_TENSION)
+    Current: BICEP/Keck r < 0.036 is a comparator; model matching unverified.
     Instrument: Simons Observatory DR1 (~2027), σ_r ≈ 0.006
-    Discriminating power: HIGH (~5σ detection if UM correct)
+    Discriminating power: not assessed.
 
 RANK 3: f_NL^equil ≈ −25.4 (from c_s = 12/37)
     ΛCDM: f_NL = 0 (single-field slow-roll)
@@ -171,19 +176,21 @@ def um_vs_lcdm_discriminator_matrix() -> List[Dict[str, object]]:
             "pillar_ref": "Pillar 375",
         },
         {
-            "rank": 3,
+            "rank": None,
+            "historical_rank": 3,
             "observable": "Tensor-to-scalar ratio r",
             "um_prediction": "r = 0.0315 (braided c_s suppression)",
-            "um_prediction_status": "DERIVED (Pillars 2, 97-B)",
+            "um_prediction_status": "IMPLEMENTED_CALCULATION; PHYSICAL_DERIVATION_UNVERIFIED",
             "lcdm_prediction": "free parameter (r=0 consistent with ΛCDM)",
-            "current_constraint": "BICEP r < 0.036; ACT r < 0.016 (HIGH_TENSION)",
-            "current_tension_sigma": 2.5,   # ACT tension
+            "current_constraint": "BICEP/Keck XIII r_0.05 < 0.036; model pivot and likelihood matching unverified",
+            "current_tension_sigma": None,
             "instrument": "Simons Observatory DR1",
             "instrument_year": "~2027",
             "instrument_sigma": 0.006,
-            "um_vs_lcdm_separation_sigma": 0.0315 / 0.006,   # ~5.25σ detection
-            "discriminating_power_score": 8.5,
-            "verdict": "HIGHLY_DISCRIMINATING — ~5σ detection at SO DR1 if UM correct",
+            "instrument_sigma_scope": "HISTORICAL_SCENARIO_NOT_VERIFIED_FORECAST",
+            "um_vs_lcdm_separation_sigma": None,
+            "discriminating_power_score": None,
+            "verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
             "pillar_ref": "Pillar 368 routing protocol",
         },
         {
@@ -320,7 +327,7 @@ def um_vs_lcdm_discriminator_matrix() -> List[Dict[str, object]]:
 
 
 def top_discriminators(n: int = 5) -> List[Dict[str, object]]:
-    """Return top-n discriminators ranked by discriminating_power_score.
+    """Return historical scored entries; scores are not validated evidence.
 
     Parameters
     ----------
@@ -332,23 +339,29 @@ def top_discriminators(n: int = 5) -> List[Dict[str, object]]:
     list of dict
     """
     matrix = um_vs_lcdm_discriminator_matrix()
-    sorted_matrix = sorted(matrix, key=lambda x: x["discriminating_power_score"], reverse=True)
+    scored = [entry for entry in matrix if entry["discriminating_power_score"] is not None]
+    sorted_matrix = sorted(scored, key=lambda x: x["discriminating_power_score"], reverse=True)
     return sorted_matrix[:n]
 
 
 def rank_by_discriminating_power() -> List[Dict[str, object]]:
-    """Return all discriminators re-ranked by discriminating_power_score.
+    """Return historical scores in order, followed by unassessed entries.
 
     Returns
     -------
     list of dict
     """
     matrix = um_vs_lcdm_discriminator_matrix()
-    return sorted(matrix, key=lambda x: x["discriminating_power_score"], reverse=True)
+    return sorted(
+        matrix,
+        key=lambda x: (x["discriminating_power_score"] is not None,
+                       x["discriminating_power_score"] or 0),
+        reverse=True,
+    )
 
 
 def preregistered_routing_summary() -> Dict[str, object]:
-    """Summary of all preregistered verdict routing protocols.
+    """Historical routing inventory; preregistration is not established here.
 
     Returns
     -------
@@ -371,8 +384,10 @@ def preregistered_routing_summary() -> Dict[str, object]:
             "module": "src.core.pillar368_so_dr1_joint_verdict",
             "function": "so_dr1_joint_routing(r_meas, sigma_r)",
             "trigger": "SO DR1 publication (~2027)",
-            "falsification_condition": "r < 0.010 at ≥3σ",
-            "confirmation_condition": "r ≥ 0.020 at ≥3σ",
+            "falsification_condition": None,
+            "confirmation_condition": None,
+            "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "preregistration_verified": False,
         },
         "juno_2027": {
             "module": "src.core.pillar369_juno_2027_preregistration",
@@ -384,7 +399,7 @@ def preregistered_routing_summary() -> Dict[str, object]:
             "module": "src.core.litebird_gap_hardening",
             "function": "classify_beta(beta_measured, sigma)",
             "trigger": "LiteBIRD publication (~2032)",
-            "falsification_condition": "β outside [0.22°, 0.38°] or in gap [0.29°, 0.31°] at ≥3σ",
+            "falsification_condition": "β outside [0.22°, 0.38°] or in gap [0.29°, 0.31°]",
         },
         "fnl_spherex": {
             "module": "src.core.pillar375_fnl_non_gaussianity",
@@ -404,9 +419,11 @@ def catalogue_for_external_reviewers() -> Dict[str, object]:
     dict
     """
     matrix = um_vs_lcdm_discriminator_matrix()
-    high_power = [e for e in matrix if e["discriminating_power_score"] >= 8.0]
-    medium_power = [e for e in matrix if 4.0 <= e["discriminating_power_score"] < 8.0]
-    low_power = [e for e in matrix if e["discriminating_power_score"] < 4.0]
+    scored = [e for e in matrix if e["discriminating_power_score"] is not None]
+    unassessed = [e for e in matrix if e["discriminating_power_score"] is None]
+    high_power = [e for e in scored if e["discriminating_power_score"] >= 8.0]
+    medium_power = [e for e in scored if 4.0 <= e["discriminating_power_score"] < 8.0]
+    low_power = [e for e in scored if e["discriminating_power_score"] < 4.0]
 
     return {
         "pillar": PILLAR_NUMBER,
@@ -424,6 +441,10 @@ def catalogue_for_external_reviewers() -> Dict[str, object]:
             {"observable": e["observable"], "verdict": e["verdict"]}
             for e in low_power
         ],
+        "unassessed": [
+            {"observable": e["observable"], "verdict": e["verdict"]}
+            for e in unassessed
+        ],
         "decisive_test_timeline": {
             "2026": "SPHEREx f_NL bispectrum (σ≈5)",
             "2027": "SO DR1 r measurement + DESI DR3 wₐ + JUNO Δm²₃₁",
@@ -432,12 +453,12 @@ def catalogue_for_external_reviewers() -> Dict[str, object]:
             "2032": "LiteBIRD β (PRIMARY EVENT)",
             "2034": "Hyper-K proton decay (decisive)",
         },
-        "preregistered_routing": list(preregistered_routing_summary().keys()),
+        "preregistered_routing": None,
+        "historical_routing_entries": list(preregistered_routing_summary().keys()),
         "note": (
-            "The 2027 window (SO DR1 + DESI DR3 + JUNO) is the first cluster "
-            "of simultaneous decisive tests. If all three CONSISTENT, the UM "
-            "acquires a dramatically narrower uncertainty envelope. "
-            "If any FALSIFIED, the response protocol is preregistered."
+            "Historical catalogue and timeline only. Tensor observational "
+            "comparison and SO preregistration are unverified; other entries "
+            "have not been independently audited."
         ),
     }
 
@@ -451,8 +472,12 @@ def pillar376_summary() -> Dict[str, object]:
         "status": PILLAR_STATUS,
         "adjacency": ADJACENCY_TRACK_LABEL,
         "total_discriminators": len(matrix),
-        "high_power_count": sum(1 for e in matrix if e["discriminating_power_score"] >= 8.0),
+        "high_power_count": sum(
+            1 for e in matrix
+            if e["discriminating_power_score"] is not None and e["discriminating_power_score"] >= 8.0
+        ),
         "top_discriminator": "CMB birefringence β (LiteBIRD ~2032, σ≈0.02°)",
         "new_addition": "f_NL ≈ −25.4 (Pillar 375) — first entry in catalogue",
-        "preregistered_routing_count": 6,
+        "preregistered_routing_count": None,
+        "historical_routing_entry_count": len(preregistered_routing_summary()),
     }

@@ -52,8 +52,7 @@ def test_p2_falsifier_threshold():
 
 
 def test_um_r_exceeds_p2_falsifier():
-    # UM r=0.0315 > 0.010: p2_falsifier_triggered would be False
-    # (triggered = um_r < threshold, so False since 0.0315 > 0.010)
+    # This comparison is arithmetic only, not a measured falsifier decision.
     assert UM_R > P2_FALSIFIER_R_THRESHOLD
 
 
@@ -79,20 +78,22 @@ def test_ns_verdict_custom_values():
     assert v["sigma_pull"] > 0.0
 
 
-def test_r_verdict_high_tension():
+def test_r_verdict_is_not_an_observational_claim():
     v = act_dr6_r_verdict()
-    assert v["verdict"] == "HIGH_TENSION"
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["act_r_upper_95"] is None
+    assert v["sigma_above_limit"] is None
 
 
-def test_r_verdict_exceeds_limit():
+def test_r_verdict_exceeds_only_scenario_target():
     v = act_dr6_r_verdict()
-    assert v["exceeds_95cl_limit"] is True
+    assert v["exceeds_scenario_target"] is True
+    assert v["exceeds_95cl_limit"] is None
 
 
-def test_r_verdict_p2_not_falsified():
+def test_r_verdict_p2_not_assessed():
     v = act_dr6_r_verdict()
-    # UM r=0.0315 > P2_threshold=0.010, so p2_falsifier_triggered = (0.0315 < 0.010) = False
-    assert v["p2_falsifier_triggered"] is False
+    assert v["p2_falsifier_triggered"] is None
 
 
 def test_r_verdict_keys():
@@ -102,9 +103,17 @@ def test_r_verdict_keys():
         assert key in v
 
 
-def test_r_verdict_consistent_below_limit():
+def test_r_verdict_below_scenario_target_is_not_observational_consistency():
     v = act_dr6_r_verdict(um_r=0.005, act_r_upper_95=0.016)
-    assert v["verdict"] == "CONSISTENT"
+    assert v["exceeds_scenario_target"] is False
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["p2_falsifier_triggered"] is None
+
+
+@pytest.mark.parametrize(("um_r", "target"), [(float("nan"), 0.016), (0.03, float("inf")), (-0.1, 0.016), (0.03, 0.0)])
+def test_r_verdict_rejects_invalid_scenario_inputs(um_r, target):
+    with pytest.raises(ValueError):
+        act_dr6_r_verdict(um_r=um_r, act_r_upper_95=target)
 
 
 def test_as_verdict_consistent():
@@ -130,12 +139,12 @@ def test_cross_check_report_pillar():
 
 def test_cross_check_report_overall_status():
     r = act_dr6_cross_check_report()
-    assert r["overall_status"] == "HIGH_TENSION_ON_R"
+    assert r["overall_status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
-def test_cross_check_report_p2_not_triggered():
+def test_cross_check_report_p2_not_assessed():
     r = act_dr6_cross_check_report()
-    assert r["p2_falsifier_triggered"] is False
+    assert r["p2_falsifier_triggered"] is None
 
 
 def test_cross_check_report_has_all_verdicts():

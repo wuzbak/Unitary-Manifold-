@@ -115,6 +115,18 @@ def test_network_table_has_spt3g():
     assert len(spt) == 1
 
 
+@pytest.mark.parametrize("experiment", ["ACT DR6", "BICEP/Keck", "SPT-3G"])
+def test_tensor_observational_comparison_is_unverified(experiment):
+    entry = query_experiment(experiment)
+    assert entry["r_verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert entry["p_falsifier_triggered"] is None
+    if experiment != "BICEP/Keck":
+        assert entry["measurement"]["r_upper_95"] is None
+    else:
+        assert entry["measurement"]["source"] == "arXiv:2110.00483"
+        assert entry["measurement"]["pivot_mpc_inverse"] == 0.05
+
+
 def test_network_table_has_hyperk():
     table = build_network_table()
     hk = [e for e in table if "Hyper" in e["experiment"]]
@@ -157,6 +169,8 @@ def test_network_status_total_experiments():
 def test_network_status_no_falsifiers_triggered():
     s = observatory_network_status()
     assert s["summary"]["p_falsifier_triggered_count"] == 0
+    assert s["summary"]["p_falsifier_unassessed_count"] >= 3
+    assert all(e["p_falsifier_triggered"] is False for e in s["open_falsifier_windows"])
 
 
 def test_network_status_label():
@@ -367,14 +381,15 @@ def test_report_status():
     assert r["status"] == "INTEGRATION_DASHBOARD_OPERATIONAL"
 
 
-def test_report_framework_standing():
+def test_report_framework_partially_unassessed():
     r = network_integration_report()
-    assert r["summary"]["framework_status"] == "STANDING"
+    assert r["summary"]["framework_status"] == "PARTIALLY_UNASSESSED"
 
 
 def test_report_no_falsifier_triggered():
     r = network_integration_report()
-    assert r["summary"]["p_falsifier_triggered"] is False
+    assert r["summary"]["p_falsifier_triggered"] is None
+    assert r["summary"]["framework_status"] == "PARTIALLY_UNASSESSED"
 
 
 def test_report_primary_falsifier():

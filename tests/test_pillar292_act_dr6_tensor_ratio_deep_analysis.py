@@ -9,6 +9,7 @@ from src.core.pillar292_act_dr6_tensor_ratio_deep_analysis import (
     PILLAR_TITLE,
     UM_R_LEAD,
     ACT_DR6_R_UPPER_95,
+    R_SCENARIO_TARGET,
     P2_FALSIFIER_THRESHOLD,
     CMBS4_CONSISTENT_THRESHOLD,
     CMBS4_FALSIFIED_THRESHOLD,
@@ -47,7 +48,7 @@ def test_um_r_lead():
 
 
 def test_act_dr6_upper_95():
-    assert abs(ACT_DR6_R_UPPER_95 - 0.016) < 1e-6
+    assert ACT_DR6_R_UPPER_95 == R_SCENARIO_TARGET == 0.016
 
 
 def test_p2_falsifier_threshold():
@@ -90,7 +91,7 @@ def test_nlo_corrected_still_above_act_limit():
 
 def test_nlo_verdict_insufficient():
     c = nlo_braid_correction()
-    assert c["verdict"] == "INSUFFICIENT_TO_REACH_ACT_LIMIT"
+    assert c["verdict"] == "ABOVE_SCENARIO_TARGET"
 
 
 def test_nonminimal_kk_coupling_zero():
@@ -101,7 +102,7 @@ def test_nonminimal_kk_coupling_zero():
 def test_nonminimal_kk_coupling_conformal():
     c = nonminimal_kk_coupling_correction(xi=1.0 / 6.0)
     assert c["delta_r"] < 0.0  # reduces r
-    assert c["verdict"] == "INSUFFICIENT_TO_REACH_ACT_LIMIT"
+    assert c["verdict"] == "ABOVE_SCENARIO_TARGET"
 
 
 def test_nonminimal_kk_invalid_xi():
@@ -122,18 +123,20 @@ def test_combined_minimum_r_above_act_limit():
 
 def test_combined_minimum_r_irreducible():
     m = combined_minimum_r()
-    assert m["tension_irreducible_in_5d_eft"] is True
-    assert m["verdict"] == "TENSION_IRREDUCIBLE_IN_5D_EFT"
+    assert m["tension_irreducible_in_5d_eft"] is None
+    assert m["act_dr6_upper_95"] is None
+    assert m["verdict"] == "ABOVE_SCENARIO_TARGET"
 
 
 def test_act_dr6_tension_verdict_high_tension():
     v = act_dr6_tension_verdict()
-    assert v["verdict"] == "HIGH_TENSION"
+    assert v["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert v["tension_sigma_above_limit"] is None
 
 
 def test_act_dr6_tension_verdict_p2_not_triggered():
     v = act_dr6_tension_verdict()
-    assert v["p2_falsifier_triggered"] is False
+    assert v["p2_falsifier_triggered"] is None
 
 
 def test_act_dr6_tension_verdict_conclusion():
@@ -144,19 +147,19 @@ def test_act_dr6_tension_verdict_conclusion():
 
 def test_cmbs4_routing_consistent():
     r = cmbs4_preregistered_routing(r_measured=0.030, sigma=0.005, detection_sigma=3.0)
-    assert r["verdict"] == "CONSISTENT"
-    assert r["p2_falsifier_triggered"] is False
+    assert r["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert r["p2_falsifier_triggered"] is None
 
 
 def test_cmbs4_routing_falsified():
     r = cmbs4_preregistered_routing(r_measured=0.006, sigma=0.002, detection_sigma=4.0)
-    assert r["verdict"] == "FALSIFIED"
-    assert r["p2_falsifier_triggered"] is True
+    assert r["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert r["p2_falsifier_triggered"] is None
 
 
 def test_cmbs4_routing_tension():
     r = cmbs4_preregistered_routing(r_measured=0.012, sigma=0.004, detection_sigma=0.0)
-    assert r["verdict"] in ("TENSION_SHARPENED", "INCONCLUSIVE")
+    assert r["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
 def test_cmbs4_routing_invalid_sigma():
@@ -166,7 +169,13 @@ def test_cmbs4_routing_invalid_sigma():
 
 def test_cmbs4_routing_preregistration_version():
     r = cmbs4_preregistered_routing(r_measured=0.030, sigma=0.005, detection_sigma=3.0)
-    assert r["preregistration_version"] == "v11.9"
+    assert "not verified" in r["preregistration_version"]
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf")])
+def test_cmbs4_routing_rejects_nonfinite_inputs(value):
+    with pytest.raises(ValueError):
+        cmbs4_preregistered_routing(r_measured=value, sigma=0.005)
 
 
 def test_deep_analysis_report_keys():
@@ -183,7 +192,7 @@ def test_deep_analysis_report_pillar():
 def test_deep_analysis_report_summary():
     rep = deep_analysis_report()
     assert isinstance(rep["summary"], str)
-    assert "HIGH_TENSION" in rep["summary"]
+    assert "OBSERVATIONAL_COMPARISON_UNVERIFIED" in rep["summary"]
 
 
 def test_k_cs_value():

@@ -1,10 +1,10 @@
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """
-Tests for Pillar 396 — ACT r-Tension Formal Architecture Limit Certificate.
+Tests for Pillar 396 — conditional tensor-target sensitivity analysis.
 
-Verifies the WZW loop-correction analysis, preregistered routing, closure
-conditions, and the machine-readable pillar status interface.
+Verifies conditional arithmetic and ensures it is not promoted to an
+observational or physical certificate.
 """
 
 import math
@@ -13,6 +13,7 @@ import pytest
 from src.core.pillar396_act_r_tension_architecture_limit import (
     N_W, N_SHADOW, K_CS, RHO_WZW,
     R_BARE, R_BRAIDED, R_ACT_UPPER, PERTURBATIVITY_N_LOOPS,
+    R_SCENARIO_TARGET,
     SODR1_ROUTING, ACTDR6_STATUS,
     TensionRouting, ClosureCondition,
     wzw_loop_correction_factor,
@@ -56,10 +57,11 @@ class TestPhysicalConstants:
         assert abs(R_BRAIDED - 0.0315) < 1e-6
 
     def test_r_act_upper_value(self):
+        """Legacy API alias remains numeric but is not an observational claim."""
         assert abs(R_ACT_UPPER - 0.016) < 1e-6
 
-    def test_r_braided_above_act_upper(self):
-        assert R_BRAIDED > R_ACT_UPPER, "UM prediction must exceed ACT DR6 bound for tension to exist"
+    def test_scenario_target_is_not_described_as_act_bound(self):
+        assert R_SCENARIO_TARGET == R_ACT_UPPER
 
     def test_perturbativity_limit_positive(self):
         assert PERTURBATIVITY_N_LOOPS > 0
@@ -119,26 +121,25 @@ class TestWZWLoopCorrection:
         # — confirming that perturbativity never accumulates to 49%.
         c = cumulative_wzw_correction(PERTURBATIVITY_N_LOOPS)
         assert c < 0.49, (
-            "If cumulative WZW correction reaches 49% before perturbativity "
-            "breaks, the architecture limit proof is invalidated."
+            "The assumed series should remain below the scenario target fraction "
+            "at the configured cutoff."
         )
 
     def test_required_fractional_correction_value(self):
-        frac = required_fractional_correction(R_BRAIDED, R_ACT_UPPER)
+        frac = required_fractional_correction(R_BRAIDED, R_SCENARIO_TARGET)
         # (0.0315 - 0.016) / 0.0315 ≈ 0.492
-        assert abs(frac - (R_BRAIDED - R_ACT_UPPER) / R_BRAIDED) < 1e-12
+        assert abs(frac - (R_BRAIDED - R_SCENARIO_TARGET) / R_BRAIDED) < 1e-12
         assert 0.45 < frac < 0.55
 
     def test_required_fractional_correction_positive(self):
-        assert required_fractional_correction(R_BRAIDED, R_ACT_UPPER) > 0
+        assert required_fractional_correction(R_BRAIDED, R_SCENARIO_TARGET) > 0
 
     def test_n_loops_to_target_perturbativity_broken(self):
-        n, broken = n_loops_to_reach_target(R_BRAIDED, R_ACT_UPPER, RHO_WZW, PERTURBATIVITY_N_LOOPS)
-        # The architecture-limit proof requires that the target is reached only
-        # after perturbativity breaks.
+        n, broken = n_loops_to_reach_target(R_BRAIDED, R_SCENARIO_TARGET, RHO_WZW, PERTURBATIVITY_N_LOOPS)
+        # This tests the assumed target and cutoff, not physical perturbativity.
         assert broken is True, (
-            "The architecture limit proof requires that reaching r<0.016 via "
-            "WZW loops requires breaking perturbativity."
+            "This scenario calculation expects reaching its assumed target to "
+            "require crossing the assumed cutoff."
         )
 
     def test_n_loops_to_target_returns_tuple(self):
@@ -154,7 +155,7 @@ class TestWZWLoopCorrection:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Architecture limit proof certificate
+# Conditional target analysis
 # ──────────────────────────────────────────────────────────────────────────────
 
 class TestArchitectureLimitProof:
@@ -167,16 +168,15 @@ class TestArchitectureLimitProof:
         proof = architecture_limit_proof()
         assert "PILLAR_396" in proof["certificate"]
 
-    def test_proof_architecture_limit_certified(self):
+    def test_target_analysis_is_not_a_physics_certificate(self):
         proof = architecture_limit_proof()
-        assert proof["architecture_limit_certified"] is True, (
-            "Architecture limit must be certified: WZW loops cannot reach r<0.016 "
-            "before perturbativity breaks."
-        )
+        assert proof["architecture_limit_certified"] is False
+        assert proof["target_provenance"] == "SCENARIO_ASSUMPTION_NOT_OBSERVATIONAL_BOUND"
+        assert proof["conditional_target_unreachable_before_assumed_cutoff"] is True
 
-    def test_proof_routing_is_architecture_limit(self):
+    def test_proof_routing_is_conditional(self):
         proof = architecture_limit_proof()
-        assert proof["routing"] == "ARCHITECTURE_LIMIT_CERTIFIED"
+        assert proof["routing"] == "CONDITIONAL_SCENARIO_ONLY"
 
     def test_proof_rho_matches_constant(self):
         proof = architecture_limit_proof()
@@ -188,7 +188,8 @@ class TestArchitectureLimitProof:
 
     def test_proof_r_act_upper_matches(self):
         proof = architecture_limit_proof()
-        assert abs(proof["r_act_upper_95cl"] - R_ACT_UPPER) < 1e-10
+        assert proof["r_act_upper_95cl"] is None
+        assert proof["r_scenario_target"] == R_SCENARIO_TARGET
 
     def test_proof_required_correction_about_49pct(self):
         proof = architecture_limit_proof()
@@ -213,9 +214,10 @@ class TestArchitectureLimitProof:
         assert "proof_statement" in proof
         assert len(proof["proof_statement"]) > 100
 
-    def test_proof_statement_mentions_perturbativity(self):
+    def test_proof_statement_identifies_conditional_cutoff(self):
         proof = architecture_limit_proof()
-        assert "perturbat" in proof["proof_statement"].lower()
+        assert "assumed cutoff" in proof["proof_statement"].lower()
+        assert "not an observational or physical architecture-limit certificate" in proof["proof_statement"]
 
     def test_proof_rho_formula_correct(self):
         proof = architecture_limit_proof()
@@ -238,33 +240,37 @@ class TestPreregisteredRouting:
         assert abs(SODR1_ROUTING.predicted_r - R_BRAIDED) < 1e-10
 
     def test_sodr1_routing_if_consistent(self):
-        assert SODR1_ROUTING.routing_if_consistent == TensionRouting.CONSISTENT
+        assert SODR1_ROUTING.routing_if_consistent == TensionRouting.COMPARISON_UNVERIFIED
 
     def test_sodr1_routing_if_falsified(self):
-        assert SODR1_ROUTING.routing_if_falsified == TensionRouting.ARCHITECTURE_FALSIFIED
+        assert SODR1_ROUTING.routing_if_falsified == TensionRouting.SCENARIO_THRESHOLD_CROSSED
+        assert SODR1_ROUTING.threshold_provenance == (
+            "SCENARIO_ASSUMPTION_NOT_OBSERVATIONAL_BOUND"
+        )
 
     def test_act_r_tension_routing_no_measurement(self):
         result = act_r_tension_routing()
-        assert result["status"] == "HIGH_TENSION"
-        assert result["routing"] == TensionRouting.HIGH_TENSION.value
-        assert result["falsified"] == "False"
+        assert result["status"] == TensionRouting.COMPARISON_UNVERIFIED.value
+        assert result["routing"] == TensionRouting.COMPARISON_UNVERIFIED.value
+        assert result["r_bound"] == "UNVERIFIED"
+        assert result["falsified"] == "NOT_ASSESSED"
 
-    def test_act_r_tension_routing_consistent_measurement(self):
-        # If SO DR1 measures r = 0.032 (consistent with UM)
+    def test_measured_value_does_not_get_automatic_physics_classification(self):
         result = act_r_tension_routing(measured_r=0.032, measured_sigma=1.0)
-        assert result["falsified"] == "False"
-        assert result["routing"] != TensionRouting.ARCHITECTURE_FALSIFIED.value
+        assert result["falsified"] == "NOT_ASSESSED"
+        assert result["routing"] == TensionRouting.COMPARISON_UNVERIFIED.value
+        assert result["comparison_requirement"] == (
+            "MATCHED_PIVOT_LIKELIHOOD_AND_MODEL_UNCERTAINTY"
+        )
 
-    def test_act_r_tension_routing_falsified_measurement(self):
-        # If SO DR1 confirms r = 0.010 at 3.5σ → FALSIFIED
+    def test_scenario_threshold_does_not_automatically_falsify(self):
         result = act_r_tension_routing(measured_r=0.010, measured_sigma=3.5)
-        assert result["routing"] == TensionRouting.ARCHITECTURE_FALSIFIED.value
-        assert result["falsified"] == "True"
+        assert result["routing"] == TensionRouting.COMPARISON_UNVERIFIED.value
+        assert result["falsified"] == "NOT_ASSESSED"
 
-    def test_act_r_tension_routing_high_tension_case(self):
-        # r below prediction but not at falsification threshold
+    def test_lower_value_remains_unverified_without_matched_analysis(self):
         result = act_r_tension_routing(measured_r=0.020, measured_sigma=2.0)
-        assert result["falsified"] == "False"
+        assert result["routing"] == TensionRouting.COMPARISON_UNVERIFIED.value
 
     def test_closure_conditions_count(self):
         conditions = closure_conditions_report()
@@ -313,9 +319,9 @@ class TestFullCertificate:
         cert = act_r_architecture_limit_certificate()
         assert cert["pillar"] == 396
 
-    def test_certificate_status_certified(self):
+    def test_certificate_status_is_conditional(self):
         cert = act_r_architecture_limit_certificate()
-        assert cert["certificate_status"] == "ARCHITECTURE_LIMIT_CERTIFIED"
+        assert cert["certificate_status"] == "CONDITIONAL_SCENARIO_ONLY"
 
     def test_certificate_mentions_pillar_303(self):
         cert = act_r_architecture_limit_certificate()
@@ -328,7 +334,10 @@ class TestFullCertificate:
     def test_certificate_falsification_if_3sigma(self):
         cert = act_r_architecture_limit_certificate()
         routing = cert["so_dr1_preregistered_routing"]
-        assert routing["if_r_lt_threshold_at_3sigma"] == TensionRouting.ARCHITECTURE_FALSIFIED.value
+        assert routing["if_r_lt_threshold_at_3sigma"] == (
+            TensionRouting.SCENARIO_THRESHOLD_CROSSED.value
+        )
+        assert routing["status"] == "SCENARIO_ONLY_NOT_PREREGISTERED"
 
     def test_certificate_falsification_statement_nonempty(self):
         cert = act_r_architecture_limit_certificate()
@@ -357,7 +366,10 @@ class TestPillarStatus:
 
     def test_status_r_act_upper(self):
         status = pillar_396_status()
-        assert float(status["r_act_upper"]) == pytest.approx(R_ACT_UPPER, abs=1e-6)
+        assert status["r_act_upper"] == "UNVERIFIED"
+        assert float(status["r_scenario_target"]) == pytest.approx(
+            R_SCENARIO_TARGET, abs=1e-6
+        )
 
     def test_status_rho_wzw_close(self):
         status = pillar_396_status()
@@ -365,4 +377,4 @@ class TestPillarStatus:
 
     def test_status_falsification_condition_present(self):
         status = pillar_396_status()
-        assert "3σ" in status["falsification_condition"] or "3sigma" in status["falsification_condition"].lower() or "FALSIFIED" in status["falsification_condition"]
+        assert status["falsification_condition"].startswith("NOT_ESTABLISHED")

@@ -139,6 +139,9 @@ def test_ne_consistent_with_60():
 
 def test_planck_ns_consistency():
     result = planck_ns_consistency_check()
+    assert result["r_act_dr6_limit"] is None
+    assert result["r_tension"] is None
+    assert result["r_comparison_status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
     assert 0.9 < result["n_s_predicted_standard"] < 1.0
     assert result["n_s_planck"] == 0.9649
     # tension should be < 3σ (n_s prediction should be near Planck)
@@ -149,6 +152,7 @@ def test_planck_ns_consistency_at_ne60():
     result = planck_ns_consistency_check(N_e=60.0)
     expected_ns = 1.0 - 2.0 / 60.0
     assert abs(result["n_s_predicted_standard"] - expected_ns) < 1e-10
+    assert result["r_braided"] == pytest.approx((8.0 / 60.0) * (12.0 / 37.0))
 
 
 # ── Uncertainty Budget ───────────────────────────────────────────────────────────
