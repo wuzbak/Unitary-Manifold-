@@ -33,8 +33,10 @@ def test_workflow_diff_excludes_base_only_changes_in_synthetic_merge(
     assert "${{ github.sha }}" not in ledger + onboarding
 
     def git(*args):
+        # These temporary commits exercise diff logic, not signature policy.
         return subprocess.run(
-            ["git", *args], cwd=tmp_path, check=True, capture_output=True, text=True
+            ["git", "-c", "commit.gpgsign=false", *args],
+            cwd=tmp_path, check=True, capture_output=True, text=True,
         ).stdout.strip()
 
     git("init", "--initial-branch=main")
