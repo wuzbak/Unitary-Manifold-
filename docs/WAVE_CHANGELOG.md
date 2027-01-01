@@ -1,5 +1,37 @@
 # Wave Changelog
 
+## 2027-01-01 — Evidence and status re-evaluation (no new wave)
+
+This audit corrects status-bearing implementation labels whose prior wording
+exceeded their recorded evidence. It is a historical-status correction, not a
+new physical result, pillar allocation, hardgate promotion, TOE-score change,
+or closure certificate. The corresponding module changes are summarized
+below; earlier sprint entries are retained as historical records and must not
+be read as current verification.
+
+| Pillar | Current recorded status | Scope and limit |
+|---|---|---|
+| 1012 | `TEN_D_BRANCH_LIFT_NOT_ESTABLISHED` | The historical branch mapping does not establish physical selection; branch assignments remain unverified. |
+| 1013 | `TEN_D_STATUS_COHERENCE_NOT_ESTABLISHED` | Registry/status agreement does not establish the physical 10D selection. |
+| 1099 | `LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_BLOCKED_NO_REAL_LEAN_RECEIPTS` | Structural translation checks are not Lean compiler receipts. |
+| 1112 | `LANE2_LEAN4_DETERMINISTIC_PROOF_BLOCKED_NO_REAL_LEAN_RECEIPTS` | Deterministic proof-lane metadata does not establish compiled Lean proofs. |
+| 357 | `OBSERVATIONAL_COMPARISON_UNVERIFIED` | A historical scale scenario is not an independently verified comparison to observations. |
+| 366 | `CONDITIONAL_MATH_ONLY` | Conditional Gaussian calculations do not establish posterior, Bayes factor, model evidence, or observational standing. |
+| 425 | `OBSERVATIONAL_COMPARISON_UNVERIFIED`; completion `NOT_ASSESSED` | Historical readiness-window labels are unaudited; current readiness is not assessed here. |
+| 427 | `HISTORICAL_VERIFICATION_INVENTORY_V135` | The inventory is not external verification; its observational labels remain unaudited. |
+| 433 | `HISTORICAL_VERIFICATION_INVENTORY_V136` | The inventory is not external verification; its observational labels remain unaudited. |
+| 442 | `OBSERVATIONAL_COMPARISON_UNVERIFIED` | Routing logic and scenario inputs do not establish a current observational verdict. |
+| 469 | `OBSERVATIONAL_COMPARISON_UNVERIFIED` | Historical joint-routing scenarios are not a current observational comparison. |
+| 541 | `BRANCH_SCENARIOS_NOT_CERTIFIED` | The recorded scenarios do not certify canonical branch selection. |
+| 552 | `ARXIV_LEDGER_SYNC_HISTORICAL_UNVERIFIED` | The v19.1 inventory is historical; no current manuscript sync or submission readiness is established. |
+| 632 | `OBSERVATIONAL_COMPARISON_UNVERIFIED` | The readiness scenario does not establish an observational verdict or CMB-S4 outcome. |
+
+The tensor-ratio record also withdraws the historical `r < 0.010` threshold as
+an established current falsifier absent a compatible, independently checked
+likelihood mapping. The LiteBIRD birefringence falsifier remains unchanged.
+Open foundation, source, likelihood, and compiler-receipt obligations remain
+open; see `docs/TRUTH_LAYER.md`, `STATUS.md`, and `FALLIBILITY.md`.
+
 ## v38.9 (2026-11-11 — Sprint DE: Pillar 1138)
 
 ### What changed
