@@ -53,6 +53,16 @@ v38_9_sprint_de:
   focused_regression: "16 passed across P1137, P1138, and action-to-evolution contract tests"
   regression: "Historical combined Sprint CU receipt: 64,150 passed · 22 skipped · 18 deselected · 0 failed. Separate fresh runs, zero failures: tests/ 62,409 passed · 69 skipped · 66 deselected (default slow filter); recycling/ 316 passed; Unitary Pentad 3,088 passed · 3 skipped. Not whole-repository clearance."
   next_pillar_slot: 1139
+  current_r_provenance_reassessment:
+    status: "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    implementation_output: 0.0315
+    prior_act_dr6_bound: null
+    invalid_prior_citation: "arXiv:2403.05702 is unrelated glaucoma-imaging research"
+    verified_comparator: "BICEP/Keck XIII r_0.05 < 0.036 at 95% CL; arXiv:2110.00483"
+    required_follow_up:
+      - "Resolve code-versus-document suppression formula discrepancy"
+      - "Match model pivot and likelihood assumptions to external data"
+      - "Locate and verify a primary ACT DR6 tensor-bound source before restoring HIGH_TENSION"
 
 v38_8_sprint_dd:
   sprint: DD

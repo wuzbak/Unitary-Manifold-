@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8905,
+  "file_count": 8908,
   "lanes": {
     "az_ip": 2697,
     "compactification": 9,
-    "other": 5783,
+    "other": 5786,
     "psicat_articles": 357,
     "psicat_books": 59
   },
@@ -31,7 +31,7 @@
     "6-MONOGRAPH": 20,
     "7-OUTREACH": 978,
     "8-SAFETY": 8,
-    "9-INFRASTRUCTURE": 268,
+    "9-INFRASTRUCTURE": 269,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
     "AOS": 93,
@@ -112,10 +112,10 @@
     "requirements.txt": 1,
     "setup.cfg": 1,
     "setup.py": 1,
-    "src": 1667,
+    "src": 1668,
     "ten-proofs-oai.pdf": 1,
     "terrifying-theories": 1,
-    "tests": 1573,
+    "tests": 1574,
     "unit-distance-proof.pdf": 1,
     "unitary_manifold": 1
   },
@@ -31201,6 +31201,12 @@
       "lane": "other"
     },
     {
+      "path": "9-INFRASTRUCTURE/provenance/canonical_claim_ledger.json",
+      "top_level": "9-INFRASTRUCTURE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "9-INFRASTRUCTURE/provenance/claim_queryability_index.yml",
       "top_level": "9-INFRASTRUCTURE",
       "kind": "file",
@@ -48871,6 +48877,12 @@
       "lane": "other"
     },
     {
+      "path": "src/infrastructure/canonical_claim_ledger.py",
+      "top_level": "src",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
       "path": "src/infrastructure/checkpoint_bundle.py",
       "top_level": "src",
       "kind": "file",
@@ -50996,6 +51008,12 @@
     },
     {
       "path": "tests/test_bulk_eigenvalues.py",
+      "top_level": "tests",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "tests/test_canonical_claim_ledger.py",
       "top_level": "tests",
       "kind": "file",
       "lane": "other"

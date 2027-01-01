@@ -1538,31 +1538,22 @@ It would be **falsified** if any of the following occurred:
 ## VI. Three Adversarial Attacks — Results
 
 The following attacks attempt to break the explanatory claim of the (5,7)
-braided-winding architecture.  All three have been implemented as code and
-verified by automated tests.  See `src/core/braided_winding.py` for the
-implementations and `tests/test_braided_winding.py` for the test classes.
+braided-winding architecture. They are implemented as conditional code
+scenarios; automated tests check those implementations, not the physical
+claims or observational comparisons. See `src/core/braided_winding.py` and
+`tests/test_braided_winding.py`.
 
 ### Attack 1 — Projection Degeneracy Test
 *Can a pure-4D EFT reproduce the same locked relations without hidden tuning?*
 
-A 4D EFT has **3 independent parameters** to fit 3 observables (nₛ, r, β).
-Any triplet is achievable.  The 5D framework uses **2 integer parameters**
-(n₁, n₂) to lock all three via the chain nₛ=nₛ(n₁), k_cs=n₁²+n₂², β=β(k_cs),
-r_eff=r_bare×(n₂²−n₁²)/k_cs.  This is a 2D surface in (nₛ, r, β) space.
-
-The **tuning fraction** — what fraction of a 4D EFT prior volume
-(3σ nₛ window × r∈[0,0.2] × β∈[0°,1°]) accidentally satisfies the 5D
-constraint within LiteBIRD/future-r resolution — is:
-
-    tuning_fraction ≈ 4 × 10⁻⁴   (roughly 1 in 2400)
-
-A 4D counterexample EXISTS in the sense that multi-field inflation with
-a free c_s and a free axion-photon coupling can reproduce any individual
-(nₛ, r, β) triplet.  But it cannot reproduce the *integer constraint*
-k_cs = n₁²+n₂² = 74 — a specific rational number c_s = 12/37 = 24/74 is
-natural only if both integers (n₁, n₂) are identified topologically.  Without
-the 5D topology, c_s = 12/37 must be tuned in.  The explanatory claim
-survives Attack 1.  See `projection_degeneracy_fraction()`.
+The historical `tuning_fraction` is a ratio of nominal resolution-box
+volumes to a chosen prior-volume product. Boxes are not clipped to the prior
+or corrected for overlap, and the nₛ and r prior ranges are not selection
+cuts. It is not a probability, a fine-tuning significance, or a demonstration
+that a 4D model cannot reproduce the arithmetic. The finite uniqueness of a
+sum-of-squares decomposition does not establish independent parameter
+selection or a look-elsewhere trials factor. The function now withholds those
+statistical outputs; a model and likelihood would be needed to assess them.
 
 ### Attack 2 — Robustness to Data Drift
 *Does any other integer pair enter the admissible region as β shifts?*

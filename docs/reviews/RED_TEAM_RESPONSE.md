@@ -138,6 +138,12 @@ quantitative predictions testable by known experiments in the next decade.
 
 ## What This Repository Claims vs. What It Does Not Claim
 
+> **Current correction:** this v9.35 response is a historical snapshot. The
+> current tensor-ratio record identifies `r≈0.0315` as a code output, withdraws
+> the unsupported ACT DR6 `r<0.016` comparison, and leaves BICEP/Keck pivot and
+> likelihood compatibility unaudited. See
+> [`docs/R_TENSION_FORMAL_STATUS.md`](../R_TENSION_FORMAL_STATUS.md).
+
 **Claims (falsifiable):**
 - CMB spectral index: nₛ = 0.9635 (Planck: 0.9649 ± 0.0042) ✅
 - Tensor-to-scalar ratio: r = 0.0315 (BICEP/Keck: r < 0.036) ✅

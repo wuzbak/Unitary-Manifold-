@@ -2,8 +2,9 @@
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
 """Z₂-odd differential coupling audit for scalar/tensor power suppression.
 
-This module tests (does not assume) whether odd-parity B_μ corrections can
-explain two architecture tensions with one geometric mechanism.
+The numerical fractions and targets are model scenarios, not measurements
+or a derivation of the odd-sector couplings. The historical 0.016 tensor
+target is not a verified ACT bound.
 """
 
 from __future__ import annotations
@@ -14,7 +15,8 @@ N_W: int = 5
 N_SHADOW: int = 7
 K_CS: int = 74
 R_FRAMEWORK: float = 0.0315
-ACT_DR6_R_UPPER: float = 0.016
+R_SCENARIO_TARGET: float = 0.016
+ACT_DR6_R_UPPER: float = R_SCENARIO_TARGET  # Legacy name, not a sourced bound.
 
 # Canonical mismatch marker from framework ledgers for AL-1
 AL1_MISMATCH_REFERENCE: float = 0.336  # 33.6%
@@ -48,7 +50,7 @@ def corrected_tensor_to_scalar_ratio(r_framework: float = R_FRAMEWORK) -> Dict[s
 
 
 def al1_al2_delta_report() -> Dict[str, object]:
-    """Quantify AL-1/AL-2 impact and falsification checks."""
+    """Report arithmetic against scenario targets, without observational verdicts."""
     scalar = z2_odd_scalar_suppression()
     tensor = z2_odd_tensor_suppression()
     rc = corrected_tensor_to_scalar_ratio()
@@ -58,10 +60,8 @@ def al1_al2_delta_report() -> Dict[str, object]:
     scalar_within_1pct = scalar_error <= 0.01
 
     r_corrected = rc["r_corrected"]
-    r_distance = abs(r_corrected - ACT_DR6_R_UPPER)
-    r_approaches_bound = r_distance <= 5e-4
-
-    status = "FITTED" if (scalar_within_1pct and r_approaches_bound) else "OPEN_GAP"
+    r_distance = abs(r_corrected - R_SCENARIO_TARGET)
+    r_near_scenario_target = r_distance <= 5e-4
 
     return {
         "scalar": scalar,
@@ -74,17 +74,18 @@ def al1_al2_delta_report() -> Dict[str, object]:
             "within_1pct": scalar_within_1pct,
         },
         "al2_check": {
-            "target_r_upper": ACT_DR6_R_UPPER,
+            "target_r_upper": None,
+            "scenario_target": R_SCENARIO_TARGET,
             "predicted_r_corrected": r_corrected,
-            "abs_distance_to_bound": r_distance,
-            "approaches_bound": r_approaches_bound,
+            "abs_distance_to_bound": None,
+            "scenario_distance": r_distance,
+            "approaches_bound": None,
+            "scenario_near_target": r_near_scenario_target,
         },
-        "status": status,
+        "status": "SCENARIO_ONLY",
         "epistemic_label": (
-            "FITTED: numerical consistency with two observables; coupling coefficients "
-            "are not yet derived from 5D action-level reduction."
-            if status == "FITTED"
-            else "OPEN_GAP: one or more falsification checks fail."
+            "Scenario arithmetic only; observational comparisons and coupling "
+            "coefficients are not independently established."
         ),
     }
 

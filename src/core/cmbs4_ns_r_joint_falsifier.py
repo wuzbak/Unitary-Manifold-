@@ -1,33 +1,17 @@
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
 # SPDX-License-Identifier: LicenseRef-DefensivePublicCommons-1.0
 """
-cmbs4_ns_r_joint_falsifier.py — CMB-S4 joint n_s-r falsifier with confidence
-ellipse and explicit PASS/TENSION/FALSIFIED routing (v10.30).
+cmbs4_ns_r_joint_falsifier.py — historical CMB-S4 n_s-r scenarios (v10.30).
 
 ═══════════════════════════════════════════════════════════════════════════
 PURPOSE
 ═══════════════════════════════════════════════════════════════════════════
-CMB-S4 (~2030) will measure n_s and r with:
-  σ_ns ≈ 0.002  (vs current Planck ≈ 0.0042)
-  σ_r  ≈ 0.001  (vs current BICEP/Keck upper limit r < 0.036)
-
-UM predicts:
-  n_s = 0.9635  (within 0.33σ of Planck 0.9649 ± 0.0042)
-  r   = 0.0315  (within BICEP/Keck bound)
-
-This module:
-  1. Routes CMB-S4 results in the n_s-r plane.
-  2. Maps the UM signal ellipse (±1σ, ±2σ predictions).
-  3. Identifies the exact falsification conditions with σ_ns = 0.002.
-  4. Computes the minimum r detection needed to support UM vs alternatives.
-
-═══════════════════════════════════════════════════════════════════════════
-FALSIFICATION CONDITIONS
-═══════════════════════════════════════════════════════════════════════════
-  • n_s ∉ [0.955, 0.972] at < 0.001 precision → FALSIFIED
-  • r < 0.010 confirmed at > 3σ → FALSIFIED
-  • r > 0.036 confirmed at > 3σ → FALSIFIED (violates BICEP bound)
-  • Both n_s and r consistent with UM prediction → SUPPORTED (pending β)
+Historical sensitivity values and bands are assumptions, not validated
+forecast or theory uncertainties. The model's pivot, physical derivation and
+observational likelihood have not been reconciled. A BK XIII upper limit is
+not a Gaussian measurement and cannot provide an automatic joint verdict.
+Inputs are validated, but observational decisions and claim changes are
+withheld pending independent source and likelihood review.
 
 Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis:
@@ -84,21 +68,12 @@ R_FALSIFICATION_LOWER: float = 0.010
 # ---------------------------------------------------------------------------
 
 
-def ns_tension(ns_obs: float, ns_sigma: float) -> Dict[str, float]:
-    """Compute UM n_s tension vs an observed value.
-
-    Parameters
-    ----------
-    ns_obs   : float  Observed n_s central value.
-    ns_sigma : float  Observed n_s uncertainty (1σ).
-
-    Returns
-    -------
-    dict with tension, window check, and falsification status.
-    """
-    tension = abs(UM_NS - ns_obs) / ns_sigma if ns_sigma > 0 else float("inf")
+def ns_tension(ns_obs: float, ns_sigma: float) -> Dict[str, object]:
+    """Calculate a conditional n_s distance, without a physical verdict."""
+    if not math.isfinite(ns_obs) or not math.isfinite(ns_sigma) or ns_sigma <= 0:
+        raise ValueError("n_s and its positive uncertainty must be finite.")
+    tension = abs(UM_NS - ns_obs) / ns_sigma
     in_window = NS_FALSIFICATION_WINDOW[0] <= ns_obs <= NS_FALSIFICATION_WINDOW[1]
-    falsified = (not in_window) and ns_sigma < 0.001
 
     return {
         "ns_obs": ns_obs,
@@ -106,42 +81,27 @@ def ns_tension(ns_obs: float, ns_sigma: float) -> Dict[str, float]:
         "ns_um": UM_NS,
         "tension_sigma": tension,
         "in_falsification_window": in_window,
-        "falsified": falsified,
+        "falsified": None,
         "window": NS_FALSIFICATION_WINDOW,
+        "scope": "Conditional Gaussian arithmetic and historical window, not an observational verdict.",
     }
 
 
-def r_tension(r_obs: float, r_sigma: float) -> Dict[str, float]:
-    """Compute UM r tension vs an observed value or upper limit.
-
-    Parameters
-    ----------
-    r_obs   : float  Observed r central value (or 0 for upper limit).
-    r_sigma : float  1σ uncertainty (or upper limit / 3 for a 3σ UL).
-
-    Returns
-    -------
-    dict with tension and falsification status.
-    """
-    tension = abs(UM_R - r_obs) / r_sigma if r_sigma > 0 else float("inf")
-    # Falsified if r < 0.010 at > 3σ confidence
-    r_upper = r_obs + 3.0 * r_sigma
-    falsified_low = r_upper < R_FALSIFICATION_LOWER
-
-    # Falsified if r > 0.036 confirmed
-    r_lower = r_obs - 3.0 * r_sigma if r_obs > 0 else 0.0
-    falsified_high = r_lower > R_BICEP_UPPER
-
+def r_tension(r_obs: float, r_sigma: float) -> Dict[str, object]:
+    """Validate a tensor measurement scenario and withhold the comparison."""
+    if not math.isfinite(r_obs) or not math.isfinite(r_sigma) or r_sigma <= 0:
+        raise ValueError("r and its positive uncertainty must be finite.")
     return {
         "r_obs": r_obs,
         "r_sigma": r_sigma,
         "r_um": UM_R,
-        "tension_sigma": tension,
-        "falsified_too_low": falsified_low,
-        "falsified_too_high": falsified_high,
-        "falsified": falsified_low or falsified_high,
-        "r_3sigma_upper": r_upper,
-        "r_3sigma_lower": r_lower,
+        "tension_sigma": None,
+        "falsified_too_low": None,
+        "falsified_too_high": None,
+        "falsified": None,
+        "r_3sigma_upper": None,
+        "r_3sigma_lower": None,
+        "scope": "No pivot-matched likelihood or validated tensor comparison is supplied.",
     }
 
 
@@ -153,70 +113,9 @@ def joint_ns_r_verdict(
     experiment: str = "CMB-S4",
     year: int = 2030,
 ) -> Dict[str, object]:
-    """Route joint n_s-r measurement into PASS/TENSION/FALSIFIED.
-
-    Routing hierarchy:
-      1. If either n_s or r is falsified → FALSIFIED
-      2. Elif joint χ² > 3σ or either 1D tension > 2σ → TENSION
-      3. Else → PASS
-
-    Parameters
-    ----------
-    ns_obs    : float  Observed n_s.
-    ns_sigma  : float  n_s uncertainty (1σ).
-    r_obs     : float  Observed r.
-    r_sigma   : float  r uncertainty (1σ).
-    experiment: str    Experiment name.
-    year      : int    Publication year.
-
-    Returns
-    -------
-    dict with full routing decision.
-    """
+    """Validate inputs and withhold the joint observational decision."""
     ns_result = ns_tension(ns_obs, ns_sigma)
     r_result = r_tension(r_obs, r_sigma)
-
-    # Joint χ² (uncorrelated n_s, r for leading order)
-    chi2 = ns_result["tension_sigma"]**2 + r_result["tension_sigma"]**2
-    joint_sigma = math.sqrt(chi2)
-
-    if ns_result["falsified"] or r_result["falsified"]:
-        route = "FALSIFIED"
-        status = "❌ FALSIFIED"
-        reason = []
-        if ns_result["falsified"]:
-            reason.append(f"n_s = {ns_obs:.4f} ∉ [{NS_FALSIFICATION_WINDOW[0]}, {NS_FALSIFICATION_WINDOW[1]}]")
-        if r_result["falsified_too_low"]:
-            reason.append(f"r < {R_FALSIFICATION_LOWER} confirmed at 3σ")
-        if r_result["falsified_too_high"]:
-            reason.append(f"r > {R_BICEP_UPPER} confirmed at 3σ")
-        action = (
-            "Mark P1 and P2 FALSIFIED in CLAIM_MASTER_BOARD.md. "
-            "Update TRUTH_LAYER.md and open retraction issue."
-        )
-    elif joint_sigma >= 2.0 or ns_result["tension_sigma"] >= 2.0 or r_result["tension_sigma"] >= 2.0:
-        route = "TENSION"
-        status = f"🟠 TENSION (joint {joint_sigma:.2f}σ)"
-        reason = [
-            f"n_s tension: {ns_result['tension_sigma']:.2f}σ",
-            f"r tension: {r_result['tension_sigma']:.2f}σ",
-        ]
-        action = (
-            "Document tension in OBSERVATION_TRACKER.md. "
-            "Update TRUTH_LAYER.md §2. Monitor improvement with improved data."
-        )
-    else:
-        route = "PASS"
-        status = f"🟢 PASS (joint {joint_sigma:.2f}σ)"
-        reason = [
-            f"n_s tension: {ns_result['tension_sigma']:.2f}σ",
-            f"r tension: {r_result['tension_sigma']:.2f}σ",
-        ]
-        action = (
-            "Update OBSERVATION_TRACKER.md P2/P3 rows as CONSISTENT. "
-            "No retraction needed. Both P1 and P2 remain GEOMETRIC_PREDICTION."
-        )
-
     return {
         "experiment": experiment,
         "year": year,
@@ -226,33 +125,24 @@ def joint_ns_r_verdict(
         },
         "ns_result": ns_result,
         "r_result": r_result,
-        "joint_sigma": joint_sigma,
-        "route": route,
-        "status": status,
-        "reason": reason,
-        "action": action,
+        "joint_sigma": None,
+        "route": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "status": "NOT_ASSESSED",
+        "reason": ["A matched pivot, physical model, covariance and likelihood require independent review."],
+        "action": "Review primary sources and likelihood; do not change claim status automatically.",
+        "claim_update_authorized": False,
     }
 
 
 def cmbs4_signal_ellipse() -> Dict[str, object]:
-    """Return the UM signal ellipse in the n_s-r plane for CMB-S4.
-
-    The ellipse represents the UM prediction uncertainty from the
-    geometric derivation. Not the experimental error ellipse.
-
-    Returns
-    -------
-    dict with signal centre, 1σ and 2σ UM prediction bands.
-    """
-    # The UM n_s prediction has a derivation uncertainty of ±0.001
-    # (sub-dominant to the current Planck 0.0042 experimental error)
-    # The r prediction from inflation model has ±0.002 uncertainty
+    """Return historical illustrative bands, not a validated error ellipse."""
     ns_theory_sigma = 0.001  # theoretical uncertainty on UM n_s
     r_theory_sigma = 0.002   # theoretical uncertainty on UM r
 
     return {
         "centre_ns": UM_NS,
         "centre_r": UM_R,
+        "scope": "Historical assumed bands and sensitivity values; not calibrated theory or instrument uncertainties.",
         "ns_theory_sigma": ns_theory_sigma,
         "r_theory_sigma": r_theory_sigma,
         "ns_1sigma_band": (UM_NS - ns_theory_sigma, UM_NS + ns_theory_sigma),
@@ -264,25 +154,23 @@ def cmbs4_signal_ellipse() -> Dict[str, object]:
         "detectability_ns": (
             f"CMB-S4 σ_ns = {NS_SIGMA_CMBS4} vs UM offset from Planck: "
             f"{abs(UM_NS - NS_PDG):.4f} ({abs(UM_NS - NS_PDG)/NS_SIGMA_CMBS4:.1f}σ). "
-            f"Tension will be resolved at this precision."
+            f"Conditional arithmetic only; no observational conclusion."
         ),
         "detectability_r": (
             f"CMB-S4 σ_r = {R_SIGMA_CMBS4}; UM r = {UM_R}. "
-            f"If measured: {UM_R/R_SIGMA_CMBS4:.1f}σ detection of primordial GW. "
-            f"If r < 0.010 at 3σ: UM FALSIFIED."
+            f"Historical sensitivity scenario; detection and falsification are not assessed."
         ),
     }
 
 
 def cmbs4_readiness_report() -> Dict[str, object]:
-    """Return CMB-S4 readiness and pre-publication falsifier status (v10.30)."""
-    # Current state (Planck + BICEP/Keck)
-    current_verdict = joint_ns_r_verdict(
-        ns_obs=NS_PDG, ns_sigma=NS_SIGMA_PLANCK,
-        r_obs=0.018, r_sigma=0.012,  # BICEP/Keck approximate representative point
-        experiment="Planck 2018 + BICEP/Keck current",
-        year=2024,
-    )
+    """Return the historical scenario inventory, not an observational receipt."""
+    current_verdict = {
+        "route": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "status": "NOT_ASSESSED",
+        "reason": ["No pivot-matched joint likelihood has been supplied."],
+        "claim_update_authorized": False,
+    }
 
     # Three CMB-S4 projection scenarios
     scenarios_s4 = [
@@ -294,6 +182,7 @@ def cmbs4_readiness_report() -> Dict[str, object]:
     return {
         "version": "v10.30",
         "title": "CMB-S4 Joint n_s-r Falsifier Readiness Report",
+        "scope": "Historical synthetic scenarios; no observational or preregistration readiness is established.",
         "um_predictions": {"ns": UM_NS, "r": UM_R},
         "current_status": current_verdict,
         "cmbs4_expected_year": 2030,
@@ -301,11 +190,7 @@ def cmbs4_readiness_report() -> Dict[str, object]:
         "cmbs4_expected_sigma_r": R_SIGMA_CMBS4,
         "signal_ellipse": cmbs4_signal_ellipse(),
         "projection_scenarios": scenarios_s4,
-        "falsification_conditions": [
-            f"n_s ∉ [{NS_FALSIFICATION_WINDOW[0]}, {NS_FALSIFICATION_WINDOW[1]}] at < 0.001 precision → FALSIFIED (P1)",
-            f"r < {R_FALSIFICATION_LOWER} confirmed at > 3σ → FALSIFIED (P2)",
-            f"r > {R_BICEP_UPPER} confirmed at > 3σ → FALSIFIED (P2, violates BICEP bound)",
-        ],
+        "falsification_conditions": [],
         "command": (
             "from src.core.cmbs4_ns_r_joint_falsifier import joint_ns_r_verdict; "
             "print(joint_ns_r_verdict(ns_obs, ns_sigma, r_obs, r_sigma))"

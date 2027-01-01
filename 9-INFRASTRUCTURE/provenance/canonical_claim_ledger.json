@@ -1,0 +1,119 @@
+{
+  "schema": "axiomzero.canonical-claim-ledger/v1",
+  "ledger_version": 1,
+  "authority": "GitHub repository",
+  "coverage": "Focused issue-triage ledger, not an exhaustive repository claim registry. External surfaces retain their independent truth and provenance; this ledger records only repository-facing claims reviewed in this tranche.",
+  "claims": [
+    {
+      "id": "UM-R-BRAID-Q18",
+      "statement": "The current implementation returns r_braided approximately 0.0315 and n_s approximately 0.9635 for the declared braided inputs; this code output alone does not establish the physical derivation or an observational tension.",
+      "class": "IMPLEMENTED_CALCULATION",
+      "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+      "scope": "Implementation-level output only. The previous ACT DR6 r<0.016 claim lacks a valid cited source; pivot and likelihood compatibility with external limits are not audited.",
+      "assumptions": [
+        "The implementation uses r_braided = r_bare * c_s",
+        "docs/R_TENSION_FORMAL_STATUS.md records a different suppression expression that is not algebraically equivalent at rho=35/37",
+        "BICEP/Keck XIII reports r_0.05 < 0.036 at 95% CL; direct pivot/likelihood compatibility with the code output remains unaudited"
+      ],
+      "evidence": [
+        "src/core/braided_winding.py",
+        "src/core/inflation.py",
+        "docs/R_TENSION_FORMAL_STATUS.md",
+        "tests/test_braided_winding.py"
+      ],
+      "external_references": [
+        {
+          "citation": "BICEP/Keck XIII, arXiv:2110.00483",
+          "url": "https://arxiv.org/abs/2110.00483",
+          "role": "Reports r_0.05 < 0.036 at 95% confidence; not evidence for the ACT DR6 r<0.016 claim."
+        },
+        {
+          "citation": "arXiv:2403.05702",
+          "url": "https://arxiv.org/abs/2403.05702",
+          "role": "The cited identifier is a glaucoma-imaging paper, not an ACT DR6 cosmology result."
+        },
+        {
+          "citation": "ACT DR6 power spectra, likelihoods and Lambda-CDM parameters, arXiv:2503.14452",
+          "url": "https://arxiv.org/abs/2503.14452",
+          "role": "ACT DR6 spectra/parameters source; does not substantiate the asserted r<0.016 bound."
+        }
+      ],
+      "last_verified": "2027-01-01",
+      "verified_by": "Local source audit plus cited-paper identifier verification; physical derivation not certified"
+    },
+    {
+      "id": "UM-R-BARE-Q18",
+      "statement": "The bare n_w=5 slow-roll route gives r approximately 0.0973.",
+      "class": "GEOMETRIC_PREDICTION",
+      "status": "REFERENCE_BASELINE",
+      "scope": "Bare n_w=5 slow-roll implementation retained as a comparison baseline; not an observationally superseded result.",
+      "assumptions": ["Bare n_w=5 slow-roll calculation"],
+      "evidence": [
+        "claims/tensor_ratio_fix/README.md",
+        "src/core/inflation.py"
+      ],
+      "last_verified": "2027-01-01",
+      "verified_by": "Repository issue triage and source review"
+    },
+    {
+      "id": "UM-KCS-74-PROVENANCE",
+      "statement": "k_CS=74 is an arithmetic sum of squares for (5,7), while first-principles independent derivation remains open.",
+      "class": "SCAFFOLD",
+      "status": "OPEN",
+      "scope": "Level provenance; the arithmetic identity 5^2+7^2=74 is separate from its physical derivation.",
+      "assumptions": ["No claim that the observational value independently proves the level"],
+      "evidence": [
+        "src/core/braided_winding.py",
+        "docs/TRUTH_LAYER.md",
+        "FALLIBILITY.md"
+      ],
+      "last_verified": "2027-01-01",
+      "verified_by": "Repository issue triage and source review"
+    },
+    {
+      "id": "UM-BETA-PREDICTION",
+      "statement": "The birefringence prediction exists in two records: leading-order code (0.351 primary, 0.290 shadow) and published/hardening pairs (0.331 primary, 0.273 shadow). The perturbative-order reconciliation is open.",
+      "class": "FALSIFIED_IF",
+      "status": "OPEN",
+      "scope": "LiteBIRD-sector prediction; broad admissible window and gap are separate route controls.",
+      "assumptions": ["The perturbative order of each declared pair is not yet established"],
+      "evidence": [
+        "src/core/braided_winding.py",
+        "src/core/litebird_gap_hardening.py",
+        "docs/R_TENSION_FORMAL_STATUS.md",
+        "3-FALSIFICATION/OBSERVATION_TRACKER.md"
+      ],
+      "last_verified": "2027-01-01",
+      "verified_by": "Repository issue triage and source review"
+    },
+    {
+      "id": "UM-PHOTON-ORIGIN",
+      "statement": "Photon origin on the stated Z2-orbifold construction is unresolved.",
+      "class": "OPEN_TENSION",
+      "status": "OPEN",
+      "scope": "Photon zero mode, parity assignments, and coupling to matter.",
+      "assumptions": ["Frozen orbifold boundary conditions"],
+      "evidence": [
+        "docs/TRUTH_LAYER.md",
+        "proof/TIER_1_FORMAL.md",
+        "FALLIBILITY.md"
+      ],
+      "last_verified": "2027-01-01",
+      "verified_by": "Repository issue triage and source review"
+    },
+    {
+      "id": "UP-IND-HILS-GOVERNANCE",
+      "statement": "The Unitary Pentad is an independent governance/HILS framework that does not depend on the physics theory being physically correct.",
+      "class": "SCAFFOLD",
+      "status": "ACTIVE",
+      "scope": "5-GOVERNANCE/Unitary Pentad and related HILS governance surfaces.",
+      "assumptions": ["Internal logic and test behavior do not certify real-world governance validity"],
+      "evidence": [
+        "5-GOVERNANCE/SEPARATION.md",
+        "5-GOVERNANCE/Unitary Pentad/README.md"
+      ],
+      "last_verified": "2027-01-01",
+      "verified_by": "Repository separation and source review"
+    }
+  ]
+}

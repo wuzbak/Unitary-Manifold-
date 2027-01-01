@@ -1,6 +1,23 @@
 # GATEKEEPER_SUMMARY.md — Scientific Gatekeeper Reference
 # Unitary Manifold v38.9
 
+> **Current Lean receipt re-evaluation:** P1099
+> (`LANE2_PYTHON_LEAN_TRANSLATION_AUDIT_BLOCKED_NO_REAL_LEAN_RECEIPTS`) and
+> P1112 (`LANE2_LEAN4_DETERMINISTIC_PROOF_BLOCKED_NO_REAL_LEAN_RECEIPTS`) are
+> blocked: P1099's translation audit and P1112's Lean4 deterministic proof
+> lane remain structural only, not compiler proofs. The current environment
+> lacks `lake`, no closure row has a verified compiler receipt, and no unit is
+> promoted. Historical Sprint CP/CR completion labels refer to sprint
+> artifacts, not current Lean verification.
+
+> **Current r-source re-evaluation:** the repository's $r\approx0.0315$ is a
+> code output. Its repeated ACT DR6 comparator $r<0.016$ cites arXiv:2403.05702,
+> an unrelated glaucoma-imaging paper; that observational HIGH_TENSION label
+> is unverified. BICEP/Keck XIII reports $r_{0.05}<0.036$ at 95% CL
+> (arXiv:2110.00483), but pivot/likelihood compatibility and the code's
+> physical derivation remain unaudited. Pillars 303/396 are conditional
+> model-internal results, not empirical evidence for the $0.016$ target.
+
 > **Action-derived linearized radion–gauge evolution (2026-11-11; Sprint DE,
 > Pillar 1138):** the quadratic circle-reduced action about constant-radion
 > Minkowski space yields radion and transverse gauge wave equations with
@@ -202,10 +219,12 @@ Every entry links to the complete derivation in `docs/TRUTH_LAYER.md`.*
 > v11.13 Tightening Sprint (Pillars 309–311): FTUM contractive-regime certified; Cabibbo
 > orbifold derivation PARTIAL_DERIVATION status; α_s basin volatility map produced;
 > Λ_QCD three-path hierarchy reconciled; Lab CP collaboration request operationalised.
-> **Two HIGH_TENSION signals remain active:** (1) r = 0.0315 vs ACT DR6 upper bound
-> r < 0.016 (IRREDUCIBLE_IN_BRAIDED_5D_EFT — Pillar 303; ARCHITECTURE_LIMIT_CERTIFIED — Pillar 396 v12.9); (2) wₐ = 0 vs DESI DR2
-> **CPL-corrected 2.30σ tension** (Pillar 428 correction; was 2.07σ/2.82σ raw DR2; ARCHITECTURE_LIMIT_CERTIFIED — Pillar 301). DR3 machine-executable tripwire ready (Pillar 486). Neither has crossed
-> the 3.0σ falsification threshold. Both will resolve definitively in 2026–2027.
+> **Historical v11.13 snapshot — superseded for tensor-r status:** its ACT
+> `r < 0.016` comparator and Pillar 396 architecture-limit label are not
+> source-verified. The current P3 status is
+> `OBSERVATIONAL_COMPARISON_UNVERIFIED`; see the source reassessment above.
+> The DESI DR2 CPL-corrected `2.30σ` entry remains separately tracked; its
+> monitoring and future decision rule do not validate the tensor-r claim.
 > Historical snapshot scope: Parts 1–6 are pre-v11.0 context unless an
 > explicit override callout is shown.
 

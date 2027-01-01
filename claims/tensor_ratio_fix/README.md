@@ -1,57 +1,61 @@
-# Claim: r = 0.097 is the honest, code-verified prediction (active tension) — **RESOLVED via braided (5,7) state**
+# r calculation status: implementation output; observational comparison unverified
 
-> **Status update (2026-04-13):** The r vs nₛ tension (Q18) has been resolved.  The
-> braided (n_w=5, n_w=7) resonant state with k_cs = 74 = 5² + 7² gives
-> r_braided ≈ 0.0315 < 0.036 (BICEP/Keck ✓) while leaving nₛ unchanged at 0.9635
-> (Planck 1σ ✓).  See `src/core/braided_winding.py` and
-> `tests/test_braided_winding.py` for the derivation and 70-test numerical
-> verification.  The history and context below are preserved for reference.
+> **Current provenance status:** `src/core/braided_winding.py` computes
+> r_braided ≈ 0.0315 from its declared inputs; that output is not, by itself,
+> a verified physical derivation. BICEP/Keck XIII reports
+> r_0.05 < 0.036 at 95% CL (arXiv:2110.00483), but pivot/likelihood
+> compatibility has not been audited. The previously repeated ACT DR6
+> r < 0.016 citation points to an unrelated glaucoma-imaging paper
+> (arXiv:2403.05702), so the associated observational HIGH_TENSION label is
+> unverified. The prior claim and derived statuses below are historical until
+> the observational source and conflicting suppression formulas are resolved.
 
 ---
 
-## What is claimed
+## What the repository code computes
 
-For the Unitary Manifold with winding number n_w = 5 (the value required to
-place nₛ inside the Planck 2018 1-σ window), the tensor-to-scalar ratio is
+For the declared winding input n_w = 5, the bare single-mode implementation
+returns
 
 ```
-r = 0.0973   (code-verified, n_w = 5, φ₀_eff = 5·2π ≈ 31.42)
+r_bare = 0.0973   (implementation output, φ₀_eff = 5·2π ≈ 31.42)
 ```
 
-This is **not** a post-hoc adjustment.  The value is **an active data tension**:
-BICEP/Keck 2022 constrains r < 0.036 at 95 % CL, and r = 0.097 already exceeds
-this bound.
+The braided implementation then applies `r_braided = r_bare * c_s`, with
+`c_s = 12/37`, yielding approximately 0.0315. These are implementation
+outputs; neither is by itself a verified physical derivation. BICEP/Keck XIII
+reports `r_0.05 < 0.036` at 95% CL, but pivot and likelihood compatibility
+with the braided output has not been audited. The previously cited ACT DR6
+`r < 0.016` bound is unverified, so this file does not claim an established
+observational tension.
 
-The theory has no free knob to reduce r while preserving nₛ:
+The table below is a historical scan of bare-r outputs. Its comparison column
+does not establish observational compatibility or tension; the model
+observable, pivot, and likelihood must first be reconciled.
 
-| n_w | φ₀_eff | nₛ     | σ from Planck | r      | vs BICEP/Keck |
-|-----|--------|--------|---------------|--------|---------------|
-| 4   | 25.13  | 0.955  | −2.3 σ        | 0.149  | ❌ excluded   |
-| **5** | **31.42** | **0.964** | **+0.0 σ** | **0.097** | **⚠️ tension** |
-| 6   | 37.70  | 0.970  | +1.3 σ        | 0.067  | ⚠️ tension    |
-| 9   | 56.55  | 0.983  | +4.3 σ        | 0.030  | ✅ OK         |
+| n_w | φ₀_eff | nₛ     | Historical σ from Planck | r_bare | Legacy comparison only |
+|-----|--------|--------|--------------------------|--------|------------------------|
+| 4   | 25.13  | 0.955  | −2.3 σ                   | 0.149  | Not classified         |
+| **5** | **31.42** | **0.964** | **+0.0 σ** | **0.097** | Not classified |
+| 6   | 37.70  | 0.970  | +1.3 σ                   | 0.067  | Not classified         |
+| 9   | 56.55  | 0.983  | +4.3 σ                   | 0.030  | Not classified         |
 
-No integer n_w simultaneously satisfies nₛ within 1 σ of Planck **and**
-r < 0.036.  This is documented as Q18 in `BIG_QUESTIONS.md`.
+The scan's historical classification in `BIG_QUESTIONS.md` (Q18) is not
+current evidence for an observed tensor tension.
 
-## Why this claim matters
+## What remains to establish
 
-- The tension is **real and acknowledged** — it is not hidden.
-- The claim is that **n_w = 5 is the unique winding number consistent with nₛ**.
-- The r-tension is therefore a genuine falsifiable prediction:
-  if B-mode experiments confirm r < 0.036 at high significance and future
-  CMB-S4 finds no tensor signal at r ≈ 0.097, the standard n_w = 5 path
-  of this theory is excluded.
+Before making an observational claim, the physical derivation of the braided
+observable, its tensor pivot, and its likelihood conventions must be audited
+against a valid primary source. Until then, the ACT-based HIGH_TENSION label
+and historical falsification language remain unverified.
 
-## What would falsify this claim
+## Future falsification protocol
 
-1. **B-mode detection at r < 0.036**: Future CMB-S4 or LiteBIRD measurement of
-   r < 0.036 at ≥ 3σ while simultaneously confirming nₛ ≈ 0.964 would rule out
-   the n_w = 5 double-well potential without a new suppression mechanism.
-
-2. **Finding an integer n_w that satisfies both constraints**: If a new topological
-   argument fixes n_w ≥ 9, the r tension is resolved — but then nₛ must be
-   re-derived independently.
+No pre-registered tensor falsification threshold is asserted here. Establish
+one only after resolving the model observable, pivot, primary likelihood, and
+confidence rule; do not treat the legacy `0.036` or `0.016` comparisons as a
+verified protocol.
 
 ## Minimal code path
 
@@ -61,20 +65,16 @@ from src.core.inflation import ns_from_phi0, effective_phi0_kk
 phi0_eff = effective_phi0_kk(1.0, n_winding=5)  # = 5 · 2π ≈ 31.42
 ns, r, eps, eta = ns_from_phi0(phi0_eff)
 print(f"ns = {ns:.4f},  r = {r:.4f}")           # ns=0.9635, r=0.0973
-assert r > 0.036                                  # tension confirmed
 ```
 
-## Delete-power test
+This snippet confirms only the output of the bare-r implementation, not
+observational tension or the validity of its physical derivation.
 
-Change `n_winding=5` to any value and observe:
-- n_w < 5 → nₛ leaves the Planck window to the low side
-- n_w > 6 → nₛ leaves the Planck window to the high side
-- n_w = 9 → r finally drops below 0.036, but nₛ is excluded at >4σ
-
-No integer resolves the tension.  Run `python test_claim.py` for the full scan.
+The historical winding scan is not a current falsification test. Re-run it only
+after the physical observable and empirical comparison have been reconciled.
 
 ## Source
 
 - `src/core/inflation.py`: `ns_from_phi0()`, `effective_phi0_kk()`
-- `BIG_QUESTIONS.md`: Q18 (tensor-to-scalar tension)
+- `BIG_QUESTIONS.md`: Q18 (historical tensor-to-scalar claim; reassessment required)
 - BICEP/Keck 2022: arXiv:2110.00483

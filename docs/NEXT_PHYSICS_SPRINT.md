@@ -106,7 +106,7 @@ The following will NOT be pursued in Sprint AI:
 |-------------|------|---------------------|
 | DESI DR3 | ~2026 | wₐ = 0 (Pillar 301, IRREDUCIBLE) |
 | SPHEREx | 2027–2028 | f_NL = −0.532, band [−2.9, −0.2] (Pillar 437) |
-| CMB-S4 | ~2028 | r = 0.0315 below 0.036 (BICEP/Keck consistent) |
+| CMB-S4 | ~2028 | Reconcile the code's r≈0.0315 output with a verified tensor likelihood and pivot before interpreting the nominal BICEP/Keck XIII comparator |
 | nEDM@SNS | ~2028 | d_n ≈ 7.8 × 10⁻²⁷ e·cm at m_Σ = 650 GeV (6D baryogenesis, 🔵 adjacent) |
 | Hyper-K | 2027–2035 | Proton decay NOT expected at current reach; m_G_KK ≥ 5 TeV |
 | LiteBIRD | ~2032 | **PRIMARY FALSIFIER**: β ∈ {≈0.273°, ≈0.331°} |
