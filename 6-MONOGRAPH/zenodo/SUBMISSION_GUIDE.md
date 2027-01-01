@@ -72,6 +72,12 @@ Do not publish if these disagree on version/status framing.
 - State the open action-to-evolution and relaxation-law obligations explicitly.
 - Treat repository test receipts as their recorded scopes, not a whole-repo
   clearance; distinguish historical receipts from fresh runs.
+- Preserve the preregistered LiteBIRD primary prediction and rejection rule:
+  the branches are \(\beta\approx0.331^\circ\) and \(\beta\approx0.273^\circ\);
+  at \(\geq3\sigma\), a result outside \([0.22^\circ,0.38^\circ]\) or inside
+  \([0.29^\circ,0.31^\circ]\) falsifies the braided-winding mechanism. The
+  secondary radion route is a derivation-path conflict, not an exception or
+  amendment to the primary rule.
 - Describe LiteBIRD as a future falsification test, not as confirmation.
 - Avoid closure, score, or proof-count language that exceeds the cited evidence.
 

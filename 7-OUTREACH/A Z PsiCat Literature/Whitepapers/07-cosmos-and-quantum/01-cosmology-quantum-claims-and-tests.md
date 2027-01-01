@@ -276,7 +276,12 @@ Current repository text lists a launch around 2032 and a target
 precision, not confirmation.
 
 As of this paper’s date, LiteBIRD must not be presented as already measuring
-or confirming the UM value. It is an external-wait lane.
+or confirming the UM value. It is an external-wait lane. The controlling
+primary rejection rule is unchanged: a LiteBIRD measurement at
+\(\geq3\sigma\) outside \([0.22^\circ,0.38^\circ]\) or inside
+\([0.29^\circ,0.31^\circ]\) falsifies the braided-winding mechanism. The
+secondary radion route is a derivation-path conflict, not an exception or
+amendment to that rule.
 
 The current counterclaim or countermeasure is simple:
 

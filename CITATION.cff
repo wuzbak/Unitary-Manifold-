@@ -29,8 +29,14 @@ abstract: >
   The repository lists 208 registered core pillars and 1,138 tracked slots;
   registry labels, test receipts, and Lean declaration counts do not establish
   physical closure. External empirical confirmation remains a separate,
-  unresolved question. Current qualifications and open issues are recorded in
-  STATUS.md, docs/TRUTH_LAYER.md, FALLIBILITY.md, and proof/TIER_1_FORMAL.md.
+  unresolved question. The LiteBIRD preregistration gives primary branches
+  \(\beta\approx0.331^\circ\) and \(\beta\approx0.273^\circ\); at \(\geq3\sigma\),
+  a result outside \([0.22^\circ,0.38^\circ]\) or inside
+  \([0.29^\circ,0.31^\circ]\) falsifies the braided-winding mechanism.
+  Secondary radion values do not amend that primary rule; LiteBIRD is a future
+  falsification test, not confirmation. Current qualifications and open issues
+  are recorded in STATUS.md, docs/TRUTH_LAYER.md, FALLIBILITY.md, and
+  proof/TIER_1_FORMAL.md.
   The associated release candidate also includes a 22-paper PsiCat Whitepaper
   collection with paper-level editorial statuses; none is claimed to be
   externally peer-reviewed.
