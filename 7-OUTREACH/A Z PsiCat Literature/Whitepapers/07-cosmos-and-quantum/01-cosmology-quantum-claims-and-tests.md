@@ -276,7 +276,12 @@ Current repository text lists a launch around 2032 and a target
 precision, not confirmation.
 
 As of this paper’s date, LiteBIRD must not be presented as already measuring
-or confirming the UM value. It is an external-wait lane.
+or confirming the UM value. It is an external-wait lane. The controlling
+primary rejection rule is unchanged: a LiteBIRD measurement at
+\(\geq3\sigma\) outside \([0.22^\circ,0.38^\circ]\) or inside
+\([0.29^\circ,0.31^\circ]\) falsifies the braided-winding mechanism. The
+secondary radion route is a derivation-path conflict, not an exception or
+amendment to that rule.
 
 The current counterclaim or countermeasure is simple:
 
@@ -286,7 +291,9 @@ The current counterclaim or countermeasure is simple:
 - A value outside the admissible window or inside the forbidden gap at the
   preregistered significance would falsify the braided-winding mechanism.
 - A value near a model-dependent variant would remain ambiguous and require
-  higher-precision follow-up.
+  higher-precision follow-up. This ambiguity concerns the separate derivation
+  path and measurement precision; it does not suspend or amend the primary
+  preregistered falsification rule.
 
 ### 3.3 GW birefringence
 
@@ -435,11 +442,14 @@ The repository’s primary cosmic-birefringence rule is:
 - \(\beta<0.22^\circ\) or \(\beta>0.38^\circ\) at \(\ge3\sigma\) falsifies the
   braided-winding mechanism.
 - \(\beta\in[0.29^\circ,0.31^\circ]\) at \(\ge3\sigma\) falsifies the
-  canonical inter-sector gap prediction.
+  braided-winding mechanism under the preregistered rule: neither canonical
+  sector is viable in that gap.
 - Central agreement with \(0.273^\circ\) or \(0.331^\circ\) can select a
   canonical sector under a sufficiently precise measurement.
 
-This is future evidence, not current evidence.
+This is the primary, pre-registered future falsifier, not current evidence.
+The separate \(0.290^\circ\) GW-radion variant is a derivation-path conflict;
+it is not an exception to, or amendment of, the registered rule.
 
 ### 7.2 CMB and GW falsifiers
 

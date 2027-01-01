@@ -2,13 +2,12 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it using the metadata in this file."
 type: article
 title: "The Unitary Manifold: A 5D Gauge Geometry of Emergent Irreversibility"
-version: "v34.0"
-date-released: "2026-09-02"
+version: "v38.9"
 doi: "10.5281/zenodo.19584531"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.19584531"
-    description: "Zenodo DOI for the Unitary Manifold (v34.0, 208 hardgated core pillars + 992 total pillar slots + Ω₀ Holon Zero + sub-pillars; next slot 993; 62,525 passed · 48 skipped · 12 deselected · 0 failed; Lean4 3,912 theorems. Framework internally self-consistent; external empirical confirmation pending. Sprint BL maps the surviving flavor-family residuals into one UV flavor/moduli boundary without inflating closure claims. Primary falsifier: LiteBIRD β ∈ {0.273°, 0.331°} (~2032).)"
+    description: "Concept DOI for the Unitary Manifold. Current repository status: v38.9 (2026-11-11), with 208 registered core pillars, 1,138 total tracked slots, and next slot 1,139. Registry labels and theorem counts are not physical-closure certificates. Pillar 1138 derives a linearized fixed-background zero-mode radion–gauge coordinate-time sector; the general action-to-evolution and relaxation-law obligations remain open. See STATUS.md and docs/TRUTH_LAYER.md for current scope and qualified test receipts."
 authors:
   - family-names: "Walker-Pearson"
     given-names: "ThomasCory"
@@ -16,29 +15,31 @@ authors:
 notes: >
   Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
   Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI).
-  AI contributions are acknowledged here and in every source-file SPDX header and
-  arxiv author block, but do not constitute co-authorship under academic norms.
-  The legal copyright is retained solely by ThomasCory Walker-Pearson.
+  The repository distinguishes this contribution from scientific authorship;
+  source-file SPDX headers state the applicable copyright attribution.
 abstract: >
-  We present the Unitary Manifold (UM), a five-dimensional Kaluza-Klein
-  framework in which thermodynamic irreversibility, information flow, and
-  quantum transition asymmetry are unified as projections of a single
-  higher-dimensional geometry. Dimensional reduction of the 5D
-  Einstein-Hilbert action yields a 4D effective action whose field equations —
-  the Walker-Pearson equations — show that the Second Law of Thermodynamics is
-  a geometric identity rather than a statistical postulate. As of v34.0
-  (2026-09-02), the hardgated core comprises 208 pillars and the repository
-  tracks 992 total pillar slots, with next slot 993. Full regression stands at
-  62,525 passed · 48 skipped · 12 deselected · 0 failed, and the Lean4 corpus
-  stands at 3,912 theorems. Sprint BL consolidates the surviving flavor-family
-  residuals into one explicit UV flavor/moduli boundary and wires PDG/FLAG α_s
-  releases into the UV rerun path without inflating closure claims. The framework is internally self-consistent at the
-  repository level; external empirical confirmation remains pending. Adjacent
-  research tracks (Pillars 218–232+) extend the geometric machinery to quantum
-  computing, energy systems, biomedical applications, and AI/robotics as honest
-  quantitative explorations, not hardgated physics claims. The primary falsifier
-  is the LiteBIRD CMB polarisation birefringence measurement β ∈ {0.273°,
-  0.331°} (~2032).
+  The Unitary Manifold (UM) is a proposed five-dimensional Kaluza-Klein
+  framework. This repository records mathematical derivations, symbolic and
+  numerical checks, software, empirical inputs, exploratory applications, and
+  unresolved obligations; these evidence classes have different and bounded
+  scopes. Current repository status v38.9 (2026-11-11) includes a restricted
+  linearized zero-mode radion-gauge coordinate-time result and a separate
+  restricted planar radion evolution result. Neither closes the general
+  action-to-evolution obligation or derives the declared relaxation-time law.
+  The repository lists 208 registered core pillars and 1,138 tracked slots;
+  registry labels, test receipts, and Lean declaration counts do not establish
+  physical closure. External empirical confirmation remains a separate,
+  unresolved question. The LiteBIRD preregistration gives primary branches
+  \(\beta\approx0.331^\circ\) and \(\beta\approx0.273^\circ\); at \(\geq3\sigma\),
+  a result outside \([0.22^\circ,0.38^\circ]\) or inside
+  \([0.29^\circ,0.31^\circ]\) falsifies the braided-winding mechanism.
+  Secondary radion values do not amend that primary rule; LiteBIRD is a future
+  falsification test, not confirmation. Current qualifications and open issues
+  are recorded in STATUS.md, docs/TRUTH_LAYER.md, FALLIBILITY.md, and
+  proof/TIER_1_FORMAL.md.
+  The associated release candidate also includes a 22-paper PsiCat Whitepaper
+  collection with paper-level editorial statuses; none is claimed to be
+  externally peer-reviewed.
 keywords:
   - Kaluza-Klein theory
   - 5D gravity
