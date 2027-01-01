@@ -59,6 +59,14 @@ source stats; live requests rediscover paths and refresh changed source records.
 This startup optimization does not skip preparation, precompute gate verdicts,
 relax the browser's readiness deadline, or certify Windows startup.
 
+The `/api/psicat/tori-transformer` endpoint exposes Product 43's geometry
+sample and optional synthetic training demo. Geometry accepts an even
+`head_dim` up to 1024 and computes only the returned bias sample (at most
+8-by-8).
+The demo limits sequence length to 64 and vocabulary to 256, and caps steps
+at 500. Invalid sizes return an error; demo output is not evidence of
+real-corpus model quality.
+
 ## How PsiCat differs from the main Oracle
 
 - The Oracle is the capstone synthesis engine for arbitrary human systems.
@@ -205,6 +213,65 @@ documented in `4-IMPLICATIONS/brain/MALECNS_CONNECTOME_BRIDGE.md`.
 - `GET /api/psicat/webspace-index` (tool `getMerlinWebspaceIndex`) reads the complete machine index rebuilt from the steward's PDF export, proves the copy exact by recomputing the published tree hash over 1,454 file digests, and reports SBOM flag integrity, backend auth/scope posture, schedule load and the 12/37 clock comparison.
 - `GET /api/psicat/webspace-remediation` (tool `getMerlinWebspaceRemediation`) records steward-reported fixes as claims and verifies them only against a machine index generated after the report; it also ranks the 41 service-role functions with no detected login check into a reading order and lists the preconditions for widening PsiCat's webspace privileges.
 - `GET /api/psicat/publication-audit` (tool `getMerlinPublicationAudit`) audits PsiCat's own PDF exports (Publications, Comic Shop, Knowledge Library) against the index's article list and the repository's live registry, and reports compiler faults in the PDFs. Its `corrections` list gives each flagged sentence with replacement wording built from the live registry at call time.
+- Tool `inspectMerlinBraidReading` accepts a caller-supplied `pentad-rules/2`
+  reading and flags missing roles, absent identifiable grounding, refusals and quarantine,
+  degraded or unrecorded runs, incomplete verdicts and falsifiable objections,
+  including objections merely asserted to be met. An assertion that a run was
+  recorded is not verification of its history. It is an advisory, read-only intake check: it does not
+  execute the five strands, verify sources or receipt history, authenticate
+  the caller's data, or authorize publication. Its input is omitted from the
+  tool replay artifact. The existing PhiCat retrieval ranker below is a
+  different mechanism, not the webspace's five-role adjudication protocol.
+  The dated public source export reports commit
+  `97dafbb338600984f9c92e927abf31f6c0180244`; its browser reducer
+  `src/lib/braid/pentadLocal.js` has SHA-256
+  `b3dcb29973530f00f609ae21f8a428926443f82b2300d191f1849afff7fe028a`.
+  A direct browser GET of the live origin on 2027-01-01 returned HTTP 200 and
+  50,778,059 bytes with the same digest, confirming that the origin served
+  these exact snapshot bytes at that time. Its metadata still declares the
+  2026-12-28 generation and commit above; this does not establish that those
+  files produced the currently served application bundle. In that snapshot a
+  missing safety strand lowers completeness and confidence but does not
+  necessarily lower the reported claim status, and an objection's supplied
+  `met` flag is accepted by the reducer. Intake conservatively flags both
+  cases rather than claiming the external implementation is fixed.
+- `ox_navigator.engine.merlin_webspace_skills` compares exported
+  `base44/agent-skills/*.md` bytes and their declared
+  hashes with `src/lib/skills/bodies.json`. In the public export generated
+  2026-12-28 at declared commit `97dafbb338600984f9c92e927abf31f6c0180244`,
+  all 22 exported skill bodies matched their mirror; source hashes and
+  mirror path/hash/size/count metadata also matched. The export retrieved
+  2027-01-01 had SHA-256
+  `12aae92b1a2c53b6819327e9e424148358659372364c2efafbe9606651c5e488`.
+  This is snapshot
+  consistency, not independent origin authentication, live-bundle parity,
+  or evidence that any agent followed the skills. The checker reads text as
+  data; it neither runs nor adopts those instructions. The same export's
+  `src/lib/skills/emulators.js` contains six separately written portable
+  prompt packs; it describes them as prompts rather than live models. Their
+  equivalence to current agent configurations was not established by this
+  mirror check.
+
+  ```bash
+  PYTHONPATH=12-AZ-IP/20-psicat-navigator python -m ox_navigator.engine.merlin_webspace_skills /path/to/machine-source.json
+  ```
+
+- `ox_navigator.engine.merlin_webspace_source_search` searches a local
+  machine-source export for a single-line substring and reports bounded file
+  and line references, per-result digest checks and coverage. It prints no
+  source excerpts, executes no source and makes no live-deployment claim.
+  The 2026-12-28 export supplied text for 4,394 of its 4,919 entries; eight
+  text entries were marked redacted. A miss cannot establish absence from
+  omitted or redacted content. The `searchMerlinWebspaceSnapshot` Navigator
+  tool is disabled unless an operator sets `PSICAT_WEBSPACE_SOURCE_EXPORT`
+  to a local export; callers cannot select a path. Configure it only with
+  material whose file paths may be returned to tool callers. Queries are
+  excluded from replay artifacts. This opt-in search does not automatically
+  place results into prompts or change any agent's instructions.
+
+  ```bash
+  PYTHONPATH=12-AZ-IP/20-psicat-navigator python -m ox_navigator.engine.merlin_webspace_source_search /path/to/machine-source.json input_quarantined
+  ```
 - A newer webspace machine index is taken in with `python -m ox_navigator.engine.merlin_webspace_remediation <file> [--store]` (JSON, gzipped JSON or PDF export). It verifies the tree hash, reports what changed against the stored index and re-checks every register entry. `--store` refuses an unverified index and never overwrites a different one.
 - `GET /api/psicat/toroidal-awareness` (read-only session trajectory and orientation), `GET /api/psicat/retrieval-eval` (labelled Jaccard vs BM25 vs RRF evaluation, plus opt-in `include_embedder` vs the local hashed n-gram embedder and opt-in `include_phicat` vs the PhiCat Protocol), `GET /api/psicat/semantic-embedder` (tool `getMerlinSemanticEmbedder`; local offline hashed-n-gram dense projector ranked against BM25-authoritative pillar retrieval — design and claims ledger: `PSICAT_SEMANTIC_EMBEDDER.md`), `GET /api/psicat/unitary-lab` (L1 Clarke-subgradient fitting on U(n) with Cayley retraction, compared with Procrustes), and `GET /api/psicat/phase-isa` (phase-index golden vectors; spec in `PSICAT_TOROIDAL_ISA_SPEC.md`) extend the 🔵 adjacent-track toroidal lane. Opt-in flags `MERLIN_TOROIDAL_CREASE_FUSION`, `MERLIN_BM25_PILLAR_RANKING`, `MERLIN_SEMANTIC_EMBEDDER_RANKING`, `MERLIN_PHICAT_PROTOCOL`, and `MERLIN_RRF_FUSION_RANKING` are OFF by default; `merlin_flag_ab.run_flag_ab()` measures them across all benchmark stages.
 - `GET /api/psicat/grid-world` (tool `getMerlinGridWorld`) runs a bounded, deterministic text/grid event-simulation episode — no pixels, no video, no GPU: agents step on a bounded grid whose x-axis wraps toroidally and whose y-axis folds elastically, the same two boundary rules (`wrap`, `orbifold_fold`) already used on the Z₇₄ navigation lattice, generalised to an arbitrary grid size. Every step is reproducible from an integer `seed`; the response is an ASCII render plus a structured event log (`wrap`, `crease_impact`, `collision`). Design and honesty ledger: `PSICAT_GRID_WORLD.md`.

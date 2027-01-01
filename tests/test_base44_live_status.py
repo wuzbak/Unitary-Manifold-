@@ -211,6 +211,18 @@ def test_live_status_does_not_publish_unsupported_detector_or_mass_claims(live_s
     assert "not an operative physical falsifier" in predictions["EXP-7"]["kill_condition_scope"]
 
 
+def test_tensor_status_does_not_promote_unverified_act_comparison(live_status_module):
+    data = live_status_module.build_live_status()
+    tensor = next(row for row in data["predictions"] if row["id"] == "EXP-4")
+    assert tensor["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert "unrelated" in tensor["verdict"]
+    assert "Historical" in tensor["kill_condition_scope"]
+
+    invalid = deepcopy(data)
+    next(row for row in invalid["predictions"] if row["id"] == "EXP-4")["status"] = "HIGH_TENSION"
+    assert any("EXP-4" in error for error in live_status_module.validate(invalid))
+
+
 @pytest.mark.parametrize("experiment", ["EXP-5", "EXP-7"])
 def test_validation_rejects_fabricated_detector_pass(live_status_module, experiment):
     data = deepcopy(live_status_module.build_live_status())

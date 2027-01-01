@@ -232,6 +232,20 @@ entry; its previous seal is retained in `IP_REGISTRY.json` reseal history.
 
 ---
 
+### Navigator Tori API refresh — 2027-01-01
+
+These manifest-listed assets add bounded Tori requests, explicit tool errors,
+and evidence-bounded webspace snapshot tools. The earlier Product 43
+fingerprints above remain historical; these files are not entries in
+`IP_REGISTRY.json`.
+
+| Asset | SHA-256 | Size |
+|-------|---------|-----:|
+| `12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_tools.py` | `69f750d2813c62b3ef4302eaf8538094d089c37595c6cec1af9c0e4240481f3d` | 163099 |
+| `12-AZ-IP/20-psicat-navigator/ox_navigator/app/server.py` | `d4d7d65583e1bf9b89b0e20db84ceefcd11095178c7a2c50d40dcbd3435d1fad` | 124070 |
+
+---
+
 ### AZ-KERNEL manifest reseal — 2026-11-02
 
 The AZ-KERNEL manifest fingerprint was refreshed after the kernel-owned heap

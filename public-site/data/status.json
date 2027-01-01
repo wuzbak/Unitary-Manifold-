@@ -28,7 +28,7 @@
     },
     {
       "name": "Tensor-to-scalar ratio r",
-      "status": "HIGH_TENSION"
+      "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED"
     }
   ],
   "epistemic_status": "foundation reassessment: historical test and theorem counts do not establish physical derivations; photon origin, flavor uniqueness, independent CMB normalization and UV predictivity remain open; external empirical confirmation pending",
@@ -39,7 +39,9 @@
     "r": {
       "um": 0.0315,
       "bound": 0.036,
-      "status": "HIGH_TENSION"
+      "bound_source": "BICEP/Keck XIII r_0.05, 95% CL; arXiv:2110.00483",
+      "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+      "scope": "Implementation output; model derivation and pivot/likelihood compatibility unaudited"
     },
     "w_a": {
       "um": 0.0,
