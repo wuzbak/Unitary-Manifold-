@@ -124,6 +124,14 @@ def test_partial_bundle_keeps_default_channels():
     assert result["results"]["pmns"]["experiment"] == "NuFIT/PDG"
     assert result["results"]["lisa"]["experiment"] == "LISA forecast"
 
+def test_cmbs4_tensor_result_does_not_authorize_claim_updates():
+    result = route_finish_line_observation_bundle({
+        "cmbs4": {"ns_obs": 0.95, "ns_sigma": 0.0005, "r_obs": 0.005, "r_sigma": 0.001},
+    })
+    assert result["results"]["cmbs4"]["route"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert result["cmbs4_claim_update_authorized"] is False
+    assert "do not change claim status automatically" in result["results"]["cmbs4"]["action"]
+
 
 def test_five_job_execution_packet_shape():
     packet = five_job_execution_packet()

@@ -16,7 +16,7 @@ from src.core.pillar1013_tend_status_coherence_certificate import (
 def test_identity_constants():
     assert PILLAR_NUMBER == 1013
     assert PILLAR_GATE == "TEN_D_STATUS_COHERENCE_CERTIFICATE"
-    assert PILLAR_STATUS == "TEN_D_STATUS_COHERENCE_CERTIFICATE_COMPLETE"
+    assert PILLAR_STATUS == "TEN_D_STATUS_COHERENCE_NOT_ESTABLISHED"
 
 
 def test_surface_registry_complete():
@@ -36,11 +36,11 @@ def test_surface_registry_complete():
     assert "ALPHA_S_TYPE_B_FLOOR" in REQUIRED_OPEN_LABELS
 
 
-def test_status_coherence_certificate_passes():
+def test_status_coherence_does_not_promote_unassessed_dependency():
     report = status_coherence_certificate()
     assert report["surface_audit"]["all_exist"] is True
     assert report["surface_audit"]["open_labels_pass"] is True
     assert report["surface_audit"]["sprint_markers_pass"] is True
     assert report["dependency_chain"]["pillar1011"]["valid"] is True
-    assert report["dependency_chain"]["pillar1012"]["valid"] is True
-    assert report["valid"] is True
+    assert report["dependency_chain"]["pillar1012"]["valid"] is None
+    assert report["valid"] is False

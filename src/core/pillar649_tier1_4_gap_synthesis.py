@@ -13,7 +13,7 @@ Summary of advances (Pillars 631–647)
 ---------------------------------------
 Tier 1 — Falsification-Risk Tensions:
   P631: DESI DR3 rolling-radion response protocol pre-registered
-  P632: ACT r-tension irreducibility certified; CMB-S4/SO readiness complete
+  P632: Historical tensor scenarios; observational comparison unverified
 
 Tier 2 — Honest Derivation Gaps:
   P634: Jarlskog Layer 2 FN mechanism scoped (OPEN → MECHANISM_SCOPED)
@@ -154,7 +154,7 @@ def tier1_summary() -> Dict[str, Any]:
             {
                 "pillar": 632,
                 "status": P632_STATUS,
-                "advance": f"ACT r-tension irreducible certified; r_NLO={R_NLO:.5f}; CMB-S4 readiness complete",
+                "advance": f"Historical r_NLO={R_NLO:.5f} scenario only; no irreducibility certificate or verified observational comparison",
             },
         ],
         "toe_delta": 0.0,

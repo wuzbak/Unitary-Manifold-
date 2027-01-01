@@ -264,14 +264,21 @@ class TestTensorRatio6D7D:
         """r_corrected ≈ r_NLO within machine epsilon (no effective change)."""
         assert abs(result["r_corrected"] - result["r_nlo_prior"]) < 1e-25
 
-    def test_label_is_irreducible(self, result):
-        assert result["label"] == "TENSOR_RATIO_6D_CONFIRMED_IRREDUCIBLE"
+    def test_label_is_conditional_scenario(self, result):
+        assert result["label"] == "TENSOR_SCENARIO_ONLY"
 
     def test_final_status_in_allowed(self, result):
         assert result["final_status"] in ALLOWED_FINAL_STATUSES
 
-    def test_act_dr6_bound_recorded(self, result):
-        assert result["act_dr6_bound"] == pytest.approx(0.016, rel=1e-6)
+    def test_act_dr6_bound_not_claimed(self, result):
+        assert result["act_dr6_bound"] is None
+        assert result["act_tension_sigma_approx"] is None
+        assert "omits" in result["honest_note"]
+
+    @pytest.mark.parametrize("r_nlo", [float("nan"), float("inf"), -0.01, True])
+    def test_invalid_scenario_values_rejected(self, r_nlo):
+        with pytest.raises(ValueError):
+            tensor_ratio_6d_7d_modification(r_nlo)
 
     def test_has_requires_for_closure(self, result):
         assert "requires_for_closure" in result

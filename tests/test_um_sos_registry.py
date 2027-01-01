@@ -8,6 +8,22 @@ def test_registry_contains_expected_pillars():
     assert payload["entry_count"] == len(payload["entries"])
 
 
+def test_pillar442_hash_is_not_presented_as_preregistration():
+    entry = next(entry for entry in export_registry()["entries"] if entry["pillar"] == 442)
+    assert entry["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert entry["hash"] is None
+    assert len(entry["historical_payload_hash"]) == 64
+    assert entry["hash_scope"] == "HISTORICAL_LOCAL_PAYLOAD_ONLY"
+    assert entry["tripwire"] is None
+
+
+def test_pillar469_does_not_claim_preregistration():
+    entry = next(entry for entry in export_registry()["entries"] if entry["pillar"] == 469)
+    assert entry["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert entry["hash"] is None
+    assert entry["tripwire"] is None
+
+
 def test_registry_has_admissions():
     payload = export_registry()
     assert payload["admissions"]

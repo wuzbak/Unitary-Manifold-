@@ -23,10 +23,19 @@ ADMISSIONS = admissions_status_table()
 LIMITS = architecture_limits_table()
 PREDICTIONS = predictions_table()
 
+def test_historical_rows_do_not_promote_tensor_comparisons():
+    assert all(row['scope'] == 'HISTORICAL_UNAUDITED_LABEL'
+               for row in ADMISSIONS + LIMITS + PREDICTIONS)
+    tensor = next(row for row in PREDICTIONS if row['symbol'] == 'r')
+    assert tensor['status'] == 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
+    assert 'unsupported' in tensor['current_data']
+    so = next(row for row in falsification_protocol()['secondary_falsifiers'] if row['name'] == 'SO DR1 r')
+    assert so['threshold'] is None
+
 
 class TestConstants:
     def test_status(self):
-        assert PILLAR_STATUS == 'EXTERNAL_VERIFICATION_COMPLETE_V136'
+        assert PILLAR_STATUS == 'HISTORICAL_VERIFICATION_INVENTORY_V136'
 
     def test_version(self):
         assert VERSION == 'v13.6'
@@ -79,7 +88,7 @@ class TestSprintPillars:
 
     def test_p433_status(self):
         p433 = next(p for p in SPRINT_PILLARS if p['pillar'] == 433)
-        assert p433['status'] == 'EXTERNAL_VERIFICATION_COMPLETE_V136'
+        assert p433['status'] == 'HISTORICAL_VERIFICATION_INVENTORY_V136'
 
 
 class TestAdmissionsStatusTable:
@@ -178,7 +187,7 @@ class TestPredictionsTable:
 
     def test_two_high_tension(self):
         n_tension = sum(1 for p in PREDICTIONS if p['status'] == 'HIGH_TENSION')
-        assert n_tension == 2
+        assert n_tension == 1
 
     def test_ns_confirmed(self):
         ns = next(p for p in PREDICTIONS if p['symbol'] == 'nₛ')
@@ -186,7 +195,7 @@ class TestPredictionsTable:
 
     def test_r_high_tension(self):
         r = next(p for p in PREDICTIONS if p['symbol'] == 'r')
-        assert r['status'] == 'HIGH_TENSION'
+        assert r['status'] == 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
 
     def test_dark_energy_updated_in_v136(self):
         de = next(p for p in PREDICTIONS if 'w₀' in p['symbol'])
@@ -258,7 +267,8 @@ class TestVerifyUnitaryManifold:
         self.result = verify_unitary_manifold()
 
     def test_status(self):
-        assert self.result['status'] == 'EXTERNAL_VERIFICATION_COMPLETE_V136'
+        assert self.result['status'] == 'HISTORICAL_VERIFICATION_INVENTORY_V136'
+        assert self.result['scope'] == 'HISTORICAL_UNAUDITED_LABELS_NOT_EXTERNAL_VERIFICATION'
 
     def test_version(self):
         assert self.result['version'] == 'v13.6'
@@ -279,10 +289,11 @@ class TestVerifyUnitaryManifold:
         assert self.result['predictions']['confirmed'] == 4
 
     def test_two_high_tension(self):
-        assert self.result['predictions']['high_tension'] == 2
+        assert self.result['predictions']['high_tension'] == 1
 
     def test_framework_health_pass(self):
-        assert self.result['health']['framework_health'] == 'PASS'
+        assert self.result['health']['framework_health'] == 'NOT_ASSESSED'
+        assert self.result['health']['admissions_all_closed'] is None
 
     def test_sprint_present(self):
         assert 'sprint' in self.result
@@ -300,7 +311,7 @@ class TestExternalVerificationReport:
         assert 'v13.6' in self.report
 
     def test_mentions_status(self):
-        assert 'EXTERNAL_VERIFICATION_COMPLETE_V136' in self.report
+        assert 'HISTORICAL_VERIFICATION_INVENTORY_V136' in self.report
 
     def test_mentions_sprint_pillars(self):
         for num in [428, 429, 430, 431, 432, 433]:

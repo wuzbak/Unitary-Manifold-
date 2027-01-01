@@ -230,7 +230,7 @@ def observation_finish_line_status() -> Dict[str, object]:
         "cmbs4_current_route": cmbs4["current_status"]["route"],
         "litebird_gap_ready": True,
         "same_day_sync_required": True,
-        "command_layer_ready": True,
+        "command_layer_ready": False,
     }
 
 
@@ -323,6 +323,12 @@ def finish_line_unresolved_risk_ledger() -> List[Dict[str, object]]:
             "risk": "DESI DR3/Y5 can still falsify frozen-radion w_a = 0",
             "severity": "medium",
             "status_impact": "future_falsification_risk",
+        },
+        {
+            "lane": "Lane C",
+            "risk": "CMB-S4 tensor comparison lacks a matched pivot and likelihood",
+            "severity": "high",
+            "status_impact": "blocks_observational_verdict",
         },
         {
             "lane": "Lane D",

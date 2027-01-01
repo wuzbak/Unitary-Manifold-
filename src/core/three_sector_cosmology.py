@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
-"""Three-sector cosmology impact audit for certified architecture limits.
+"""Three-sector cosmology impact audit for model outputs and scenario targets.
 
-This module compares baseline UM architecture-limit anchors with a three-sector
-UV/bulk/IR modifier model. It answers only one question:
-does the three-sector architecture reduce AL-1..AL-4 in a measurable way?
+This module compares declared UM baseline outputs with a three-sector UV/bulk/IR
+modifier model. Its tensor-r criterion is a scenario target, not an observational
+bound or a certificate of physical closure.
 
-The baseline values are taken from canonical hardgate modules and certificates.
+The baselines are implementation values; their scientific interpretation is
+tracked separately from this arithmetic.
 """
 
 from __future__ import annotations
@@ -19,13 +20,17 @@ from src.core.b_mu_dynamical_dark_energy import (
     evaluate_gamma_models_for_wa,
 )
 from src.core.de_equation_of_state_desi import um_dark_energy_eos
-from src.core.pillar396_act_r_tension_architecture_limit import R_ACT_UPPER, R_BRAIDED
+from src.core.pillar396_act_r_tension_architecture_limit import (
+    R_BRAIDED,
+    R_SCENARIO_TARGET,
+)
 from src.core.z2_odd_power_suppression import al1_al2_delta_report
 
-# Baseline architecture limits (current certified lane)
+# Declared outputs and conditional criteria
 AL1_BASELINE_CMB_SUPPRESSION: float = 5.3  # central ×4–7 suppression
 AL2_BASELINE_R: float = float(R_BRAIDED)   # ≈ 0.0315
-AL2_TARGET_R_MAX: float = float(R_ACT_UPPER)  # 0.016
+AL2_SCENARIO_R_TARGET: float = float(R_SCENARIO_TARGET)
+AL2_TARGET_R_MAX: float = AL2_SCENARIO_R_TARGET  # Legacy API alias
 AL3_BASELINE_WA: float = 0.0
 AL3_TARGET_WA_DR2: float = float(DESI_TARGET_WA)
 AL4_BASELINE_LAMBDA_LOG10_GAP: float = 55.0
@@ -86,7 +91,7 @@ def architecture_limit_delta_report() -> Dict[str, object]:
 
     # Keep core architecture verdict tied to this module's three-sector predictions.
     resolved_al1 = pred["as_suppression_factor"] <= 1.5
-    resolved_al2 = pred["r_prediction"] <= AL2_TARGET_R_MAX
+    resolved_al2 = pred["r_prediction"] <= AL2_SCENARIO_R_TARGET
     resolved_al3 = abs(AL3_TARGET_WA_DR2 - pred["wa_prediction"]) < WA_FIT_TOLERANCE
     resolved_al4 = pred["lambda_log10_gap"] <= 1.0
 
@@ -105,7 +110,7 @@ def architecture_limit_delta_report() -> Dict[str, object]:
     al4_three_sector_pct = 100.0 * delta_al4 / AL4_BASELINE_LAMBDA_LOG10_GAP
     z2_route_flags = {
         "AL1": z2["al1_check"]["within_1pct"],
-        "AL2": z2["al2_check"]["approaches_bound"],
+        "AL2": z2["al2_check"]["scenario_near_target"],
         "AL3": False,
         "AL4": False,
     }
@@ -137,6 +142,9 @@ def architecture_limit_delta_report() -> Dict[str, object]:
             "AL3_wa": AL3_BASELINE_WA,
             "AL4_lambda_log10_gap": AL4_BASELINE_LAMBDA_LOG10_GAP,
         },
+        "status_scope": "MODEL_SCENARIO_ONLY_NOT_EMPIRICAL_CLOSURE",
+        "AL2_target_provenance": "SCENARIO_ASSUMPTION_NOT_OBSERVATIONAL_BOUND",
+        "AL2_scenario_target": AL2_SCENARIO_R_TARGET,
         "three_sector": pred,
         "z2_odd": z2,
         "gamma_dynamic": gamma,
@@ -184,7 +192,9 @@ def architecture_limit_delta_report() -> Dict[str, object]:
                 "separate_route_assessment": (
                     f"Z₂-odd: r × 25/49 = {z2['r_correction']['r_corrected']:.6f}"
                 ),
-                "target": "r < 0.016",
+                "target": (
+                    "r < 0.016 (scenario target; not a verified ACT bound)"
+                ),
             },
             {
                 "AL": "AL-3",
@@ -201,7 +211,8 @@ def architecture_limit_delta_report() -> Dict[str, object]:
         ],
         "status": status,
         "epistemic_note": (
-            "Core three-sector weighting still leaves AL-1..AL-4 open. A separate fitted "
-            "Z₂-odd route shows partial reductions and is reported independently."
+            "Core three-sector weighting still leaves AL-1..AL-4 open. AL-2 uses "
+            "an assumed target rather than a verified observational bound. A separate "
+            "fitted Z₂-odd route shows partial reductions and is reported independently."
         ),
     }

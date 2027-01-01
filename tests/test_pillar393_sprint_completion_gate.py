@@ -167,16 +167,14 @@ class TestGate5Regression:
 
 class TestGate6DecisionProtocols:
 
-    def test_gate_6_passes(self):
+    def test_gate_6_blocks_unverified_so(self):
         result = check_gate_6_decision_protocols()
         assert result.gate_number == 6
-        assert result.verdict == GateVerdict.PASS, (
-            f"Gate 6 FAILED: {result.blocking_items}"
-        )
+        assert result.verdict == GateVerdict.FAIL
 
-    def test_gate_6_no_blocking_items(self):
+    def test_gate_6_identifies_so_blocker(self):
         result = check_gate_6_decision_protocols()
-        assert len(result.blocking_items) == 0, result.blocking_items
+        assert any("SO_DR1" in item for item in result.blocking_items)
 
     def test_gate_6_details_mention_drill(self):
         result = check_gate_6_decision_protocols()
@@ -202,15 +200,17 @@ class TestSprintCompletionGate:
             failures=failures,
         )
 
-    def test_all_gates_pass_with_zero_failures(self):
+    def test_zero_regression_failures_do_not_clear_unready_so(self):
         report = self._run(failures=0)
         # Gate 4 may fail if noise fraction > 20%; use a generous check
-        gates_1_2_3_5_6 = [
+        gates_1_2_3_5 = [
             g for g in report.gate_results
-            if g.gate_number in (1, 2, 3, 5, 6)
+            if g.gate_number in (1, 2, 3, 5)
         ]
-        for gate in gates_1_2_3_5_6:
+        for gate in gates_1_2_3_5:
             assert gate.is_pass, f"Gate {gate.gate_number} ({gate.gate_name}) FAILED: {gate.details}"
+        gate_6 = next(g for g in report.gate_results if g.gate_number == 6)
+        assert gate_6.verdict == GateVerdict.FAIL
 
     def test_gate_5_fails_with_failures(self):
         report = self._run(failures=3)

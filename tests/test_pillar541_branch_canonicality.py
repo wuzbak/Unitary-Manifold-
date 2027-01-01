@@ -98,18 +98,8 @@ class TestConstants:
         """Shadow r < BICEP/Keck limit of 0.036."""
         assert R_SHADOW < 0.036
 
-    def test_shadow_r_near_act_dr6(self):
-        """Shadow r = 0.0175 > ACT DR6 limit 0.016 — BOTH sectors in tension with ACT."""
-        assert R_SHADOW > 0.016  # shadow sector also above ACT DR6 limit
-
-    def test_canonical_r_exceeds_act_dr6(self):
-        """Canonical r > ACT DR6 limit — genuine tension."""
-        assert R_CANONICAL > 0.016
-
     def test_pillar_status_label(self):
-        """Status label contains NON_CANONICAL_BRANCH_CERTIFIED."""
-        assert "NON_CANONICAL_BRANCH_CERTIFIED" in PILLAR_STATUS
-        assert "SHADOW_SECTOR_CLASSIFIED" in PILLAR_STATUS
+        assert PILLAR_STATUS == "BRANCH_SCENARIOS_NOT_CERTIFIED"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -125,7 +115,18 @@ class TestZ2OddBoundaryPhase:
     def test_shadow_does_not_satisfy_z2_odd(self):
         """(5,6) pair must NOT satisfy Z₂-odd CS boundary condition."""
         result = z2_odd_boundary_phase(5, 6)
-        assert result["is_z2_odd"] is False
+        assert result["is_z2_odd"] is None
+
+    def test_eta_assumption_not_extrapolated_to_other_primary_winding(self):
+        with pytest.raises(ValueError):
+            z2_odd_boundary_phase(7, 9)
+
+    @pytest.mark.parametrize("n1,n2", [(5, 0), (5, True), (5, 1.5)])
+    def test_invalid_winding_inputs_rejected(self, n1, n2):
+        with pytest.raises(ValueError):
+            z2_odd_boundary_phase(n1, n2)
+        with pytest.raises(ValueError):
+            r_braided_from_pair(n1, n2)
 
     def test_canonical_k_cs_correct(self):
         result = z2_odd_boundary_phase(5, 7)
@@ -272,7 +273,7 @@ class TestBraidBranch:
         assert CANONICAL_BRANCH.z2_odd is True
 
     def test_shadow_branch_not_z2_odd(self):
-        assert SHADOW_BRANCH.z2_odd is False
+        assert SHADOW_BRANCH.z2_odd is None
 
     def test_canonical_branch_r(self):
         assert abs(CANONICAL_BRANCH.r_braided - R_CANONICAL) < 1e-6
@@ -310,7 +311,7 @@ class TestBranchCanonicality:
         assert CERTIFICATE.pillar == 541
 
     def test_certificate_status_label(self):
-        assert "NON_CANONICAL_BRANCH_CERTIFIED" in CERTIFICATE.status
+        assert CERTIFICATE.status == "BRANCH_SCENARIOS_NOT_CERTIFIED"
 
     def test_certificate_canonical_r(self):
         assert abs(CERTIFICATE.canonical_r - R_CANONICAL) < 1e-6
@@ -327,9 +328,9 @@ class TestBranchCanonicality:
     def test_certificate_external_reviewer_note(self):
         note = CERTIFICATE.external_reviewer_note
         assert "0.0175" in note
-        assert "NOT a Unitary Manifold canonical prediction" in note
+        assert "not a first-principles certificate" in note
         assert "0.0315" in note
-        assert "CMB-S4" in note
+        assert "comparisons are unverified" in note
 
     def test_certificate_summary_contains_key_values(self):
         s = CERTIFICATE.summary()
@@ -350,15 +351,14 @@ class TestBranchCanonicality:
         """Shadow sector does not satisfy Z₂-odd — confirmed in certificate."""
         assert "SHADOW_SECTOR" in CERTIFICATE.shadow_epistemic_status
 
-    def test_certificate_canonical_bicep_pass(self):
-        assert "PASS" in CERTIFICATE.canonical_bicep_keck_status
+    def test_certificate_canonical_bicep_comparison_unverified(self):
+        assert CERTIFICATE.canonical_bicep_keck_status == "PIVOT_AND_LIKELIHOOD_NOT_AUDITED"
 
     def test_certificate_canonical_act_tension(self):
-        assert "HIGH_TENSION" in CERTIFICATE.canonical_act_dr6_status
+        assert CERTIFICATE.canonical_act_dr6_status == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_certificate_shadow_act_tension(self):
-        """Shadow r=0.0175 also above ACT DR6 limit — documented correctly."""
-        assert "TENSION" in CERTIFICATE.shadow_act_dr6_status
+        assert CERTIFICATE.shadow_act_dr6_status == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_certificate_litebird_launch_year(self):
         assert "2032" in CERTIFICATE.litebird_launch
@@ -399,15 +399,9 @@ class TestCrossConsistency:
         gap = CERTIFICATE.canonical_beta_deg - CERTIFICATE.shadow_beta_deg
         assert abs(gap - CERTIFICATE.litebird_gap_deg) < 1e-6
 
-    def test_three_independent_selection_grounds(self):
-        """Verify the three selection mechanisms are all consistent."""
-        # 1. Z₂-odd: canonical satisfies, shadow does not
+    def test_branch_arithmetic_is_not_a_selection_certificate(self):
         z2_c = z2_odd_boundary_phase(N1_CANONICAL, N2_CANONICAL)
         z2_s = z2_odd_boundary_phase(N1_SHADOW, N2_SHADOW)
-        assert z2_c["is_z2_odd"] and not z2_s["is_z2_odd"]
-        # 2. Planck nₛ: canonical closer
+        assert z2_c["is_z2_odd"] is True and z2_s["is_z2_odd"] is None
         assert ns_tension_sigma(0.9635) < ns_tension_sigma(0.9610)
-        # 3. Observational: both pass BICEP; canonical has ACT tension (honest)
-        assert R_CANONICAL < 0.036  # BICEP/Keck
-        assert R_SHADOW < 0.036
-        assert R_CANONICAL > 0.016  # ACT tension is real
+        assert CERTIFICATE.status == "BRANCH_SCENARIOS_NOT_CERTIFIED"

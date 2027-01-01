@@ -63,7 +63,8 @@ Tensor ratio:
   Δη_{6D} = R_{T²}/(6M_Pl²) = 0 exactly.  7D discrete torsion CP phase
   γ_geo = π/3 enters the inflaton via Chern-Simons at suppression
   (m_KK/M_Pl)² ≈ 10⁻³¹.  r^{6D+7D} = 0.0315 (unchanged).
-  Result: TENSOR_RATIO_6D_CONFIRMED_IRREDUCIBLE.
+  Result: conditional numerical scenario only; no all-orders irreducibility
+  or observational comparison is established.
 
 Higgs naturalness (6D):
   With ξ_{6D} from brane_localized_xi_6d() and θ_{HR} from
@@ -183,7 +184,7 @@ ALLOWED_FINAL_STATUSES: frozenset = frozenset(
         "6D_DIMENSION_IMPROVED",
         "6D_ARCHITECTURE_LIMIT_CONFIRMED",
         "CMB_AMPLITUDE_6D_PARTIAL_IMPROVEMENT",
-        "TENSOR_RATIO_6D_CONFIRMED_IRREDUCIBLE",
+        "TENSOR_SCENARIO_ONLY",
     ]
 )
 
@@ -359,7 +360,7 @@ def cmb_amplitude_6d_correction(
 def tensor_ratio_6d_7d_modification(
     r_nlo: float = 0.0315,
 ) -> Dict[str, Any]:
-    """Assess 6D T²/Z₃ and 7D discrete-torsion corrections to r.
+    """Evaluate historical assumed 6D and 7D tensor-correction arithmetic.
 
     6D Ricci curvature correction:
         Δη_{6D} = R_{T²}/(6M_Pl²) = 0
@@ -370,8 +371,9 @@ def tensor_ratio_6d_7d_modification(
         via the Chern-Simons operator suppressed by (m_KK/M_Pl)²:
         δε_{7D} ~ (m_KK/M_Pl)² × (γ_geo/2π)² × ε₀
 
-    The M_Pl suppression renders this correction ~10⁻³¹, i.e. identically zero
-    for all practical purposes.
+    The implementation omits the ε₀ factor described above; reconciling this
+    formula with a physical correction requires an independent derivation.
+    Its small numerical value is not a proof of all-orders irreducibility.
 
     Parameters
     ----------
@@ -383,6 +385,9 @@ def tensor_ratio_6d_7d_modification(
     dict
         6D+7D correction magnitude, corrected r, and label.
     """
+    if isinstance(r_nlo, bool) or not isinstance(r_nlo, (int, float)) or not math.isfinite(r_nlo) or r_nlo < 0:
+        raise ValueError("r_nlo must be a finite nonnegative scenario value")
+
     # 6D: flat torus, R=0
     delta_eta_6d = 0.0
     delta_r_6d = 0.0
@@ -412,24 +417,23 @@ def tensor_ratio_6d_7d_modification(
         },
         "r_corrected": r_corrected,
         "total_correction": delta_r_6d + delta_r_7d,
-        "act_dr6_bound": 0.016,
-        "act_tension_sigma_approx": 2.0,
-        "label": "TENSOR_RATIO_6D_CONFIRMED_IRREDUCIBLE",
-        "final_status": "TENSOR_RATIO_6D_CONFIRMED_IRREDUCIBLE",
+        "act_dr6_bound": None,
+        "act_tension_sigma_approx": None,
+        "label": "TENSOR_SCENARIO_ONLY",
+        "final_status": "TENSOR_SCENARIO_ONLY",
         "honest_note": (
-            "T² is flat (R = 0): no 6D Ricci correction.  7D discrete torsion "
-            f"CP phase (γ = π/3 ≈ 60°) is suppressed by (m_KK/M_Pl)² ≈ "
-            f"{cs_suppression:.2e}.  Total |δr| ≈ {delta_r_7d:.2e} ≈ 0.  "
-            "The r = 0.0315 tension with ACT DR6 is IRREDUCIBLE within the "
-            "6D–11D Kaluza-Klein tower.  No dimensional correction can lower r "
-            "without modifying the inflation sector or the 5D braid topology."
+            "The implemented conditional estimate assumes a flat torus and "
+            f"a suppression factor of {cs_suppression:.2e}; it omits the ε₀ "
+            "factor in the stated equation. Neither physical derivation nor "
+            "all-orders irreducibility is established. The ACT 0.016 attribution "
+            "and any observational tension remain unverified."
         ),
         "requires_for_closure": (
-            "Modified inflation sector (e.g. non-minimal kinetic term for φ) or "
-            "waiting for CMB-S4 / Simons Observatory DR1 (~2030–2031)."
+            "Reconcile the assumed formula with a physical derivation and audit "
+            "the observational source, pivot, likelihood, and uncertainty."
         ),
         "prior_pillars": [303, 517, 529],
-        "prior_label": "IRREDUCIBLE_IN_5D_EFT",
+        "prior_label": "HISTORICAL_UNVERIFIED_IRREDUCIBILITY_CLAIM",
     }
 
 
@@ -700,8 +704,8 @@ def build_dimensional_hierarchy_matrix(
             "requires_for_closure": case_g["requires_for_closure"],
         },
         "TENSOR_RATIO": {
-            "5D": "r_NLO = 0.0315 (Pillar 529); ACT DR6 tension ≈ 2.0×",
-            "6D": f"Δr_6D = {tensor['delta_r_6d']:.2e} (T² flat, R=0; no correction)",
+            "5D": "Historical r=0.0315 scenario; ACT comparison unverified",
+            "6D": f"Δr_6D = {tensor['delta_r_6d']:.2e} under the assumed flat-torus scenario",
             "7D": (
                 f"Δr_7D = {tensor['7d_discrete_torsion']['delta_r_7d']:.2e} "
                 f"(CS suppression {tensor['7d_discrete_torsion']['cs_suppression']:.2e})"
@@ -709,7 +713,7 @@ def build_dimensional_hierarchy_matrix(
             "8D": "no new content",
             "9D": "no new content",
             "10D": "no new content",
-            "11D": "r^{NLO} = 0.0312 (Pillar 529 E8 threshold); ACT tension persists",
+            "11D": "Historical r^{NLO} = 0.0312 scenario; observational comparison unverified",
             "final_status": tensor["final_status"],
             "requires_for_closure": tensor["requires_for_closure"],
         },

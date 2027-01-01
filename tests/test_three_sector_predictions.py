@@ -31,6 +31,11 @@ def test_architecture_limits_still_open():
     assert rep["resolved"]["AL3"] is False
     assert rep["resolved"]["AL4"] is False
     assert rep["status"] == "OPEN_GAP"
+    assert rep["status_scope"] == "MODEL_SCENARIO_ONLY_NOT_EMPIRICAL_CLOSURE"
+    assert rep["AL2_target_provenance"] == (
+        "SCENARIO_ASSUMPTION_NOT_OBSERVATIONAL_BOUND"
+    )
+    assert "not a verified ACT bound" in rep["comparison_table"][1]["target"]
 
 
 def test_comparison_table_present():

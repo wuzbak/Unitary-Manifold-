@@ -428,6 +428,12 @@ def dispatch(experiment: str, **kwargs) -> dict:
 # ─────────────────────────────────────────────────────────────────────────────
 
 VERDICT_CODES = {
+    "OBSERVATIONAL_COMPARISON_UNVERIFIED": {
+        "severity": "UNASSESSED",
+        "color": "GREY",
+        "description": "Observational comparison is unverified; no claim update is authorized.",
+        "required_response_hours": None,
+    },
     "FALSIFIED": {
         "severity": "CRITICAL",
         "color": "RED",
@@ -514,6 +520,8 @@ def format_verdict(routing_result: dict, publication_date: str = None) -> dict:
 
 def _documents_to_update(verdict: str) -> list:
     """Return list of documents to update for a given verdict."""
+    if verdict == "OBSERVATIONAL_COMPARISON_UNVERIFIED":
+        return []
     docs = ["3-FALSIFICATION/OBSERVATION_TRACKER.md"]
     if verdict in ("FALSIFIED", "FALSIFIED_GAP"):
         docs += [
@@ -539,8 +547,7 @@ def _documents_to_update(verdict: str) -> list:
 def simulate_all_experiments() -> dict:
     """Run a dry-run simulation of all experiments at their UM-predicted values.
 
-    This confirms that all routing functions return 'CONSISTENT' or 'CONFIRMED'
-    when the UM prediction is exactly confirmed.
+    Tensor routing remains blocked even for these hypothetical inputs.
     """
     results = {}
 
@@ -556,13 +563,13 @@ def simulate_all_experiments() -> dict:
         publication_date="2027-01-01 (SIMULATED)"
     )
 
-    # SO: r = 0.0315 exactly confirmed
+    # Historical scenario names are retained; tensor verdicts remain unverified.
     results["SO_um_confirmed"] = format_verdict(
         route_so(0.0315, 0.003),
         publication_date="2027-06-01 (SIMULATED)"
     )
 
-    # SO: r = 0.005 — falsification scenario
+    # SO: r = 0.005 — historical hypothetical scenario
     results["SO_falsified_test"] = format_verdict(
         route_so(0.005, 0.003),
         publication_date="2027-06-01 (SIMULATED)"

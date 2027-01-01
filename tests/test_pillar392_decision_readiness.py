@@ -78,10 +78,9 @@ class TestDecisionWindowRegistry:
         for w in high_tension:
             assert w.preregistered, f"{w.name} has HIGH_TENSION but is not preregistered"
 
-    def test_near_term_windows_preregistered(self):
-        near_term = [w for w in DECISION_WINDOWS if w.expected_year <= 2028]
-        for w in near_term:
-            assert w.preregistered, f"{w.name} (≤2028) not preregistered"
+    def test_so_is_not_assumed_preregistered(self):
+        assert not get_window("SO_DR1").preregistered
+        assert get_window("SO_DR1").current_verdict == ObservationalVerdict.OBSERVATIONAL_COMPARISON_UNVERIFIED
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -125,25 +124,20 @@ class TestDesiDR3Drill:
 
 class TestSoDR1Drill:
 
-    def test_um_confirmed(self):
-        # r = 0.0315 at σ_r = 0.006 → ~5.25σ detection → CONFIRMED
-        verdict = run_so_dr1_drill(r_measured=0.0315, sigma_r=0.006)
-        assert verdict == ObservationalVerdict.CONFIRMED
+    @pytest.mark.parametrize("r_measured,sigma_r", [
+        (0.0315, 0.006), (0.008, 0.003), (0.015, 0.006), (0.025, 0.008),
+    ])
+    def test_synthetic_inputs_do_not_produce_observational_verdict(self, r_measured, sigma_r):
+        verdict = run_so_dr1_drill(r_measured=r_measured, sigma_r=sigma_r)
+        assert verdict == ObservationalVerdict.OBSERVATIONAL_COMPARISON_UNVERIFIED
 
-    def test_um_falsified(self):
-        # r = 0.008, σ = 0.003, distance from UM = 7.8σ → FALSIFIED
-        verdict = run_so_dr1_drill(r_measured=0.008, sigma_r=0.003)
-        assert verdict == ObservationalVerdict.FALSIFIED
-
-    def test_act_like_high_tension(self):
-        # r < 0.016 → HIGH_TENSION (mimicking ACT DR6)
-        verdict = run_so_dr1_drill(r_measured=0.015, sigma_r=0.006)
-        assert verdict == ObservationalVerdict.HIGH_TENSION
-
-    def test_intermediate_consistent(self):
-        # r = 0.025, σ = 0.008 → not clearly falsified or confirmed
-        verdict = run_so_dr1_drill(r_measured=0.025, sigma_r=0.008)
-        assert verdict == ObservationalVerdict.CONSISTENT
+    @pytest.mark.parametrize("r_measured,sigma_r", [
+        (float("nan"), 0.006), (float("inf"), 0.006),
+        (0.03, float("nan")), (0.03, 0), (0.03, -0.01),
+    ])
+    def test_invalid_inputs_are_rejected(self, r_measured, sigma_r):
+        with pytest.raises(ValueError):
+            run_so_dr1_drill(r_measured, sigma_r)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -202,6 +196,10 @@ class TestLiteBIRDDrill:
         # β = 0.300°, σ = 0.005° → in gap (0.29°, 0.31°) → FALSIFIED
         verdict = run_litebird_drill(beta_deg=0.300, sigma_deg=0.005)
         assert verdict == ObservationalVerdict.FALSIFIED
+
+    @pytest.mark.parametrize("beta_deg", [0.29, 0.31])
+    def test_inclusive_gap_endpoints(self, beta_deg):
+        assert run_litebird_drill(beta_deg, 0.001) == ObservationalVerdict.FALSIFIED
 
     def test_gap_boundary_not_falsified(self):
         # β = 0.300°, σ = 0.050° → large uncertainty covers both sectors
@@ -263,12 +261,11 @@ class TestReadinessAudit:
             f"Failed drills: {report.failed_drills()}"
         )
 
-    def test_near_term_windows_are_ready(self):
+    def test_so_requires_readiness_review(self):
         report = decision_readiness_audit()
         s = report.summary()
-        assert s["near_term_ready"] == s["near_term_windows"], (
-            f"Not all near-term windows ready: {report.unready_windows()}"
-        )
+        assert s["near_term_ready"] < s["near_term_windows"]
+        assert "SO_DR1" in report.unready_windows()
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -295,5 +292,5 @@ class TestPillar392Status:
     def test_high_tension_windows_identified(self):
         status = pillar_392_status()
         high_tension = status["high_tension_windows"]
-        # DESI and ACT/SO are known HIGH_TENSION
+        assert "SO_DR1" not in high_tension
         assert len(high_tension) >= 1

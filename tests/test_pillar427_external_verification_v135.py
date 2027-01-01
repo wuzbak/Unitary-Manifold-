@@ -19,10 +19,19 @@ ADMISSIONS = admissions_status_table()
 LIMITS = architecture_limits_table()
 PREDICTIONS = predictions_table()
 
+def test_historical_rows_do_not_promote_tensor_comparisons():
+    assert all(row['scope'] == 'HISTORICAL_UNAUDITED_LABEL'
+               for row in ADMISSIONS + LIMITS + PREDICTIONS)
+    tensor = next(row for row in PREDICTIONS if row['symbol'] == 'r')
+    assert tensor['status'] == 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
+    assert 'unsupported' in tensor['current_data']
+    so = next(row for row in falsification_protocol()['secondary_falsifiers'] if row['name'] == 'SO DR1 r')
+    assert so['threshold'] is None
+
 
 class TestConstants:
     def test_status(self):
-        assert PILLAR_STATUS == 'EXTERNAL_VERIFICATION_COMPLETE_V135'
+        assert PILLAR_STATUS == 'HISTORICAL_VERIFICATION_INVENTORY_V135'
 
     def test_version(self):
         assert VERSION == 'v13.5'
@@ -139,7 +148,8 @@ class TestVerifyUnitaryManifold:
         assert isinstance(verify_unitary_manifold(), dict)
 
     def test_status(self):
-        assert verify_unitary_manifold()['status'] == 'EXTERNAL_VERIFICATION_COMPLETE_V135'
+        assert verify_unitary_manifold()['status'] == 'HISTORICAL_VERIFICATION_INVENTORY_V135'
+        assert verify_unitary_manifold()['scope'] == 'HISTORICAL_UNAUDITED_LABELS_NOT_EXTERNAL_VERIFICATION'
 
     @pytest.mark.parametrize('key', ['admissions', 'architecture_limits', 'predictions',
                                      'falsification', 'overall_verdict'])
@@ -170,7 +180,7 @@ class TestExternalVerificationReport:
         assert external_verification_report().strip()
 
     def test_contains_status(self):
-        assert 'EXTERNAL_VERIFICATION_COMPLETE_V135' in external_verification_report()
+        assert 'HISTORICAL_VERIFICATION_INVENTORY_V135' in external_verification_report()
 
     def test_contains_version(self):
         assert 'v13.5' in external_verification_report()

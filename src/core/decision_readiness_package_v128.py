@@ -4,8 +4,9 @@
 Pillar 392 — Decision Readiness Package v12.8
 🔵 ADJACENT TRACK (non-hardgate; governance engineering)
 
-Consolidates all 2027–2032 decision-window readiness protocols into a single
-machine-readable package. Every active falsifier lane must have:
+Historical inventory of 2027–2032 decision-window readiness protocols.
+The inventory is not evidence that every protocol is observationally ready.
+An active falsifier lane needs:
 
   1. A preregistered prediction (numerical, with uncertainty).
   2. A same-day routing protocol (callable Python function).
@@ -14,14 +15,14 @@ machine-readable package. Every active falsifier lane must have:
 
 Decision windows covered:
   • DESI DR3       (~2027)  wₐ = 0 vs wₐ ≠ 0 at ≥3σ
-  • Simons Obs DR1 (~2027)  r = 0.0315 confirmation / falsification
+  • Simons Obs DR1 (~2027)  tensor comparison unverified
   • JUNO           (~2027)  Δm²₃₁ = 2.452×10⁻³ eV²
   • SPHEREx        (~2026–2030)  f_NL ∈ [−3, 0]
   • CMB-S4         (~2030)  joint r, β
   • LiteBIRD       (~2032)  β ∈ {0.273°, 0.331°} ± 0.007°
 
-Epistemic status: GOVERNANCE_ENGINEERING — routes observational verdicts;
-does not produce new physics derivations.
+Epistemic status: GOVERNANCE_ENGINEERING — drills are synthetic; the tensor
+comparison is withheld and no physics derivation is established here.
 
 Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis: GitHub Copilot (AI).
@@ -32,6 +33,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional
+
+from src.core.pillar442_so_dr1_routing import so_dr1_route
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -46,6 +49,7 @@ class ObservationalVerdict(str, Enum):
     FALSIFIED        = "FALSIFIED"        # ≥3σ inconsistent with UM
     PENDING          = "PENDING"          # Data not yet published
     REHEARSAL        = "REHEARSAL"        # Mock verdict from drill
+    OBSERVATIONAL_COMPARISON_UNVERIFIED = "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -106,16 +110,16 @@ DECISION_WINDOWS: List[DecisionWindow] = [
         experiment="Simons Observatory DR1",
         expected_year=2027,
         um_prediction="r = 0.0315; nₛ = 0.9635",
-        falsifier_condition="r < 0.010 measured at ≥3σ → FALSIFIED; r ≥ 0.020 at ≥5σ → CONFIRMED",
+        falsifier_condition="Tensor threshold not established; source and likelihood audit required.",
         routing_function="so_dr1_joint_routing",
-        preregistered=True,
+        preregistered=False,
         routing_source_module="src/core/pillar368_so_dr1_joint_verdict.py",
         routing_protocol_tested=True,
         rehearsal_complete=True,
-        current_verdict=ObservationalVerdict.HIGH_TENSION,
+        current_verdict=ObservationalVerdict.OBSERVATIONAL_COMPARISON_UNVERIFIED,
         notes=(
-            "ACT DR6 HIGH_TENSION (r<0.016, 95%CL; IRREDUCIBLE_IN_BRAIDED_5D_EFT). "
-            "SO DR1 σ_r~0.006 would give ~5.25σ detection if UM correct."
+            "The historical ACT 0.016 attribution is unsupported; SO sensitivity "
+            "and physical tensor comparison require independent review."
         ),
     ),
     DecisionWindow(
@@ -152,15 +156,15 @@ DECISION_WINDOWS: List[DecisionWindow] = [
         expected_year=2030,
         um_prediction="r = 0.0315; β ∈ {0.273°, 0.331°} ± 0.007°; nₛ = 0.9635",
         falsifier_condition=(
-            "r < 0.010 at 3σ OR nₛ ∉ [0.955, 0.972] at <0.001 → FALSIFIED"
+            "Tensor threshold not established; historical nₛ threshold requires independent review."
         ),
         routing_function="joint_ns_r_verdict",
-        preregistered=True,
+        preregistered=False,
         routing_source_module="src/core/cmbs4_ns_r_joint_falsifier.py",
-        routing_protocol_tested=True,
+        routing_protocol_tested=False,
         rehearsal_complete=False,
         current_verdict=ObservationalVerdict.PENDING,
-        notes="Joint r + β discrimination test. σ_r ~ 0.001.",
+        notes="Historical joint-routing inventory; the linked route requires an independent audit.",
     ),
     DecisionWindow(
         name="LITEBIRD",
@@ -168,10 +172,10 @@ DECISION_WINDOWS: List[DecisionWindow] = [
         expected_year=2032,
         um_prediction=(
             "β ∈ {0.273° ± 0.007° [(5,6) shadow], 0.331° ± 0.007° [(5,7) primary]}; "
-            "inter-sector gap (0.29°, 0.31°) is itself a falsifier"
+            "inter-sector gap [0.29°, 0.31°] is itself a falsifier"
         ),
         falsifier_condition=(
-            "β < 0.22° at ≥3σ OR β > 0.38° at ≥3σ OR β ∈ (0.29°, 0.31°) at ≥3σ → FALSIFIED"
+            "β outside [0.22°, 0.38°] or in [0.29°, 0.31°] falsifies braided winding."
         ),
         routing_function="classify_beta",
         preregistered=True,
@@ -221,18 +225,9 @@ def run_desi_dr3_drill(wa: float, sigma: float) -> ObservationalVerdict:
 
 
 def run_so_dr1_drill(r_measured: float, sigma_r: float) -> ObservationalVerdict:
-    """Route a mock SO DR1 r measurement to a verdict."""
-    um_r = 0.0315
-    # Falsification: r < 0.010 measured at ≥3σ
-    if r_measured < 0.010 and (um_r - r_measured) / sigma_r >= 3.0:
-        return ObservationalVerdict.FALSIFIED
-    # Confirmation: r ≥ 0.020 at ≥5σ detection
-    if r_measured >= 0.020 and r_measured / sigma_r >= 5.0:
-        return ObservationalVerdict.CONFIRMED
-    # ACT-style HIGH_TENSION: r < 0.016 at 95%CL
-    if r_measured < 0.016:
-        return ObservationalVerdict.HIGH_TENSION
-    return ObservationalVerdict.CONSISTENT
+    """Validate a synthetic SO input and withhold an observational verdict."""
+    verdict = so_dr1_route(r_measured, sigma_r)["verdict"]
+    return ObservationalVerdict(verdict)
 
 
 def run_juno_drill(dm31_measured: float, sigma: float) -> ObservationalVerdict:
@@ -252,7 +247,7 @@ def run_litebird_drill(beta_deg: float, sigma_deg: float) -> ObservationalVerdic
     Falsification conditions:
       β < 0.22° at ≥3σ (below admissible window)
       β > 0.38° at ≥3σ (above admissible window)
-      β ∈ (0.29°, 0.31°) at ≥3σ (inter-sector gap)
+      β ∈ [0.29°, 0.31°] at ≥3σ (inter-sector gap)
     """
     # Check admissible window
     z_low  = (0.22 - beta_deg) / sigma_deg if sigma_deg > 0 else 0.0
@@ -261,8 +256,8 @@ def run_litebird_drill(beta_deg: float, sigma_deg: float) -> ObservationalVerdic
     if z_low >= 3.0 or z_high >= 3.0:
         return ObservationalVerdict.FALSIFIED
 
-    # Check inter-sector gap: β ∈ (0.29°, 0.31°) and neither sector is within 3σ
-    if 0.29 < beta_deg < 0.31:
+    # Check the inclusive gap; neither sector may be within 3σ.
+    if 0.29 <= beta_deg <= 0.31:
         z_primary = abs(beta_deg - 0.331) / sigma_deg if sigma_deg > 0 else float("inf")
         z_shadow  = abs(beta_deg - 0.273) / sigma_deg if sigma_deg > 0 else float("inf")
         if min(z_primary, z_shadow) >= 3.0:
@@ -293,14 +288,13 @@ CANONICAL_DRILL_SCENARIOS: List[DrillScenario] = [
     DrillScenario("DESI_DR3", "DR3-S1 resolved",
                   mock_value=-0.05, mock_sigma=0.25,
                   expected_verdict=ObservationalVerdict.CONSISTENT),
-    # SO DR1 UM confirmed
-    DrillScenario("SO_DR1", "SO-CONFIRMED",
+    # SO DR1 fail-closed synthetic scenarios
+    DrillScenario("SO_DR1", "SO-UNVERIFIED-HIGH",
                   mock_value=0.0315, mock_sigma=0.006,
-                  expected_verdict=ObservationalVerdict.CONFIRMED),
-    # SO DR1 falsified
-    DrillScenario("SO_DR1", "SO-FALSIFIED",
+                  expected_verdict=ObservationalVerdict.OBSERVATIONAL_COMPARISON_UNVERIFIED),
+    DrillScenario("SO_DR1", "SO-UNVERIFIED-LOW",
                   mock_value=0.008, mock_sigma=0.003,
-                  expected_verdict=ObservationalVerdict.FALSIFIED),
+                  expected_verdict=ObservationalVerdict.OBSERVATIONAL_COMPARISON_UNVERIFIED),
     # JUNO consistent
     DrillScenario("JUNO", "JUNO-CONSISTENT",
                   mock_value=2.452e-3, mock_sigma=0.012e-3,
