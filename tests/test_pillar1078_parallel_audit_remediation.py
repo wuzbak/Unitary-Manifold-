@@ -74,9 +74,9 @@ def test_live_status_alignment_check() -> None:
     row = live_status_alignment_check()
     assert row["json_matches_generator"] is True
     assert row["repo_exp2_status"] == "HIGH_TENSION"
-    assert row["repo_exp4_status"] == "HIGH_TENSION"
+    assert row["repo_exp4_status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
     assert row["built_exp2_status"] == "HIGH_TENSION"
-    assert row["built_exp4_status"] == "HIGH_TENSION"
+    assert row["built_exp4_status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
     assert row["required_open_gates_present"] is True
     assert row["generator_required_open_gates_present"] is True
     assert row["status"] == "PASS"
