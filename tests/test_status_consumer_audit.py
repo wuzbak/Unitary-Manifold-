@@ -73,6 +73,7 @@ def test_deployment_uploads_shared_package_for_every_space():
         assert f'{app}/app.py' not in upload['files']
         assert 'app.py' in upload['files']
         assert 'space_core/live_status.py' in upload['files']
+        assert 'space_core/repository_source.py' in upload['files']
 
 
 def run_node(script):

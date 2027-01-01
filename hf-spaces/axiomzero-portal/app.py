@@ -1,8 +1,12 @@
 import gradio as gr
-import requests
-import os
+from space_core.repository_source import (
+    RepositorySourceError,
+    load_repository_source,
+    render_product_catalog_html,
+    render_status_html,
+    render_unavailable_html,
+)
 
-GITHUB_REPO = "wuzbak/Unitary-Manifold-"
 
 custom_css = """
 :root { --az-bg: #0B0F13; --az-panel: #111820; --az-amber: #FF9F00; --az-teal: #4DD0E1; --az-text: #E0E0E0; --az-muted: #8B949E; --az-border: #1F2933; }
@@ -13,17 +17,13 @@ custom_css = """
 .gradio-container .gr-button-primary:hover { background: var(--az-teal) !important; }
 """
 
-def get_live_status():
+def get_repository_views():
     try:
-        s = requests.get(f"https://raw.githubusercontent.com/{GITHUB_REPO}/main/9-INFRASTRUCTURE/um_live_status.json", headers={"User-Agent":"AZ"}, timeout=10).json()
-        v = s.get("meta",{}).get("version","?")
-        sp = s.get("meta",{}).get("sprint","?")
-        t = s.get("tests",{}).get("passed",0)
-        l = s.get("lean4",{}).get("theorem_count",0)
-        p = s.get("pillars",{}).get("total_slots",0)
-        return f'<div style="font-family:monospace;color:#4DD0E1;"><span style="color:#FF9F00;">{v}</span> {sp} | TESTS: {t:,} | LEAN4: {l:,} | PILLARS: {p}</div>'
-    except:
-        return '<div style="color:#8B949E;">Status unavailable</div>'
+        source = load_repository_source()
+    except RepositorySourceError as exc:
+        unavailable = render_unavailable_html(exc)
+        return unavailable, unavailable
+    return render_status_html(source), render_product_catalog_html(source)
 
 with gr.Blocks(css=custom_css, title="AxiomZero — Unitary Manifold Framework") as app:
     gr.HTML("""
@@ -35,7 +35,7 @@ with gr.Blocks(css=custom_css, title="AxiomZero — Unitary Manifold Framework")
     """)
     
     status = gr.HTML()
-    app.load(get_live_status, [], [status])
+    refresh = gr.Button("REFRESH MONOREPO SOURCE", variant="primary")
     
     with gr.Tabs():
         with gr.Tab("MISSION"):
@@ -43,8 +43,9 @@ with gr.Blocks(css=custom_css, title="AxiomZero — Unitary Manifold Framework")
             <div style="color:#E0E0E0;line-height:1.8;max-width:800px;margin:0 auto;">
               <h2 style="color:#FF9F00;">Mission</h2>
               <p>AxiomZero Technologies & Consulting, SPC is a Washington State Social Purpose Corporation
-              advancing the Unitary Manifold Framework — a 5D Kaluza-Klein geometric framework that derives
-              Standard Model parameters from geometry.</p>
+              advancing a speculative 5D Kaluza-Klein research framework. Its scientific claims, open
+              obligations and falsifiers are maintained in the repository; internal consistency is not
+              external confirmation.</p>
               <h3 style="color:#4DD0E1;">Dual Mandate</h3>
               <ul>
                 <li><strong>Empower the admin</strong> — tools, governance, automation</li>
@@ -54,9 +55,9 @@ with gr.Blocks(css=custom_css, title="AxiomZero — Unitary Manifold Framework")
               <p>Pro-humanity and pro-individual. Willing to be abrasive or subversive toward institutions,
               governments, or corporate entities that harm or diminish humanity and human rights.</p>
               <h3 style="color:#4DD0E1;">Governance</h3>
-              <p>The Pentad — 5 sectors of distributed authority: Computational, Relational, Intentional,
-              Physical, Biological. ECLIPSA sentinel enforces do-no-harm constraint.
-              Admin retains canonical veto on architectural changes.</p>
+              <p>The Unitary Pentad is a governance framework with its own roles and obligations.
+              The webspace braid and repository implementations are distinct systems; shared names
+              do not establish equivalent authority or runtime behavior.</p>
             </div>
             """)
         
@@ -65,46 +66,24 @@ with gr.Blocks(css=custom_css, title="AxiomZero — Unitary Manifold Framework")
             <div style="color:#E0E0E0;line-height:1.8;max-width:800px;margin:0 auto;">
               <h2 style="color:#FF9F00;">Unitary Manifold Framework</h2>
               <p>The 5D Kaluza-Klein metric G_AB packages g_\u03bc\u03bd (4D gravity), B_\u03bc (gauge field), and \u03c6 (radion).</p>
-              <h3 style="color:#4DD0E1;">Key Invariants</h3>
-              <ul>
-                <li><strong>k_CS = 74</strong> — Chern-Simons level (5\u00b2 + 7\u00b2 = 74)</li>
-                <li><strong>n_w = 5</strong> — Winding resonance (Pillar 789)</li>
-                <li><strong>w_a = 0</strong> — Cosmological constant (Pillar 301)</li>
-                <li><strong>r = 0.0315</strong> — Tensor-to-scalar ratio (Pillar 396)</li>
-                <li><strong>n_s = 0.9635</strong> — Scalar spectral index</li>
-                <li><strong>5D</strong> — Kaluza-Klein dimensionality</li>
-              </ul>
+              <h3 style="color:#4DD0E1;">Current source of record</h3>
+              <p>Claim-specific standing, derivation limits and open tensions are tracked in
+              <a href="https://github.com/wuzbak/Unitary-Manifold-/blob/main/docs/TRUTH_LAYER.md">the truth layer</a>,
+              <a href="https://github.com/wuzbak/Unitary-Manifold-/blob/main/FALLIBILITY.md">FALLIBILITY.md</a>
+              and the <a href="https://github.com/wuzbak/Unitary-Manifold-/blob/main/docs/CLAIM_MASTER_BOARD.md">claim board</a>.
+              The repository status panel is pinned to one repository commit.</p>
               <h3 style="color:#4DD0E1;">Epistemic Status</h3>
               <p>Foundational derivations and independent CMB normalization remain open.
               External empirical confirmation pending.</p>
               <h3 style="color:#4DD0E1;">Open Tensions</h3>
-              <ul>
-                <li>\u0394m\u00b2\u2082\u2081 at 1.71\u03c3 — TENSION_ESCALATED (JUNO 2026)</li>
-                <li>CMB normalization and transfer corrections remain open; irreducibility not established</li>
-                <li>w_a tension with DESI DR2 — 2.30\u03c3</li>
-                <li>CC KK hierarchy — 10\u2075\u2075 gap</li>
-              </ul>
+              <p>Use the current, source-linked <a href="https://github.com/wuzbak/Unitary-Manifold-/blob/main/docs/CLAIM_MASTER_BOARD.md">claim board</a>
+              and <a href="https://github.com/wuzbak/Unitary-Manifold-/blob/main/docs/TRUTH_LAYER.md">truth layer</a>;
+              this Space does not maintain a second, hardcoded scientific status.</p>
             </div>
             """)
         
         with gr.Tab("PRODUCTS"):
-            gr.HTML("""
-            <div style="color:#E0E0E0;max-width:900px;margin:0 auto;">
-              <h2 style="color:#FF9F00;">Product Portfolio</h2>
-              <p>24 canonical products in the 12-AZ-IP portfolio.</p>
-              <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
-                <tr style="border-bottom:1px solid #1F2933;"><th style="text-align:left;padding:0.5rem;color:#FF9F00;">#</th><th style="text-align:left;padding:0.5rem;color:#FF9F00;">Product</th><th style="text-align:left;padding:0.5rem;color:#FF9F00;">TRL</th><th style="text-align:left;padding:0.5rem;color:#FF9F00;">Space</th></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">20</td><td><a href="https://huggingface.co/spaces/Wuzbak/psicat-navigator" style="color:#FF9F00;">PsiCat Navigator</a></td><td>TRL-4</td><td style="color:#FF9F00;">\u26a1 LIVE</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">21</td><td>Geo Monitor</td><td>TRL-5</td><td style="color:#3fb950;">Planned</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">08</td><td>AXIOM Journalist</td><td>TRL-4</td><td style="color:#3fb950;">Planned</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">10</td><td>Filmer's Companion</td><td>TRL-3</td><td style="color:#3fb950;">Planned</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">11</td><td>Terra OS</td><td>TRL-4</td><td style="color:#3fb950;">Planned</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">23</td><td>D&D Assistant</td><td>TRL-3</td><td style="color:#3fb950;">Planned</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">19</td><td>Falsification Observatory</td><td>TRL-5</td><td style="color:#3fb950;">Planned</td></tr>
-                <tr style="border-bottom:1px solid #1F2933;"><td style="padding:0.5rem;">13</td><td>DelPhi Oracle</td><td>TRL-5</td><td style="color:#3fb950;">Planned</td></tr>
-              </table>
-            </div>
-            """)
+            products = gr.HTML()
         
         with gr.Tab("LITERATURE"):
             gr.HTML("""
@@ -124,6 +103,9 @@ with gr.Blocks(css=custom_css, title="AxiomZero — Unitary Manifold Framework")
               <p style="color:#8B949E;font-size:0.85rem;">Full library at <a href="https://github.com/wuzbak/Unitary-Manifold-/tree/main/7-OUTREACH" style="color:#FF9F00;">github.com/wuzbak/Unitary-Manifold-/7-OUTREACH</a></p>
             </div>
             """)
+
+    refresh.click(get_repository_views, [], [status, products])
+    app.load(get_repository_views, [], [status, products])
 
 if __name__ == "__main__":
     app.launch(server_name="0.0.0.0", server_port=7860, share=False, show_error=True)
