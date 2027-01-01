@@ -921,9 +921,14 @@ new publisher's working-file hash. This was an evidence-versioning failure,
 not a model-quality or source-safety pass. The fix preserves the exact original
 publisher [source bytes](evidence/3dcf14855fd2a44ea3666f3a1a84036a9ad150a85f184cbe0403ca3c94284f2b.bin)
 and gives that one path an explicit, hash-verified historical binding. All other
-source bindings remain strict. Missing/corrupt archives fail closed; there is
-no generic mismatch fallback, Git-history dependency at runtime or overwritten
-old receipt.
+source bindings remain strict. The changed Product 43 `attention.py`,
+`baseline_attention.py` and `toroidal_geometry.py` sources are also bound to
+their exact pre-change bytes ([attention](evidence/bcb804a03f94ff9560604d36a47f28e5287761b6a594f83c08ce679042beb6b0.bin),
+[baseline](evidence/b446b1fb053ec63ab1b574a254c8c1cf8239d6c8de593a309c03c66238fa0962.bin),
+[geometry](evidence/0b56f39587cda077e99a2e7710f55448c97947367caf36802d0c357fa6bee69c.bin)).
+The historical receipt does not assess the safety or performance of those current
+implementations. Missing/corrupt archives fail closed; there is no generic
+mismatch fallback, Git-history dependency at runtime or overwritten old receipt.
 
 The [new audit](evidence/0fc413921794cc23d701a1dfaaf5bafca88cc6855976174d10ca08dfbe12ca78.json)
 separately records the current publisher hash and its mismatch from the
@@ -937,7 +942,7 @@ historical commit and found no significant issue in the bounded repair.
 | Command | Actual outcome / scope |
 |---|---|
 | `python -m pytest 9-INFRASTRUCTURE/az-ml-program/tests/test_quantization_calibration.py 9-INFRASTRUCTURE/az-ml-program/tests/test_p43_training_reference.py 9-INFRASTRUCTURE/az-ml-program/tests/test_checkpoint_bundle.py 9-INFRASTRUCTURE/az-ml-program/tests/test_artifact_io.py -m "" -q` | **81 passed**, including injected NaN, directory replacement, bounded conflict reads and validation-before-test ordering. |
-| `python -m pytest 9-INFRASTRUCTURE/az-ml-program/tests/test_research_quality_audit.py -m "" -q` | **8 passed** after the explicit historical-source binding repair; missing/corrupt archives reject. |
+| `python -m pytest 9-INFRASTRUCTURE/az-ml-program/tests/test_research_quality_audit.py -m "" -q` | **11 passed** after the explicit multi-source historical binding repair; missing/corrupt archives reject. |
 | `python -m pytest 9-INFRASTRUCTURE/az-ml-program/tests/ 12-AZ-IP/43-az-geometric-tori-transformer/tests/ 12-AZ-IP/40-az-live-data-harness/tests/ tests/test_execution_spine.py tests/test_um_arts_inventory.py COMPACTIFICATION/test_maps.py recycling/ "5-GOVERNANCE/Unitary Pentad/" -m "" -q` | Final integrated run: **4,179 passed, 3 skipped, 102 subtests passed**, 36.81 seconds, no deselections. These scopes overlap selected core tests; do not sum them into a unique repository total. |
 | `python -m pytest tests/ -m "" -q` | New unfiltered core completed: **62,077 passed, 71 skipped, 0 failed, 0 deselected**, 927.87 seconds. The same two existing warnings remain. The full-core execution gate is clear; this does not change model-utility, fresh-fidelity, GPU, live-feed or production qualification. |
 | `python -S -m src.infrastructure.ml_program check` | Passed: all 21 valid; twelve in progress, nine planned, promotion ineligible. |

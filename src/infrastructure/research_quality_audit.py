@@ -24,16 +24,25 @@ from . import research_quantization as protocol
 SCHEMA_VERSION = "az_arithmetic_protocol_audit_v1"
 _ROOT = Path(__file__).resolve().parents[2]
 _EVIDENCE_SHA256 = "abff87f2999f404fbdf2c40aa8dea8cc52bbd972e489dcabb0d360660918f3c4"
-_EVIDENCE = (
-    "9-INFRASTRUCTURE/az-ml-program/evidence/" + _EVIDENCE_SHA256 + ".json"
-)
+_EVIDENCE_DIR = "9-INFRASTRUCTURE/az-ml-program/evidence/"
+_EVIDENCE = _EVIDENCE_DIR + _EVIDENCE_SHA256 + ".json"
 _SPLITS = ("train", "validation", "test")
 _MAX_REPORT_BYTES = 1024 * 1024
 _MAX_CHECKPOINT_BYTES = 64 * 1024 * 1024
-_ARCHIVED_SOURCE_PATH = "src/infrastructure/artifact_io.py"
-_ARCHIVED_SOURCE_SHA256 = "3dcf14855fd2a44ea3666f3a1a84036a9ad150a85f184cbe0403ca3c94284f2b"
-_ARCHIVED_SOURCE = (
-    "9-INFRASTRUCTURE/az-ml-program/evidence/" + _ARCHIVED_SOURCE_SHA256 + ".bin"
+_HISTORICAL_SOURCE_SHA256 = {
+    "src/infrastructure/artifact_io.py": "3dcf14855fd2a44ea3666f3a1a84036a9ad150a85f184cbe0403ca3c94284f2b",
+    "12-AZ-IP/43-az-geometric-tori-transformer/az_tori_transformer/attention.py": (
+        "bcb804a03f94ff9560604d36a47f28e5287761b6a594f83c08ce679042beb6b0"
+    ),
+    "12-AZ-IP/43-az-geometric-tori-transformer/az_tori_transformer/baseline_attention.py": (
+        "b446b1fb053ec63ab1b574a254c8c1cf8239d6c8de593a309c03c66238fa0962"
+    ),
+    "12-AZ-IP/43-az-geometric-tori-transformer/az_tori_transformer/toroidal_geometry.py": (
+        "0b56f39587cda077e99a2e7710f55448c97947367caf36802d0c357fa6bee69c"
+    ),
+}
+_HISTORICAL_ARCHIVE_PATHS = tuple(
+    _EVIDENCE_DIR + digest + ".bin" for digest in _HISTORICAL_SOURCE_SHA256.values()
 )
 
 
@@ -99,22 +108,24 @@ def _verified_evidence(identities: dict[str, Any], vocabulary: list[str]) -> dic
     source_bindings = {}
     for relative in sorted(expected_paths):
         digest = hashlib.sha256(_read_bounded(_ROOT / relative, _MAX_REPORT_BYTES)).hexdigest()
-        if relative == _ARCHIVED_SOURCE_PATH:
-            if source_hashes[relative] != _ARCHIVED_SOURCE_SHA256:
+        published_sha256 = _HISTORICAL_SOURCE_SHA256.get(relative)
+        if published_sha256 is not None:
+            archive_path = _EVIDENCE_DIR + published_sha256 + ".bin"
+            if source_hashes[relative] != published_sha256:
                 raise ValueError("published archived source manifest identity mismatch")
             try:
-                archived = _read_bounded(_ROOT / _ARCHIVED_SOURCE, _MAX_REPORT_BYTES)
+                archived = _read_bounded(_ROOT / archive_path, _MAX_REPORT_BYTES)
             except FileNotFoundError as exc:
                 raise ValueError("required historical source archive is missing") from exc
-            if hashlib.sha256(archived).hexdigest() != _ARCHIVED_SOURCE_SHA256:
+            if hashlib.sha256(archived).hexdigest() != published_sha256:
                 raise ValueError("historical source archive SHA-256 mismatch")
             source_bindings[relative] = {
                 "binding": "hash_verified_historical_archive_not_current_source",
-                "published_source_sha256": _ARCHIVED_SOURCE_SHA256,
-                "archive_path": _ARCHIVED_SOURCE,
-                "archive_sha256_verified": _ARCHIVED_SOURCE_SHA256,
+                "published_source_sha256": published_sha256,
+                "archive_path": archive_path,
+                "archive_sha256_verified": published_sha256,
                 "current_source_sha256": digest,
-                "current_matches_published_source": digest == _ARCHIVED_SOURCE_SHA256,
+                "current_matches_published_source": digest == published_sha256,
                 "current_source_safety_assessed": False,
             }
             continue
@@ -357,7 +368,7 @@ def audit_arithmetic_protocol(output_dir: str | Path | None = None) -> dict[str,
     }
     paths = [
         "src/infrastructure/research_quality_audit.py", _EVIDENCE,
-        *evidence["source_bindings"], _ARCHIVED_SOURCE,
+        *evidence["source_bindings"], *_HISTORICAL_ARCHIVE_PATHS,
     ]
     report["execution_spine"] = ExecutionSpineRecord(
         surface_id=f"arithmetic-protocol-audit:{report['fixture_sha256'][:16]}",
