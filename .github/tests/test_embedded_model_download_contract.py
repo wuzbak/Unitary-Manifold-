@@ -100,6 +100,14 @@ def assert_streaming_sizes_candidate_hash_and_acceptance_still_fail_closed():
     assert 'throw "Actual governed Node instruction runtime failed' in smoke
 
 
+def assert_cpu_build_disables_prebuilt_ui_download():
+    build = WORKFLOW.read_text(encoding="utf-8").split(
+        "      - name: Build pinned portable CPU engine without subprocess or HTTPS support\n", 1
+    )[1].split("      - name: Fetch Unsloth", 1)[0]
+    assert "-DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_CONNECT=OFF" in build
+    assert '"LLAMA_USE_PREBUILT_UI"' in build
+
+
 TRANSPORT_FIXTURE = r"""
 using System;
 using System.IO;
@@ -248,6 +256,9 @@ class DownloadContractTests(unittest.TestCase):
 
     def test_fail_closed_verification(self):
         assert_streaming_sizes_candidate_hash_and_acceptance_still_fail_closed()
+
+    def test_cpu_build_disables_prebuilt_ui_download(self):
+        assert_cpu_build_disables_prebuilt_ui_download()
 
     def test_powershell_transport_runtime(self):
         for mode, maximum, expected, success, calls, reason in RUNTIME_CASES:
