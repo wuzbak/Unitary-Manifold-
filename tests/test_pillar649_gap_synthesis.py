@@ -47,6 +47,11 @@ class TestTierSummaries:
     def test_tier1_two_pillars(self):
         assert len(T1["pillars"]) == 2
 
+    def test_tensor_scenario_is_not_promoted_to_certificate(self):
+        entry = next(item for item in T1["advances"] if item["pillar"] == 632)
+        assert entry["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert "no irreducibility certificate" in entry["advance"]
+
     def test_tier2_four_pillars(self):
         assert len(T2["pillars"]) == 4
 

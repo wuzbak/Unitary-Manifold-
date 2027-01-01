@@ -30,7 +30,7 @@ __all__ = [
 
 PILLAR_NUMBER: int = 1013
 PILLAR_GATE: str = "TEN_D_STATUS_COHERENCE_CERTIFICATE"
-PILLAR_STATUS: str = "TEN_D_STATUS_COHERENCE_CERTIFICATE_COMPLETE"
+PILLAR_STATUS: str = "TEN_D_STATUS_COHERENCE_NOT_ESTABLISHED"
 
 _ROOT = Path(__file__).resolve().parents[2]
 
@@ -151,8 +151,8 @@ def status_coherence_certificate() -> Dict[str, Any]:
             "promotion_claim_hidden": False,
         },
         "interpretation": (
-            "Public truth surfaces and executable 10D adjacent artifacts narrate one coherent story: "
-            "mechanism clarity improves while the open set remains explicit."
+            "Marker checks report textual matches only; the 10D branch-selection "
+            "dependency is unassessed, so coherence is not certified."
         ),
     }
 

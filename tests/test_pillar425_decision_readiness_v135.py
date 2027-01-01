@@ -54,9 +54,14 @@ class TestDecisionWindowsRegistry:
         assert 'expected_year' in WINDOWS[idx]
         assert 2026 <= WINDOWS[idx]['expected_year'] <= 2035
 
-    @pytest.mark.parametrize('idx', [0, 1, 2, 3, 4, 5])
-    def test_each_is_preregistered(self, idx):
-        assert WINDOWS[idx]['preregistered'] is True
+    @pytest.mark.parametrize('idx', [1, 3])
+    def test_tensor_windows_not_preregistered(self, idx):
+        assert WINDOWS[idx]['preregistered'] is False
+        assert WINDOWS[idx]['current_status'] == 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
+        assert WINDOWS[idx]['tension_sigma'] is None
+
+    def test_so_has_no_architecture_certificate(self):
+        assert WINDOWS[1]['architecture_limit_cert'] is None
 
     def test_desi_window_high_tension(self):
         desi = next(w for w in WINDOWS if 'DESI' in w['name'])
@@ -78,14 +83,14 @@ class TestV135StateSummary:
     def test_version(self):
         assert v135_state_summary()['version'] == 'v13.5'
 
-    def test_completion_certified(self):
+    def test_completion_not_assessed(self):
         state = v135_state_summary()
-        assert state['completion_status'] == 'COMPLETION_CERTIFIED'
+        assert state['completion_status'] == 'NOT_ASSESSED'
 
     def test_n_admissions(self):
         state = v135_state_summary()
         assert state['n_admissions'] == 13
-        assert state['n_admissions_closed'] == 13
+        assert state['n_admissions_closed'] is None
 
     def test_has_key_updates(self):
         state = v135_state_summary()
@@ -95,12 +100,12 @@ class TestV135StateSummary:
     def test_high_tension_windows_listed(self):
         state = v135_state_summary()
         assert 'high_tension_windows' in state
-        assert len(state['high_tension_windows']) >= 2
+        assert all('SO DR1' not in w for w in state['high_tension_windows'])
 
 
 class TestAllWindowsPreregistered:
-    def test_returns_true(self):
-        assert all_windows_preregistered() is True
+    def test_returns_false(self):
+        assert all_windows_preregistered() is False
 
 
 class TestRehearsalDrills:
@@ -116,8 +121,8 @@ class TestRehearsalDrills:
         assert 'scenario' in DRILLS[idx]
 
     @pytest.mark.parametrize('idx', list(range(10)))
-    def test_each_drill_passes(self, idx):
-        assert DRILLS[idx]['result'] == 'PASS'
+    def test_each_drill_is_not_executed(self, idx):
+        assert DRILLS[idx]['result'] == 'NOT_EXECUTED'
 
     def test_drills_numbered_1_to_10(self):
         numbers = [d['drill'] for d in DRILLS]
@@ -138,10 +143,10 @@ class TestDecisionReadinessV135Verdict:
         assert key in decision_readiness_v135_verdict()
 
     def test_all_preregistered(self):
-        assert decision_readiness_v135_verdict()['all_preregistered'] is True
+        assert decision_readiness_v135_verdict()['all_preregistered'] is False
 
     def test_all_drills_pass(self):
-        assert decision_readiness_v135_verdict()['all_drills_pass'] is True
+        assert decision_readiness_v135_verdict()['all_drills_pass'] is None
 
     def test_n_drills_ten(self):
         assert decision_readiness_v135_verdict()['n_drills'] == 10

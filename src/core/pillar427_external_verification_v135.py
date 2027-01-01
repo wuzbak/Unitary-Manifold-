@@ -6,19 +6,11 @@
 PURPOSE
 ══════════════════════════════════════════════════════════════════════════════
 
-This pillar provides a single, self-contained external verification package
-for independent physicists, reviewers, and automated verification systems.
-It aggregates all key derivation results, admission statuses, architecture
-limits, and falsification protocols into one callable API.
-
-The package is designed to be importable without any optional dependencies
-(no sympy, JAX, XDiag).  It compiles the deterministic, machine-readable
-verdicts from Pillars 419 (completeness), 421 (L2 budget), 422 (baryogenesis),
-423 (WDW), 424 (topology), 425 (decision readiness), and 426 (gluon channel),
-plus the full 13-admission registry and the 6 decision windows.
+This module preserves historical labels and tables; it does not independently
+verify their scientific claims or establish physical closure.
 
 Status:
-    EXTERNAL_VERIFICATION_COMPLETE_V135
+    HISTORICAL_VERIFICATION_INVENTORY_V135 (not external verification)
 
 Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis:
@@ -40,14 +32,14 @@ __all__ = [
     'external_verification_report',
 ]
 
-PILLAR_STATUS: str = 'EXTERNAL_VERIFICATION_COMPLETE_V135'
+PILLAR_STATUS: str = 'HISTORICAL_VERIFICATION_INVENTORY_V135'
 VERSION: str = 'v13.5'
 CANONICAL_TEST_COUNT: int = 42215  # baseline v13.4; v13.5 adds sprint tests
 
 
 def admissions_status_table() -> List[Dict]:
     """Return the full 13-admission status table for external verification."""
-    return [
+    return [{**row, 'scope': 'HISTORICAL_UNAUDITED_LABEL'} for row in [
         {
             'number': 1,
             'name': 'n_w = 5 uniqueness',
@@ -152,12 +144,12 @@ def admissions_status_table() -> List[Dict]:
             'pillar': 'Pillar 406',
             'callable': 'pillar406_ghy_boundary_c5_closure.admission_13_verdict()',
         },
-    ]
+    ]]
 
 
 def architecture_limits_table() -> List[Dict]:
     """Return the complete architecture-limits table for external verification."""
-    return [
+    return [{**row, 'scope': 'HISTORICAL_UNAUDITED_LABEL'} for row in [
         {
             'domain': 'baryogenesis',
             'name': 'All 5 baryogenesis paths',
@@ -209,17 +201,17 @@ def architecture_limits_table() -> List[Dict]:
         },
         {
             'domain': 'tensor spectrum',
-            'name': 'r vs ACT DR6 tension',
-            'status': 'ARCHITECTURE_LIMIT',
-            'certifying_pillar': 'Pillar 396',
-            'honest_statement': 'r = 0.0315 is braid-fixed; perturbativity breaks at N=116 loops.',
+            'name': 'tensor observational source audit',
+            'status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
+            'certifying_pillar': None,
+            'honest_statement': 'ACT 0.016 attribution and all-orders architecture limit are unverified.',
         },
-    ]
+    ]]
 
 
 def predictions_table() -> List[Dict]:
     """Return the 8 primary testable predictions for external verification."""
-    return [
+    return [{**row, 'scope': 'HISTORICAL_UNAUDITED_LABEL'} for row in [
         {
             'prediction': 'CMB spectral index',
             'symbol': 'nₛ',
@@ -233,10 +225,10 @@ def predictions_table() -> List[Dict]:
             'prediction': 'Tensor-to-scalar ratio',
             'symbol': 'r',
             'um_value': '0.0315',
-            'current_data': '< 0.036 (BICEP/Keck); < 0.016 (ACT DR6)',
-            'agreement': 'CONSISTENT (BK); HIGH_TENSION (ACT)',
-            'status': 'HIGH_TENSION',
-            'falsification_window': 'SO DR1 ~2027',
+            'current_data': 'BK XIII r_0.05 < 0.036 at 95% CL; ACT attribution unsupported',
+            'agreement': 'BK pivot and likelihood matching unaudited',
+            'status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
+            'falsification_window': 'Not established; historical SO schedule unverified',
         },
         {
             'prediction': 'Birefringence (primary sector)',
@@ -292,7 +284,7 @@ def predictions_table() -> List[Dict]:
             'status': 'CONFIRMED',
             'falsification_window': 'Discovery of 4th generation',
         },
-    ]
+    ]]
 
 
 def falsification_protocol() -> Dict:
@@ -320,9 +312,9 @@ def falsification_protocol() -> Dict:
             },
             {
                 'name': 'SO DR1 r',
-                'threshold': 'r < 0.016 confirmed at ≥ 2σ from SO alone',
+                'threshold': None,
                 'year': 2027,
-                'status': 'HIGH_TENSION (2.0σ)',
+                'status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
             },
         ],
     }
@@ -349,6 +341,7 @@ def verify_unitary_manifold() -> Dict:
 
     return {
         'status': PILLAR_STATUS,
+        'scope': 'HISTORICAL_UNAUDITED_LABELS_NOT_EXTERNAL_VERIFICATION',
         'version': VERSION,
         'canonical_test_count': CANONICAL_TEST_COUNT,
         'admissions': {
@@ -369,10 +362,8 @@ def verify_unitary_manifold() -> Dict:
         },
         'falsification': falsifier,
         'overall_verdict': (
-            f'Unitary Manifold {VERSION}: all {len(admissions)} admissions '
-            f'closed or assessed; {n_confirmed}/{len(predictions)} primary '
-            f'predictions confirmed; {n_tension} high-tension signals (DESI wₐ, ACT r); '
-            f'primary falsifier: LiteBIRD β ~2032.'
+            'Historical labels and counts only; no external verification or '
+            'physical closure is established. Tensor comparison is unverified.'
         ),
     }
 
@@ -381,15 +372,15 @@ def external_verification_report() -> str:
     """Render a human-readable external verification report."""
     verdict = verify_unitary_manifold()
     lines = [
-        f'═══ Unitary Manifold External Verification Report {VERSION} ═══',
+        f'═══ Historical Unitary Manifold Inventory {VERSION} (not verification) ═══',
         f'Status: {PILLAR_STATUS}',
-        f'Canonical test count: {CANONICAL_TEST_COUNT}+ (v13.5 sprint adds further tests)',
+        f'Historical test count label: {CANONICAL_TEST_COUNT}+ (not a current receipt)',
         '',
         f'Admissions closed/assessed: {verdict["admissions"]["closed_or_assessed"]}/{verdict["admissions"]["total"]}',
         f'Open admissions: {verdict["admissions"]["open"]}',
         '',
-        f'Primary predictions confirmed: {verdict["predictions"]["confirmed"]}/{verdict["predictions"]["total"]}',
-        f'High-tension signals: {verdict["predictions"]["high_tension"]}',
+        f'Historical confirmed labels: {verdict["predictions"]["confirmed"]}/{verdict["predictions"]["total"]}',
+        f'Historical high-tension labels: {verdict["predictions"]["high_tension"]}',
         '',
         f'Primary falsifier: {verdict["falsification"]["primary_falsifier"]["name"]}',
         f'  Expected: {verdict["falsification"]["primary_falsifier"]["expected_year"]}',

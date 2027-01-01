@@ -5,8 +5,9 @@ finish_line_observation_engine.py — One-command observation routing and
 tracker/changelog payload generation for the finish-line programme.
 
 The engine accepts a bundle of live or forecast observations, routes each one
-through the existing PASS / TENSION / FALSIFIED logic, and emits machine-readable
-payloads for `3-FALSIFICATION/OBSERVATION_TRACKER.md` and `docs/WAVE_CHANGELOG.md`.
+through existing channel logic, and emits machine-readable payloads for manual
+review. The CMB-S4 tensor comparison is unverified and does not authorize a
+claim change.
 """
 from __future__ import annotations
 
@@ -426,6 +427,7 @@ def route_finish_line_observation_bundle(
     return {
         "bundle": normalized,
         "results": routed,
+        "cmbs4_claim_update_authorized": False,
         "tracker_update_payload": build_tracker_update_payload(routed),
         "wave_changelog_payload": build_wave_changelog_payload(routed),
         "claim_board_payload": build_claim_board_payload(routed),

@@ -1,41 +1,20 @@
 # SPDX-License-Identifier: LicenseRef-Defensive-Public-Commons
 # Copyright (C) 2026  ThomasCory Walker-Pearson
-"""
-Pillar 764 — CMB-S4 / Simons Observatory Decision-Grade Readiness Protocol
-===========================================================================
-Establishes a decision-grade readiness protocol for the CMB-S4 and
-Simons Observatory (SO) measurements, formalising the prediction windows
-and verdict routing for the Unitary Manifold.
+"""Pillar 764 — historical CMB-S4 / Simons Observatory scenario inputs.
 
-Predictions tested by CMB-S4 / SO:
-
-  1. Tensor-to-scalar ratio r = 0.0315 (UM braided)
-     CMB-S4 target: σ(r) ≈ 0.003 → 10σ discrimination vs r=0
-     SO target:     σ(r) ≈ 0.005
-
-  2. Spectral index n_s = 0.9635
-     CMB-S4: δn_s ≈ 0.002 (improvement over Planck 0.0042)
-
-  3. ACT-r tension: r < 0.016 vs UM r=0.0315 → IRREDUCIBLE (Pillar 303)
-     CMB-S4 will definitively discriminate.
-
-Decision branches:
-  Branch A: CMB-S4 r ∈ [0.025, 0.040] → STRONG SUPPORT (1σ compatible)
-  Branch B: CMB-S4 r ∈ [0.010, 0.025] → TENSION (1–3σ)
-  Branch C: CMB-S4 r < 0.010          → FALSIFIED (braided winding ruled out)
-  Branch D: CMB-S4 r > 0.040          → TENSION (model over-predicts)
-
-Epistemic status: CMB_S4_READINESS_PROTOCOL_CERTIFIED
-
-Theory: ThomasCory Walker-Pearson (2026)
-Code: GitHub Copilot (AI)
+The prior ACT r < 0.016 attribution lacks a verified source. Sensitivities
+and branch cutoffs below are historical scenario inputs, not verified
+instrument forecasts, likelihoods, observational verdicts, or a certified
+readiness protocol. Tensor comparison requires an independent pivot and
+likelihood audit.
 """
 from __future__ import annotations
-import numpy as np
+import math
+from numbers import Real
 
 PILLAR = 764
-STATUS = 'CLOSED'
-EPISTEMIC_LABEL = 'DERIVED'
+STATUS = 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
+EPISTEMIC_LABEL = 'HISTORICAL_SCENARIO'
 
 # UM predictions
 R_UM = 0.0315
@@ -43,78 +22,77 @@ NS_UM = 0.9635
 NS_PDG = 0.9649
 NS_PDG_ERR = 0.0042
 
-# CMB-S4 projected uncertainties
+# Historical scenario uncertainties; not independently verified forecasts.
 SIGMA_R_S4 = 0.003
 SIGMA_NS_S4 = 0.002
 SIGMA_R_SO = 0.005
 
-# Decision windows
-BRANCH_A_R_RANGE = (0.025, 0.040)   # strong support
-BRANCH_B_R_RANGE = (0.010, 0.025)   # tension
-BRANCH_C_R_MAX = 0.010              # falsified
-BRANCH_D_R_MIN = 0.040              # tension (over-predicts)
+# Historical, unvalidated scenario thresholds.
+BRANCH_A_R_RANGE = (0.025, 0.040)
+BRANCH_B_R_RANGE = (0.010, 0.025)
+BRANCH_C_R_MAX = 0.010
+BRANCH_D_R_MIN = 0.040
 
 
 def r_discrimination_power() -> dict:
-    """Number of sigma CMB-S4 can discriminate UM r=0.0315 from r=0."""
+    """Report arithmetic ratios without certifying instrument performance."""
     disc_s4 = R_UM / SIGMA_R_S4
     disc_so = R_UM / SIGMA_R_SO
     return {
         'r_um': R_UM,
         'sigma_r_s4': SIGMA_R_S4,
         'sigma_r_so': SIGMA_R_SO,
-        'discrimination_sigma_s4': disc_s4,
-        'discrimination_sigma_so': disc_so,
-        'decision_grade_s4': disc_s4 > 5.0,   # > 5σ is decision grade
-        'decision_grade_so': disc_so > 5.0,
+        'scenario_ratio_s4': disc_s4,
+        'scenario_ratio_so': disc_so,
+        'discrimination_sigma_s4': None,
+        'discrimination_sigma_so': None,
+        'decision_grade_s4': False,
+        'decision_grade_so': False,
+        'status': STATUS,
     }
 
 
 def ns_discrimination_power() -> dict:
-    """Improvement in n_s measurement and UM compatibility."""
+    """Report conditional offsets, not future measurements or compatibility."""
     tension_planck = abs(NS_UM - NS_PDG) / NS_PDG_ERR
     tension_s4 = abs(NS_UM - NS_PDG) / SIGMA_NS_S4
     return {
         'ns_um': NS_UM,
         'ns_pdg': NS_PDG,
-        'tension_planck_sigma': tension_planck,
-        'tension_s4_sigma': tension_s4,
-        'compatible_1sigma_planck': tension_planck < 1.0,
-        'compatible_1sigma_s4': tension_s4 < 1.0,
+        'scenario_offset_planck_units': tension_planck,
+        'scenario_offset_s4_units': tension_s4,
+        'tension_planck_sigma': None,
+        'tension_s4_sigma': None,
+        'compatible_1sigma_planck': None,
+        'compatible_1sigma_s4': None,
+        'status': 'COMPARISON_NOT_ASSESSED',
     }
 
 
 def verdict_routing(r_measured: float, r_error: float) -> str:
-    """Route a measured (r, σ_r) to a verdict branch."""
-    if r_measured < BRANCH_C_R_MAX:
-        return 'BRANCH_C_FALSIFIED'
-    elif r_measured < BRANCH_A_R_RANGE[0]:
-        # in tension zone
-        tension = abs(r_measured - R_UM) / r_error
-        if tension < 3.0:
-            return 'BRANCH_B_TENSION'
-        return 'BRANCH_C_FALSIFIED'
-    elif r_measured <= BRANCH_A_R_RANGE[1]:
-        return 'BRANCH_A_STRONG_SUPPORT'
-    else:
-        return 'BRANCH_D_OVER_PREDICTS'
+    """Validate a scenario input and withhold unaudited verdicts."""
+    for name, value in (('r_measured', r_measured), ('r_error', r_error)):
+        if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
+            raise ValueError(f'{name} must be a finite real number')
+    if r_error <= 0:
+        raise ValueError('r_error must be positive')
+    return STATUS
 
 
 def cmb_s4_simons_readiness() -> dict:
-    """Return decision-grade readiness protocol for CMB-S4 and SO."""
+    """Return historical scenarios without readiness or claim-update authority."""
     r_disc = r_discrimination_power()
     ns_disc = ns_discrimination_power()
 
-    # Route UM prediction through its own routing (should be Branch A)
     self_verdict = verdict_routing(R_UM, SIGMA_R_S4)
 
     return {
         'pillar': PILLAR,
-        'label': 'CMB_S4_READINESS_PROTOCOL_CERTIFIED',
+        'label': STATUS,
         'status': STATUS,
         'epistemic_label': EPISTEMIC_LABEL,
         'experiments': {
-            'CMB-S4': {'sigma_r': SIGMA_R_S4, 'sigma_ns': SIGMA_NS_S4, 'decision_grade': True},
+            'CMB-S4': {'sigma_r': SIGMA_R_S4, 'sigma_ns': SIGMA_NS_S4, 'decision_grade': False},
             'SO': {'sigma_r': SIGMA_R_SO, 'decision_grade': r_disc['decision_grade_so']},
         },
         'discrimination': {
@@ -122,23 +100,25 @@ def cmb_s4_simons_readiness() -> dict:
             'ns': ns_disc,
         },
         'verdict_branches': {
-            'A': {'range': BRANCH_A_R_RANGE, 'verdict': 'STRONG_SUPPORT'},
-            'B': {'range': BRANCH_B_R_RANGE, 'verdict': 'TENSION'},
-            'C': {'r_max': BRANCH_C_R_MAX, 'verdict': 'FALSIFIED'},
-            'D': {'r_min': BRANCH_D_R_MIN, 'verdict': 'TENSION_OVER_PREDICTS'},
+            'A': {'range': BRANCH_A_R_RANGE, 'verdict': None},
+            'B': {'range': BRANCH_B_R_RANGE, 'verdict': None},
+            'C': {'r_max': BRANCH_C_R_MAX, 'verdict': None},
+            'D': {'r_min': BRANCH_D_R_MIN, 'verdict': None},
         },
         'um_self_verdict': self_verdict,
-        'decision_window': 'CMB-S4 first data ~2028–2030; SO DR1 ~2026–2027',
+        'decision_window': None,
+        'claim_update_authorized': False,
+        'scenario_scope': 'Historical thresholds and sensitivities; not validated forecasts.',
         'honest_note': (
-            'ACT-r tension (r < 0.016 at ~2σ, Pillar 303) is IRREDUCIBLE within '
-            'braided 5D-EFT. CMB-S4 will definitively discriminate. '
-            'UM predicts Branch A; ACT data currently favours r < 0.025.'
+            'The historical ACT r < 0.016 attribution lacks a verified source. '
+            'No tensor verdict is authorized without a matched pivot, likelihood, '
+            'uncertainty model and independent source review.'
         ),
     }
 
 
 TEST_EXPECTATIONS = {
-    'scalar_checks': {'PILLAR': 764, 'STATUS': 'CLOSED'},
+    'scalar_checks': {'PILLAR': 764, 'STATUS': STATUS},
     'float_checks': {'R_UM': (0.030, 0.035), 'NS_UM': (0.960, 0.967)},
     'main_function': 'cmb_s4_simons_readiness',
     'required_symbols': [

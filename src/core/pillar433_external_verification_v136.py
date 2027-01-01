@@ -6,8 +6,8 @@
 PURPOSE
 ══════════════════════════════════════════════════════════════════════════════
 
-This pillar provides the updated single-point external verification package
-for the Unitary Manifold v13.6 sprint (Pillars 428–433).
+This module preserves historical v13.6 sprint labels; it does not independently
+verify their scientific claims or establish physical closure.
 
 Updates relative to v13.5 (Pillar 427):
     P428: DESI CPL internal-consistency audit — six issues documented and
@@ -27,7 +27,7 @@ Updates relative to v13.5 (Pillar 427):
           first discriminating observable is nEDM@SNS ~2028.
 
 Status:
-    EXTERNAL_VERIFICATION_COMPLETE_V136
+    HISTORICAL_VERIFICATION_INVENTORY_V136 (not external verification)
 
 Theory, framework, and scientific direction: ThomasCory Walker-Pearson.
 Code architecture, test suites, document engineering, and synthesis:
@@ -51,7 +51,7 @@ __all__ = [
     'external_verification_report',
 ]
 
-PILLAR_STATUS: str = 'EXTERNAL_VERIFICATION_COMPLETE_V136'
+PILLAR_STATUS: str = 'HISTORICAL_VERIFICATION_INVENTORY_V136'
 VERSION: str = 'v13.6'
 CANONICAL_TEST_COUNT: int = 42658   # v13.5 canonical; v13.6 sprint adds ~370+
 
@@ -94,8 +94,8 @@ SPRINT_PILLARS: List[Dict] = [
     {
         'pillar': 433,
         'title': 'External Verification Package v13.6',
-        'status': 'EXTERNAL_VERIFICATION_COMPLETE_V136',
-        'label_delta': 'All canonical truth surfaces updated to v13.6',
+        'status': PILLAR_STATUS,
+        'label_delta': 'Historical v13.6 inventory; current truth surfaces require reassessment',
         'adjacency': False,
     },
 ]
@@ -103,7 +103,7 @@ SPRINT_PILLARS: List[Dict] = [
 
 def admissions_status_table() -> List[Dict]:
     """Return the full 13-admission status table for v13.6 external verification."""
-    return [
+    return [{**row, 'scope': 'HISTORICAL_UNAUDITED_LABEL'} for row in [
         {
             'number': 1,
             'name': 'n_w = 5 uniqueness',
@@ -221,12 +221,12 @@ def admissions_status_table() -> List[Dict]:
             'callable': 'pillar406_ghy_boundary_c5_closure.admission_13_verdict()',
             'v136_note': 'unchanged from v13.5',
         },
-    ]
+    ]]
 
 
 def architecture_limits_table() -> List[Dict]:
     """Return the complete architecture-limits table for v13.6 external verification."""
-    return [
+    return [{**row, 'scope': 'HISTORICAL_UNAUDITED_LABEL'} for row in [
         {
             'domain': 'baryogenesis',
             'name': 'All 5 baryogenesis paths',
@@ -292,18 +292,18 @@ def architecture_limits_table() -> List[Dict]:
         },
         {
             'domain': 'tensor spectrum',
-            'name': 'r vs ACT DR6 tension',
-            'status': 'ARCHITECTURE_LIMIT',
-            'certifying_pillar': 'Pillar 396',
-            'honest_statement': 'r = 0.0315 is braid-fixed; perturbativity breaks at N=116 loops.',
-            'v136_note': 'unchanged from v13.5',
+            'name': 'tensor observational source audit',
+            'status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
+            'certifying_pillar': None,
+            'honest_statement': 'ACT 0.016 attribution and all-orders architecture limit are unverified.',
+            'v136_note': 'historical source claim withdrawn pending audit',
         },
-    ]
+    ]]
 
 
 def predictions_table() -> List[Dict]:
     """Return the 8 primary testable predictions for v13.6 external verification."""
-    return [
+    return [{**row, 'scope': 'HISTORICAL_UNAUDITED_LABEL'} for row in [
         {
             'prediction': 'CMB spectral index',
             'symbol': 'nₛ',
@@ -317,10 +317,10 @@ def predictions_table() -> List[Dict]:
             'prediction': 'Tensor-to-scalar ratio',
             'symbol': 'r',
             'um_value': '0.0315',
-            'current_data': '< 0.036 (BICEP/Keck); < 0.016 (ACT DR6)',
-            'agreement': 'CONSISTENT (BK); HIGH_TENSION (ACT)',
-            'status': 'HIGH_TENSION',
-            'falsification_window': 'SO DR1 ~2027',
+            'current_data': 'BK XIII r_0.05 < 0.036 at 95% CL; ACT attribution unsupported',
+            'agreement': 'BK pivot and likelihood matching unaudited',
+            'status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
+            'falsification_window': 'Not established; historical SO schedule unverified',
         },
         {
             'prediction': 'Birefringence (primary sector)',
@@ -376,7 +376,7 @@ def predictions_table() -> List[Dict]:
             'status': 'CONFIRMED',
             'falsification_window': 'Discovery of 4th generation',
         },
-    ]
+    ]]
 
 
 def falsification_protocol() -> Dict:
@@ -404,9 +404,9 @@ def falsification_protocol() -> Dict:
             },
             {
                 'name': 'SO DR1 r',
-                'threshold': 'r < 0.016 confirmed at ≥ 2σ from SO alone',
+                'threshold': None,
                 'year': 2027,
-                'status': 'HIGH_TENSION (2.0σ)',
+                'status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
             },
             {
                 'name': 'JUNO Δm²₃₁',
@@ -465,6 +465,7 @@ def verify_unitary_manifold() -> Dict:
 
     return {
         'status': PILLAR_STATUS,
+        'scope': 'HISTORICAL_UNAUDITED_LABELS_NOT_EXTERNAL_VERIFICATION',
         'version': VERSION,
         'canonical_test_count': CANONICAL_TEST_COUNT,
         'sprint': SPRINT_PILLARS,
@@ -486,10 +487,10 @@ def verify_unitary_manifold() -> Dict:
         },
         'falsification': falsifier,
         'health': {
-            'admissions_all_closed': n_open == 0,
-            'n_confirmed_predictions': n_confirmed,
-            'n_high_tension': n_tension,
-            'framework_health': 'PASS' if n_open == 0 and n_confirmed >= 4 else 'REVIEW',
+            'admissions_all_closed': None,
+            'n_confirmed_predictions': None,
+            'n_high_tension': None,
+            'framework_health': 'NOT_ASSESSED',
         },
     }
 
@@ -498,15 +499,15 @@ def external_verification_report() -> str:
     """Return a human-readable external verification summary for v13.6."""
     result = verify_unitary_manifold()
     lines = [
-        f"Unitary Manifold External Verification — {result['version']}",
+        f"Historical Unitary Manifold Inventory — {result['version']} (not verification)",
         "=" * 60,
         f"Status: {result['status']}",
-        f"Canonical test count: {result['canonical_test_count']:,} (v13.5 baseline)",
+        f"Historical test count label: {result['canonical_test_count']:,} (not a current receipt)",
         "",
         f"Admissions: {result['admissions']['closed_or_assessed']} closed/assessed, "
         f"{result['admissions']['open']} open",
         f"Architecture limits: {result['architecture_limits']['total']} documented",
-        f"Predictions: {result['predictions']['confirmed']} confirmed, "
+        f"Historical prediction labels: {result['predictions']['confirmed']} confirmed, "
         f"{result['predictions']['high_tension']} high-tension",
         f"Framework health: {result['health']['framework_health']}",
         "",
