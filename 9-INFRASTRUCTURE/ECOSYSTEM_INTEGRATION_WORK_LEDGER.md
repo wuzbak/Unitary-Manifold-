@@ -114,6 +114,46 @@ scientific claim.
    retain open foundation obligations. This PR and its software checks do not
    certify framework-level physical closure or external empirical confirmation.
 
+## Checkpoint — CI follow-up, 2027-01-02T01:56:09Z
+
+### Findings and actions
+
+- The initial PR #1402 checks exposed that adding this tracked ledger also
+  changed Git-index-derived inventories. Ubuntu and macOS platform smoke plus
+  compactified preflight reported `Stale maps: monorepo_map.json`; the fast
+  batch had one divergence-ledger inventory mismatch (`tracked_files`).
+- Regenerated `COMPACTIFICATION/monorepo_map.json` and
+  `9-INFRASTRUCTURE/divergence_ledger.json` from the current Git index.
+- The initial `ledger-gate` rejected PR #1402's description because it omitted
+  the required honesty-gate fields. The description was amended to state the
+  score delta, open problems, verifiability limits, and residual unknowns.
+- PR #1401's previously pending `mutation-gate` subsequently passed in workflow
+  run `53223218063`, job `164818611778` (1h23m41s). This supersedes the pending
+  status in the earlier checkpoint; that earlier point-in-time receipt remains
+  unchanged.
+
+### Validation receipts
+
+- `python -m pytest tests/test_divergence_ledger.py COMPACTIFICATION/test_maps.py -q`
+  — **8 passed**.
+- `python COMPACTIFICATION/build_maps.py --check` — passed.
+- `python 9-INFRASTRUCTURE/generate_divergence_ledger.py --check` — passed.
+- `python TOOLS/audit/check_internal_links.py` — passed; 2,280 Markdown files
+  checked and all internal file links resolved.
+- `git diff --check` — passed.
+- The new generated inventory changes and PR-description correction have not yet
+  completed hosted CI on an updated PR head.
+
+### Remaining work
+
+1. Commit and push the refreshed inventories and this checkpoint to PR #1402;
+   then wait for its latest-head checks and address any independent failures.
+2. Confirm the effective merge policy and current `main`/PR head immediately
+   before landing; merge only after all required checks succeed.
+3. The 10 npm audit findings (7 moderate, 2 high, 1 critical) and live
+   Base44/Hugging Face parity remain separate, unresolved follow-ups. No
+   dependency manifests or external deployments were changed here.
+
 ## Continuation protocol
 
 For each subsequent session, append a timestamped checkpoint with the PR head

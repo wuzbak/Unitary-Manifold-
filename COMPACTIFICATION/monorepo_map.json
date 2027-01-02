@@ -2,11 +2,11 @@
   "format": "unitary-monorepo-map-v1",
   "scope": "repository entries in the Git index, including symlinks",
   "source": "git ls-files --cached",
-  "file_count": 8925,
+  "file_count": 8926,
   "lanes": {
     "az_ip": 2703,
     "compactification": 9,
-    "other": 5796,
+    "other": 5797,
     "psicat_articles": 357,
     "psicat_books": 60
   },
@@ -31,7 +31,7 @@
     "6-MONOGRAPH": 20,
     "7-OUTREACH": 979,
     "8-SAFETY": 8,
-    "9-INFRASTRUCTURE": 274,
+    "9-INFRASTRUCTURE": 275,
     "AGENTS.md": 1,
     "ALGEBRA_PROOF.py": 1,
     "AOS": 93,
@@ -30495,6 +30495,12 @@
     },
     {
       "path": "9-INFRASTRUCTURE/CRITICAL_FAILURE.md",
+      "top_level": "9-INFRASTRUCTURE",
+      "kind": "file",
+      "lane": "other"
+    },
+    {
+      "path": "9-INFRASTRUCTURE/ECOSYSTEM_INTEGRATION_WORK_LEDGER.md",
       "top_level": "9-INFRASTRUCTURE",
       "kind": "file",
       "lane": "other"

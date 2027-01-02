@@ -1,6 +1,6 @@
 {
   "authority": "This repository generator; external surfaces remain separately attributed",
-  "generated_at": "2027-01-01T23:29:21+00:00",
+  "generated_at": "2027-01-02T01:54:17+00:00",
   "rules": [
     "A file count is an inventory measurement, not a quality or capability score.",
     "No live web or Hugging Face surface is marked verified by a stale snapshot.",
@@ -87,7 +87,7 @@
         ".json": 297,
         ".kt": 151,
         ".lean": 161,
-        ".md": 2279,
+        ".md": 2280,
         ".py": 4467,
         ".rmeta": 78,
         ".timestamp": 99,
@@ -95,7 +95,7 @@
         ".yml": 71,
         "<none>": 290
       },
-      "tracked_files": 8925
+      "tracked_files": 8926
     },
     "webspace_snapshot": {
       "base44_agents": 7,
