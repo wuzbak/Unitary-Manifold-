@@ -28,6 +28,23 @@ scientific claim.
   protection could not be inspected with this session's permissions. Confirm
   effective required checks before merge; do not bypass them.
 
+## Checkpoint — post-merge verification, 2027-01-02T01:42:52Z
+
+- PR #1401 was merged by `wuzbak` at `2027-01-02T00:54:43Z`. Its head was
+  `a0d598a7bf44ce6b181d6388fac00ac50ff3eb02`; merge commit
+  `df6ea3b52e57b5939d3d209570fd4ce111989be4` is the current `main` tip.
+- The original PR's checks currently show 118 successful, 7 skipped, 1 in
+  progress, and 0 failed. The remaining check is `mutation-gate`; CodeQL,
+  full-core checkpoint execution, and the Windows package/smoke check are
+  successful. The mutation result is still pending and must not be reported as
+  passed.
+- The first ledger commit, `5f8757e17271a2135e557b132d766ee214950395`, was
+  pushed after PR #1401 merged. The `main` contents endpoint returned 404 for
+  this file, confirming that this commit is not part of that merge. A clean
+  branch, `integration/ecosystem-integration-ledger`, now starts at merge
+  commit `df6ea3b` and differs from `main` only by this ledger; it is the
+  follow-up needed to preserve the record on `main`.
+
 ### Work and decisions recorded
 
 - Promoted the integrated monorepo work in a 192-file change set, including
@@ -79,12 +96,12 @@ scientific claim.
 
 ### Open follow-ups
 
-1. Let all checks on the ledger-inclusive PR head finish. Resolve every failure;
-   skipped checks are not passes. Recheck the head SHA and `main` SHA before
-   merging.
-2. Merge only after the effective required checks and repository merge policy
-   are confirmed. Then verify PR #1401 is merged and record its merge commit SHA
-   in a new dated entry.
+1. Confirm the remaining `mutation-gate` for PR #1401 concludes; if it fails,
+   assess the reported mutation before treating the merged source as clear.
+2. Run checks on the ledger-only follow-up PR. Merge it only after the effective
+   required checks and repository merge policy are confirmed; skipped checks
+   are not passes. Recheck the follow-up head SHA and current `main` SHA before
+   landing.
 3. When authorized live access is available, separately verify the Base44
    webspace and Wuzbak/AxiomZero Hugging Face Spaces: capture source revision,
    deployment/build receipt, backend boundary, and observed capability. Do not
@@ -101,9 +118,11 @@ scientific claim.
 
 For each subsequent session, append a timestamped checkpoint with the PR head
 and base SHAs, exact test commands and actual outcomes, CI states including
-skips/deselections, decisions made, and unresolved items. After landing, append
-the merge SHA and verify the recorded `main` state. Preserve earlier receipts
-as history rather than replacing them.
+skips/deselections, decisions made, and unresolved items. Record merge SHAs for
+the work being integrated and verify the resulting `main` state. The PR and
+commit containing this ledger are themselves the receipt for the ledger's
+revision; avoid a recursive update solely to record that final ledger merge.
+Preserve earlier receipts as history rather than replacing them.
 
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
