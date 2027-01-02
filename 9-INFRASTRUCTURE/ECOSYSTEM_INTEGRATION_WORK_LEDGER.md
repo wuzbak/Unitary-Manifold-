@@ -328,6 +328,11 @@ Preserve earlier receipts as history rather than replacing them.
   not a hosted deployment receipt. The Pages workflow now builds on pull
   requests without deploying, limits build jobs to 30 minutes, and verifies
   the published commit marker and representative pages after deployment.
+- PR Pages run `53325042956` built Jekyll successfully but failed to write the
+  revision marker into the root-owned output directory. The marker is now
+  created in the source before the container build so Jekyll copies it into
+  the artifact; this correction still requires a successful new CI run and
+  post-merge deployment.
 
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 

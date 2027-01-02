@@ -53,10 +53,29 @@ def test_pages_pull_requests_build_without_deployment_privileges() -> None:
     events = workflow.get("on") or workflow.get(True)
     assert "pull_request" in events
     assert workflow["permissions"].get("pages") == "read"
+    steps = workflow["jobs"]["build"]["steps"]
+    record = next(step for step in steps if step.get("name") == "Record built revision")
+    build = next(step for step in steps if step.get("name") == "Build with Jekyll")
+    assert steps.index(record) < steps.index(build)
+    assert '"$GITHUB_SHA" > pages-build-revision.txt' in record["run"]
     deploy = workflow["jobs"]["deploy"]
     assert deploy["if"] == "github.event_name != 'pull_request'"
     assert deploy["permissions"]["pages"] == "write"
     assert deploy["permissions"]["id-token"] == "write"
+
+
+@pytest.mark.skipif(os.name != "posix" or shutil.which("bash") is None, reason="Requires bash")
+def test_pages_revision_marker_is_created_without_overwriting_source(tmp_path: Path) -> None:
+    steps = _load("pages.yml")["jobs"]["build"]["steps"]
+    script = next(step["run"] for step in steps if step.get("name") == "Record built revision")
+    env = dict(os.environ, GITHUB_SHA="a" * 40)
+    first = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env, capture_output=True)
+    assert first.returncode == 0
+    marker = tmp_path / "pages-build-revision.txt"
+    assert marker.read_text(encoding="utf-8").strip() == env["GITHUB_SHA"]
+    second = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env, capture_output=True)
+    assert second.returncode != 0
+    assert marker.read_text(encoding="utf-8").strip() == env["GITHUB_SHA"]
 
 
 @pytest.mark.skipif(os.name != "posix" or shutil.which("bash") is None, reason="Requires bash")

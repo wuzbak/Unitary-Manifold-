@@ -23,13 +23,18 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Record built revision
+        run: |
+          if [ -e pages-build-revision.txt ]; then
+            echo "pages-build-revision.txt already exists in the source"
+            exit 1
+          fi
+          printf '%s\n' "$GITHUB_SHA" > pages-build-revision.txt
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
-      - name: Record built revision
-        run: printf '%s\n' "$GITHUB_SHA" > _site/pages-build-revision.txt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
