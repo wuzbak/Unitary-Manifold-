@@ -173,6 +173,82 @@ commit containing this ledger are themselves the receipt for the ledger's
 revision; avoid a recursive update solely to record that final ledger merge.
 Preserve earlier receipts as history rather than replacing them.
 
+## Checkpoint — merged ledger PR and Pages follow-up, 2027-01-02T03:56:26Z
+
+### Merge and mainline verification
+
+- PR #1402 merged at `3255ee7f5e81879491902fbe3f54ecb2094a4e22`, with PR head
+  `76c167cba9d548e5cf35298ad6e92fd2baa0ad16`; `main` points to the merge commit.
+- On that `main` SHA, CI, Tests, CodeQL Language Matrix, Status Drift Gate,
+  UM-SOS Registry Integrity, Lean 4 Formal Proofs, UM-ARTS Full Core Evidence,
+  and HF Spaces Canary completed successfully (latest relevant run IDs include
+  `53237914496`, `53237914389`, `53237914467`, `53237914444`,
+  `53237914384`, `53237914507`, `53237914378`, and `53241418151`).
+- GitHub Pages failed in run `53237914361` with
+  `Invalid Date: '"YYYY-MM-DD"' is not a valid datetime.` The same failure is
+  present on earlier `main` commits `df6ea3b` (run `53225917052`) and `a277033`
+  (run `53234182081`), so it predates PR #1402. At this checkpoint, the
+  merged PR's `mutation-gate` is still in progress; overall workflows are not
+  all green.
+
+### Pages diagnosis and scoped change
+
+- `7-OUTREACH/A Z PsiCat Literature/Whitepapers/WHITEPAPER_TEMPLATE.md:6`
+  contains the intentional front-matter placeholder `date: YYYY-MM-DD`. A
+  repository search found this as the only Markdown front-matter date matching
+  that placeholder.
+- The template was introduced in PR #1389. It is not a publishable page, so
+  `_config.yml` now excludes only this template; the template source remains
+  unchanged.
+- `ruby -e 'require "yaml"; c=YAML.load_file("_config.yml"); abort "template not excluded" unless c.fetch("exclude").include?("7-OUTREACH/A Z PsiCat Literature/Whitepapers/WHITEPAPER_TEMPLATE.md"); puts "Jekyll YAML parses and excludes the template"'`
+  — passed. `git diff --check` — passed.
+- `python COMPACTIFICATION/build_maps.py --check` and
+  `python 9-INFRASTRUCTURE/generate_divergence_ledger.py --check` — passed.
+- `python -m pytest tests/test_divergence_ledger.py COMPACTIFICATION/test_maps.py -q`
+  — **8 passed**. `python TOOLS/audit/check_internal_links.py` — **2,280
+  Markdown files checked; all internal file links resolved**.
+- A local diff scan for common credential patterns found no matches; no
+  dedicated path-based secret-scanning tool was available.
+- The official `ghcr.io/actions/jekyll-build-pages:v1.0.13` image's
+  `Jekyll::EntryFilter` confirmed the exact template path is excluded:
+
+  ```sh
+  docker run --rm -v '/workspaces/Unitary-Manifold-/wuzbak/pages-jekyll-fix:/github/workspace:ro' -w /github/workspace --entrypoint ruby ghcr.io/actions/jekyll-build-pages:v1.0.13 -rjekyll -e 'site = Jekyll::Site.new(Jekyll.configuration("source" => "/github/workspace")); filter = Jekyll::EntryFilter.new(site, site.source); path = "7-OUTREACH/A Z PsiCat Literature/Whitepapers/WHITEPAPER_TEMPLATE.md"; abort "not excluded" unless filter.excluded?(path); puts "Jekyll EntryFilter excludes the exact template path"'
+  ```
+
+  — passed. The full local build uses the same image and this command:
+
+  ```sh
+  docker run --rm -v '/workspaces/Unitary-Manifold-/wuzbak/pages-jekyll-fix:/github/workspace' -w /github/workspace -e GITHUB_PAGES=true -e GITHUB_WORKSPACE=/github/workspace -e GITHUB_REPOSITORY=wuzbak/Unitary-Manifold- -e GITHUB_REF=refs/heads/integration/pages-jekyll-template-fix -e GITHUB_SHA=3255ee7f5e81879491902fbe3f54ecb2094a4e22 -e INPUT_SOURCE=./ -e INPUT_DESTINATION=./_site -e INPUT_FUTURE=false -e INPUT_BUILD_REVISION=3255ee7f5e81879491902fbe3f54ecb2094a4e22 -e INPUT_VERBOSE=false ghcr.io/actions/jekyll-build-pages:v1.0.13
+  ```
+
+  It is still running at this checkpoint; this is not yet a successful
+  full-build receipt. No Pages deployment was triggered.
+
+### Remaining work
+
+1. Finish the full Pages build, record its result, and validate the PR before
+   merging the Jekyll exclusion.
+2. Wait for the merged ledger PR's `mutation-gate` to conclude and record its
+   terminal result; do not treat the in-progress check as a pass.
+3. Live Base44 and Hugging Face deployment/source parity remains unverified;
+   the HF Spaces Canary pass does not establish live-space parity. The 10 npm
+   audit findings (7 moderate, 2 high, 1 critical) remain untriaged.
+
+## Checkpoint — PR #1404 honesty-gate correction, 2027-01-02T04:02:21Z
+
+- PR #1404 is open from `integration/pages-jekyll-template-fix` at
+  `4bb8493b3a88f62de060d13028e54077fb80a320`, based on main
+  `3255ee7f5e81879491902fbe3f54ecb2094a4e22`.
+- Its first `ledger-gate` run (`53245125082`) failed because the PR body did
+  not contain the exact required phrases `No score inflation`, `No hidden open
+  problems`, `No unverifiable claims`, and `TOE score delta`. The PR description
+  was corrected to include those phrases; a new `ledger-gate` run was in
+  progress at this checkpoint. Do not treat the first failed run as a pass.
+- The full local Pages build using the official Jekyll builder remains in
+  progress. The focused `Jekyll::EntryFilter` check passed, but there is still
+  no full-build or post-merge deployment receipt.
+
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
 *Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*
