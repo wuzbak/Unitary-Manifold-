@@ -235,6 +235,20 @@ Preserve earlier receipts as history rather than replacing them.
    the HF Spaces Canary pass does not establish live-space parity. The 10 npm
    audit findings (7 moderate, 2 high, 1 critical) remain untriaged.
 
+## Checkpoint — PR #1404 honesty-gate correction, 2027-01-02T04:02:21Z
+
+- PR #1404 is open from `integration/pages-jekyll-template-fix` at
+  `4bb8493b3a88f62de060d13028e54077fb80a320`, based on main
+  `3255ee7f5e81879491902fbe3f54ecb2094a4e22`.
+- Its first `ledger-gate` run (`53245125082`) failed because the PR body did
+  not contain the exact required phrases `No score inflation`, `No hidden open
+  problems`, `No unverifiable claims`, and `TOE score delta`. The PR description
+  was corrected to include those phrases; a new `ledger-gate` run was in
+  progress at this checkpoint. Do not treat the first failed run as a pass.
+- The full local Pages build using the official Jekyll builder remains in
+  progress. The focused `Jekyll::EntryFilter` check passed, but there is still
+  no full-build or post-merge deployment receipt.
+
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
 *Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*
