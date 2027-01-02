@@ -1,0 +1,110 @@
+# Ecosystem Integration Work Ledger
+
+**Purpose:** preserve the decisions, evidence, CI state, and follow-up work for the
+monorepo/Base44/Hugging Face integration and the promotion to `main`. Entries are
+dated, point-in-time receipts. Append later outcomes; do not rewrite an earlier
+test result or treat a pending check as a pass.
+
+**Authority boundary:** the monorepo is the canonical source for this work.
+Base44 and Hugging Face are linked product surfaces that may use different
+backends and diverge in implementation. Repository snapshots, agent agreement,
+and successful tests do not prove a live deployment, external ownership, or
+scientific claim.
+
+## Checkpoint — 2027-01-02T00:50:38Z
+
+### Promotion receipt
+
+- Pull request: [#1401](https://github.com/wuzbak/Unitary-Manifold-/pull/1401),
+  `integration/annual-report-main-promotion` → `main`.
+- Observed base: `5405d61652a67ce2dad258716aa41055dbb02fdc`.
+- Observed head: `a0d598a7bf44ce6b181d6388fac00ac50ff3eb02`.
+- PR was open and mergeable, but `mergeStateStatus` was `UNSTABLE`; no merge was
+  performed. At this snapshot, checks were 104 successful, 7 in progress,
+  6 queued, 6 skipped, and 0 failed. This is not a final CI receipt. The ledger
+  is being added after this snapshot, so the resulting commit will create a new
+  head and require fresh checks before landing.
+- The repository rules endpoint for `main` returned no rules; legacy branch
+  protection could not be inspected with this session's permissions. Confirm
+  effective required checks before merge; do not bypass them.
+
+### Work and decisions recorded
+
+- Promoted the integrated monorepo work in a 192-file change set, including
+  [Book 60](../7-OUTREACH/A%20Z%20PsiCat%20Literature/Books/book-60-the-year-we-kept-the-light-on.md),
+  the repository-side Hugging Face portal, research-audit provenance, canonical
+  ledger corrections, and generated divergence inventory. Book 60 contains
+  thirteen chapters and is explicitly an editorial work written by GitHub
+  Copilot in PsiCat's voice, not a live PsiCat runtime output.
+- Kept Base44/Hugging Face parity claims bounded. The earlier inspection in
+  this workstream did not verify a live Base44 deployment or Hugging Face Space
+  ownership/deployment; do not infer either from repository mirrors. The portal
+  reads an immutable repository snapshot and must report unavailable data rather
+  than imply a live deployment.
+- Corrected the Windows PC Suite workflow to disable llama.cpp's independent
+  prebuilt-UI download. The subsequent Windows run completed CMake and installer
+  packaging, then exposed a PowerShell 5.1 ZIP extraction overload mismatch.
+  Commit `a0d598a` replaces `Expand-Archive` with the two-argument
+  .NET Framework `ZipFile.ExtractToDirectory` API, checks the archive exists,
+  and refuses a pre-existing extraction destination. The Windows smoke is being
+  rerun on that head.
+- Earlier corrective commits include `c827af5` (canonical status/changelog
+  ledger), `5a4ebf4` (historical-source audit provenance), `271e732` (test-only
+  Git-signing isolation), `b75b3dc` (disable upstream prebuilt UI assets), and
+  `2868a5f` (refresh generated divergence inventory and changelog version
+  parsing).
+
+### Validation receipts
+
+- At parent head `2868a5f`, the documented combined scope
+  `python -m pytest tests/ recycling/ "5-GOVERNANCE/Unitary Pentad/" -q`
+  completed with **65,992 passed, 72 skipped, 66 deselected, 0 failed** and
+  135 warnings in 13m41s. This is that combined scope only, not a whole-repository
+  clearance.
+- On the Windows extractor change at `a0d598a`, `npm test` in
+  `12-AZ-IP/45-axiomzero-pc-suite/` completed with **310 passed, 5 skipped,
+  0 failed** (315 total). The focused Node bootstrap file also passed all
+  4 tests.
+- `python3 TOOLS/checks/codeql_slices.py check` reported **4,467/4,467 tracked
+  files assigned**, with 0 policy exclusions and 0 files in no slice. The
+  CodeQL check later reported success after its matrix jobs ran.
+- Earlier focused receipts on the promotion branch include 11 audit-provenance
+  tests, 667 AZ ML program tests plus 42 passing subtests, 31 canonical-ledger
+  and divergence tests, 6 map tests, 5 workflow-contract tests, and a 2,279-file
+  internal Markdown-link audit with all links resolved.
+- The local dependency restore used the existing lockfile and did not change
+  manifests. `npm ci --ignore-scripts` reported 10 dependency audit findings
+  (7 moderate, 2 high, 1 critical); these were not triaged in this integration
+  task and remain a separate follow-up.
+
+### Open follow-ups
+
+1. Let all checks on the ledger-inclusive PR head finish. Resolve every failure;
+   skipped checks are not passes. Recheck the head SHA and `main` SHA before
+   merging.
+2. Merge only after the effective required checks and repository merge policy
+   are confirmed. Then verify PR #1401 is merged and record its merge commit SHA
+   in a new dated entry.
+3. When authorized live access is available, separately verify the Base44
+   webspace and Wuzbak/AxiomZero Hugging Face Spaces: capture source revision,
+   deployment/build receipt, backend boundary, and observed capability. Do not
+   claim parity or ownership without those records.
+4. Triage the 10 package audit findings in a separate dependency review; do not
+   run broad automatic upgrades as part of this promotion.
+5. Keep scientific scope separate from product integration. The current
+   `STATUS.md`, [`TIER_1_FORMAL.md`](../proof/TIER_1_FORMAL.md), and
+   [`foundation reassessment`](../docs/TRUTH_LAYER.md#foundation-reassessment)
+   retain open foundation obligations. This PR and its software checks do not
+   certify framework-level physical closure or external empirical confirmation.
+
+## Continuation protocol
+
+For each subsequent session, append a timestamped checkpoint with the PR head
+and base SHAs, exact test commands and actual outcomes, CI states including
+skips/deselections, decisions made, and unresolved items. After landing, append
+the merge SHA and verify the recorded `main` state. Preserve earlier receipts
+as history rather than replacing them.
+
+*Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
+
+*Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*
