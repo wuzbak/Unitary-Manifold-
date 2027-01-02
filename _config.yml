@@ -57,6 +57,11 @@ markdown: kramdown
 highlighter: rouge
 theme: minima
 
+# Minima otherwise scans every page for every navigation entry on every page.
+header_pages:
+  - STATUS.md
+  - FALLIBILITY.md
+
 kramdown:
   input: GFM
   hard_wrap: false

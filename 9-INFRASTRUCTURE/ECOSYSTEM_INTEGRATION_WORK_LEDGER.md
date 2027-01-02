@@ -309,6 +309,31 @@ Preserve earlier receipts as history rather than replacing them.
   separately been stopped after about 90 minutes without producing `_site`;
   that local interruption is not evidence about the still-running GitHub job.
 
+## Checkpoint — Pages build bottlenecks reproduced, 2027-01-02
+
+- Pages run `53249990222` was cancelled at the six-hour job limit; run
+  `53262362660` subsequently started and remained in its Jekyll step at the
+  time of this investigation. Neither run supplied a deployment receipt.
+- The official builder buffers its output until Jekyll exits. An unbuffered
+  reproduction and Ruby backtrace identified Minima's default header repeatedly
+  scanning the entire page collection while rendering each page. Explicit
+  header entries bound the navigation work.
+- The generated OX context pack also contained 1,546 names in one 64 KB
+  paragraph. Rendering that paragraph alone timed out after 20 seconds; the
+  same names in groups of 20 rendered in 0.42 seconds. The generator and
+  checked-in snapshot now use bounded paragraphs without changing the names
+  or their order.
+- A complete build with `ghcr.io/actions/jekyll-build-pages:v1.0.13` finished
+  locally in 194.559 seconds and produced 4,449 files. This is build evidence,
+  not a hosted deployment receipt. The Pages workflow now builds on pull
+  requests without deploying, limits build jobs to 30 minutes, and verifies
+  the published commit marker and representative pages after deployment.
+- PR Pages run `53325042956` built Jekyll successfully but failed to write the
+  revision marker into the root-owned output directory. The marker is now
+  created in the source before the container build so Jekyll copies it into
+  the artifact; this correction still requires a successful new CI run and
+  post-merge deployment.
+
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
 *Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*

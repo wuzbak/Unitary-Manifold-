@@ -48,6 +48,62 @@ def test_psicat_performance_gate_limits_pushes_to_main() -> None:
     assert _extract_branches("psicat-performance-gate.yml", "pull_request") == ["**"]
 
 
+def test_pages_pull_requests_build_without_deployment_privileges() -> None:
+    workflow = _load("pages.yml")
+    events = workflow.get("on") or workflow.get(True)
+    assert "pull_request" in events
+    assert workflow["permissions"].get("pages") == "read"
+    steps = workflow["jobs"]["build"]["steps"]
+    record = next(step for step in steps if step.get("name") == "Record built revision")
+    build = next(step for step in steps if step.get("name") == "Build with Jekyll")
+    assert steps.index(record) < steps.index(build)
+    assert '"$GITHUB_SHA" > pages-build-revision.txt' in record["run"]
+    deploy = workflow["jobs"]["deploy"]
+    assert deploy["if"] == "github.event_name != 'pull_request'"
+    assert deploy["permissions"]["pages"] == "write"
+    assert deploy["permissions"]["id-token"] == "write"
+
+
+@pytest.mark.skipif(os.name != "posix" or shutil.which("bash") is None, reason="Requires bash")
+def test_pages_revision_marker_is_created_without_overwriting_source(tmp_path: Path) -> None:
+    steps = _load("pages.yml")["jobs"]["build"]["steps"]
+    script = next(step["run"] for step in steps if step.get("name") == "Record built revision")
+    env = dict(os.environ, GITHUB_SHA="a" * 40)
+    first = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env, capture_output=True)
+    assert first.returncode == 0
+    marker = tmp_path / "pages-build-revision.txt"
+    assert marker.read_text(encoding="utf-8").strip() == env["GITHUB_SHA"]
+    second = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, env=env, capture_output=True)
+    assert second.returncode != 0
+    assert marker.read_text(encoding="utf-8").strip() == env["GITHUB_SHA"]
+
+
+@pytest.mark.skipif(os.name != "posix" or shutil.which("bash") is None, reason="Requires bash")
+@pytest.mark.parametrize(("mode", "expected"), [("current", True), ("stale", False), ("missing", False), ("insecure", False)])
+def test_pages_verification_rejects_stale_or_missing_deployments(
+    tmp_path: Path, mode: str, expected: bool
+) -> None:
+    deploy = _load("pages.yml")["jobs"]["deploy"]
+    script = next(step["run"] for step in deploy["steps"] if step.get("name") == "Verify published revision and pages")
+    curl = tmp_path / "curl"
+    curl.write_text(
+        '#!/bin/sh\ncase "$*" in\n'
+        '  *pages-build-revision.txt*) '
+        'if [ "$MODE" = stale ]; then printf stale; else printf "%s" "$EXPECTED_REVISION"; fi ;;\n'
+        '  *) [ "$MODE" != missing ] ;;\nesac\n',
+        encoding="utf-8",
+    )
+    curl.chmod(0o755)
+    sleep = tmp_path / "sleep"
+    sleep.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    sleep.chmod(0o755)
+    env = dict(os.environ, PATH=f"{tmp_path}:{os.environ['PATH']}", MODE=mode,
+               PAGE_URL="http://example.test/" if mode == "insecure" else "https://example.test/",
+               EXPECTED_REVISION="a" * 40)
+    result = subprocess.run(["bash", "-e", "-o", "pipefail", "-c", script], env=env, capture_output=True, text=True)
+    assert (result.returncode == 0) is expected
+
+
 def test_kernel_build_tracks_canonical_sources_and_preserves_release_failures() -> None:
     workflow = _load("kernel-ci.yml")
     events = workflow.get("on") or workflow.get(True)

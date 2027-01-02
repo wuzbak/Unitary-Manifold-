@@ -3,25 +3,33 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Record built revision
+        run: |
+          if [ -e pages-build-revision.txt ]; then
+            echo "pages-build-revision.txt already exists in the source"
+            exit 1
+          fi
+          printf '%s\n' "$GITHUB_SHA" > pages-build-revision.txt
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
@@ -31,6 +39,11 @@ jobs:
         uses: actions/upload-pages-artifact@v3
 
   deploy:
+    if: github.event_name != 'pull_request'
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -40,3 +53,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published revision and pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_REVISION: ${{ github.sha }}
+        run: |
+          root="${PAGE_URL%/}"
+          case "$root" in
+            https://*) ;;
+            *) echo "Invalid HTTPS Pages URL"; exit 1 ;;
+          esac
+          for attempt in $(seq 1 12); do
+            actual="$(curl --fail --silent --show-error --location --proto '=https' \
+              --proto-redir '=https' --max-time 20 "$root/pages-build-revision.txt")" || actual=""
+            if [ "$actual" = "$EXPECTED_REVISION" ]; then
+              break
+            fi
+            echo "Published revision not yet current (attempt $attempt/12)"
+            sleep 15
+          done
+          if [ "$actual" != "$EXPECTED_REVISION" ]; then
+            echo "Published Pages revision does not match $EXPECTED_REVISION"
+            exit 1
+          fi
+          for path in / /STATUS.html /FALLIBILITY.html /9-INFRASTRUCTURE/ox_full_context.html; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --retry 4 --retry-all-errors --retry-delay 10 \
+              --max-time 30 --output /dev/null "$root$path"
+          done
+          echo "Verified published Pages revision $EXPECTED_REVISION and representative pages."
