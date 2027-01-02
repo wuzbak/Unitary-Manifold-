@@ -6,6 +6,13 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { installNodeLts } = require("../lib/node-bootstrap.cjs");
 
+test("Windows Node archive extraction uses the supported .NET Framework overload", () => {
+  const script = fs.readFileSync(path.join(__dirname, "../scripts/extract-node.ps1"), "utf8");
+  assert.match(script, /\[System\.IO\.Compression\.ZipFile\]::ExtractToDirectory\(\$Archive,\s*\$Destination\)/);
+  assert.match(script, /Add-Type -AssemblyName System\.IO\.Compression\.FileSystem/);
+  assert.doesNotMatch(script, /\bExpand-Archive\b/);
+});
+
 function fixture(t, { corrupt = false, httpFailure = false, missingFiles = false } = {}) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "p45-node-bootstrap-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
