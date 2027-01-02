@@ -11,7 +11,7 @@ from src.core.pillar442_so_dr1_routing import (
 
 class TestPillarMetadata:
     def test_status_string(self):
-        assert PILLAR_STATUS == 'SO_DR1_ROUTING_CERTIFIED'
+        assert PILLAR_STATUS == 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
 
     def test_version(self):
         assert VERSION == 'v13.8'
@@ -33,23 +33,41 @@ class TestPillarMetadata:
 
 
 class TestRoutingLogic:
-    def test_strong_confirmation(self):
-        # r_meas close to UM prediction, small sigma
-        result = so_dr1_route(0.0315, 0.003)
-        assert result['label'] == 'PASS' or 'CONFIRMATION' in result['verdict']
+    @pytest.mark.parametrize("r,sigma,upper", [
+        (0.0315, 0.003, False),
+        (0.007, 0.002, False),
+        (0.010, 0.0, True),
+        (-0.002, 0.001, False),
+    ])
+    def test_routes_withhold_verdict(self, r, sigma, upper):
+        result = so_dr1_route(r, sigma, upper)
+        assert result['label'] == 'NOT_ASSESSED'
+        assert result['verdict'] == 'OBSERVATIONAL_COMPARISON_UNVERIFIED'
+        assert result['upper_limit_only'] is upper
+        assert result['sigma_detection'] is None
+        assert result['deviation_from_um'] is None
 
     def test_upper_limit_zero_sigma(self):
         # Upper limit mode: r=0 means upper limit only
-        with pytest.raises((ValueError, Exception)):
+        with pytest.raises(ValueError):
             so_dr1_route(0.0, 0.0)
 
-    def test_result_has_verdict(self):
-        result = so_dr1_route(0.0315, 0.003)
-        assert 'verdict' in result
+    @pytest.mark.parametrize("r,sigma,upper", [
+        (float('nan'), 0.003, False),
+        (0.01, float('inf'), False),
+        (0.01, -0.003, True),
+        (-0.01, 0.003, True),
+        (0.01, True, False),
+        (0.01, 0.003, 1),
+    ])
+    def test_invalid_inputs_rejected(self, r, sigma, upper):
+        with pytest.raises(ValueError):
+            so_dr1_route(r, sigma, upper)
 
     def test_result_has_preregistration_hash(self):
         result = so_dr1_route(0.0315, 0.003)
-        assert 'preregistration_hash' in result
+        assert result['hash_scope'] == 'HISTORICAL_LOCAL_PAYLOAD_ONLY'
+        assert result['preregistration_hash'] == PREREGISTRATION_HASH
 
     def test_tension_scenario(self):
         # Measured value far from UM prediction
@@ -70,6 +88,18 @@ class TestSensitivityProjection:
     def test_5year_sigma_smaller(self):
         r = so_dr1_sensitivity_projection()
         assert r['5year']['sigma_r'] < r['year1']['sigma_r']
+
+    def test_scenario_ratios_are_not_forecasts(self):
+        r = so_dr1_sensitivity_projection()
+        assert r['5year']['status'] == 'HISTORICAL_SCENARIO_ONLY'
+        assert r['5year']['will_detect_5sigma'] is None
+        assert r['falsification']['so_5year_can_falsify'] is None
+
+    def test_rehearsals_cover_upper_limit_without_claim_updates(self):
+        results = run_all_rehearsal_drills()
+        assert results['all_drills_pass']
+        assert results['scenarios']['F']['upper_limit_only']
+        assert all(item['label'] == 'NOT_ASSESSED' for item in results['scenarios'].values())
 
 
 class TestReport:

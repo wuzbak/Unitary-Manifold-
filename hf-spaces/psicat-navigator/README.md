@@ -2,12 +2,20 @@
 
 **AxiomZero Technologies & Consulting, SPC**
 
-The sovereign AI navigator for the Unitary Manifold Framework. This Space runs on HuggingFace and provides:
+An AI navigator for AxiomZero Technologies & Consulting, SPC. This Space
+provides:
 
 - **Chat** — Talk to PsiCat (powered by Llama-3.1-8B-Instruct via HF Inference API)
-- **Repo Status** — Live status from the GitHub repository (wuzbak/Unitary-Manifold-)
+- **Repo Status** — Commit-pinned status and product registry from the
+  repository (wuzbak/Unitary-Manifold-)
 - **About** — Framework overview, three layers, products
 - **Products** — Portal linking to all AxiomZero product Spaces
+
+The repository views read the GitHub branch revision once and fetch both JSON
+artifacts at that immutable commit. They identify repository records, not
+Hugging Face deployment health. The chat has no automatic repository retrieval;
+it discloses that boundary and directs users to the canonical truth layer and
+claim board. Base44's backend and this Space remain distinct implementations.
 
 ## Configuration
 
@@ -23,13 +31,18 @@ AxiomZero Design System:
 - JetBrains Mono for headings, Inter for body
 - Hard-angled containers, no rounded corners
 
-## Deploy
+## Deployment
 
 1. Create a new Space on HuggingFace: https://huggingface.co/new-space
 2. Name: `psicat-navigator`
 3. SDK: Gradio
 4. Set secret: `HUGGINGFACE_API_KEY`
-5. Upload files from this folder
+5. Upload files from this folder together with `hf-spaces/space_core/`.
+
+The repository deployment workflow also uploads `space_core/` to each Gradio
+Space. Its authenticated account controls the deployment destination; local
+source and README links do not establish which account currently hosts a
+Space.
 
 ---
 

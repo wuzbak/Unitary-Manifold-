@@ -1,5 +1,18 @@
 # DERIVATION_STATUS.md — Epistemic Status of Every Major Claim
 
+> **2027-01-01 evidence re-evaluation (post-v38.9; no new wave or pillar
+> allocation):** The integrated status audit narrows several historical
+> implementation labels. Pillars 1012–1013 do not establish 10D physical
+> branch selection; Pillars 1099 and 1112 remain blocked without real Lean
+> compiler receipts; observational comparisons in Pillars 357, 366, 425, 427,
+> 433, 442, 469, and 632 are unverified or limited to conditional mathematics;
+> Pillar 541 does not certify branch selection; and Pillar 552 is a historical
+> arXiv inventory, not a current sync. These corrections do not add a hardgate
+> result or physical closure. See the dated entry in
+> [`WAVE_CHANGELOG.md`](../docs/WAVE_CHANGELOG.md#2027-01-01-evidence-and-status-re-evaluation-no-new-wave)
+> for exact module statuses and limits, and [`TRUTH_LAYER.md`](../docs/TRUTH_LAYER.md)
+> for current claim scope. Earlier labels remain as historical records only.
+
 > **Current ledger: v38.9 — Sprint DE (2026-11-11).** Pillar 1138 derives
 > the quadratic action and physical-time radion/transverse-gauge equations
 > around a constant-radion Minkowski background, with the longitudinal Maxwell

@@ -1,0 +1,114 @@
+{
+  "authority": "This repository generator; external surfaces remain separately attributed",
+  "generated_at": "2027-01-01T23:29:21+00:00",
+  "rules": [
+    "A file count is an inventory measurement, not a quality or capability score.",
+    "No live web or Hugging Face surface is marked verified by a stale snapshot.",
+    "Different implementations may legitimately share contracts while retaining separate code."
+  ],
+  "schema": "axiomzero.divergence-ledger/v1",
+  "surfaces": {
+    "huggingface_code": {
+      "application_directories": 23,
+      "application_source_dirs": [
+        "axiom-apps",
+        "axiom-journalist",
+        "axiomzero-portal",
+        "az-ip",
+        "az-os",
+        "az-tools",
+        "cmb-calc-space",
+        "corporate",
+        "delphi-oracle",
+        "dnd-assistant",
+        "falsification-lab",
+        "film-companion",
+        "geo-monitor",
+        "knowledge-hub",
+        "lean4-registry",
+        "oracle-space",
+        "psicat-navigator",
+        "sdr-radio",
+        "space-weather",
+        "terra-os",
+        "training-gym",
+        "unitary-manifold-showcase",
+        "vqe-sandbox"
+      ],
+      "dataset_directories": [
+        "um-knowledge-dataset"
+      ],
+      "local_readme_declared_live_space_count": null,
+      "scope": "Local hf-spaces source tree only; not a live Hugging Face account inventory.",
+      "shared_or_non_app_directories": [
+        "space_core"
+      ],
+      "space_metadata_directories": [
+        {
+          "name": "axiom-apps",
+          "sdk": "gradio"
+        },
+        {
+          "name": "az-ip",
+          "sdk": "gradio"
+        },
+        {
+          "name": "az-os",
+          "sdk": "gradio"
+        },
+        {
+          "name": "az-portal",
+          "sdk": "static"
+        },
+        {
+          "name": "az-tools",
+          "sdk": "gradio"
+        },
+        {
+          "name": "geo-monitor",
+          "sdk": "gradio"
+        },
+        {
+          "name": "oracle-space",
+          "sdk": "gradio"
+        },
+        {
+          "name": "vqe-sandbox",
+          "sdk": "gradio"
+        }
+      ]
+    },
+    "repository": {
+      "numbered_products": 46,
+      "path_scope": "Git index only; untracked and unstaged paths are excluded.",
+      "top_suffixes": {
+        ".d": 89,
+        ".html": 101,
+        ".json": 297,
+        ".kt": 151,
+        ".lean": 161,
+        ".md": 2279,
+        ".py": 4467,
+        ".rmeta": 78,
+        ".timestamp": 99,
+        ".xml": 75,
+        ".yml": 71,
+        "<none>": 290
+      },
+      "tracked_files": 8925
+    },
+    "webspace_snapshot": {
+      "base44_agents": 7,
+      "base44_entities": 91,
+      "base44_functions": 190,
+      "base44_workflows": 43,
+      "component_files": 676,
+      "lib_modules": 222,
+      "live_surface": "NOT_CURRENTLY_VERIFIED",
+      "routes": 60,
+      "snapshot": "12-AZ-IP/20-psicat-navigator/ox_navigator/engine/data/raw/machine_index_2026-10-07.json.gz",
+      "snapshot_available": true,
+      "snapshot_generated_at": "2026-10-07T23:27:16.012Z"
+    }
+  }
+}

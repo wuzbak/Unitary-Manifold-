@@ -239,7 +239,7 @@ def _sentence(text: str, match: re.Match) -> str:
 
 
 def check_claims(works: list[dict[str, Any]], registry: dict[str, Any]) -> list[dict[str, Any]]:
-    """Each row: rule, work, verdict (consistent / contradicts / omits / stale), evidence, authority."""
+    """Return pattern-based claim rows, including unverified and unsupported results."""
     physics = registry.get("physics", {})
     rows: list[dict[str, Any]] = []
 
@@ -271,13 +271,16 @@ def check_claims(works: list[dict[str, Any]], registry: dict[str, Any]) -> list[
                 f"|0.9649 - {physics.get('cmb_spectral_index_n_s')}| / 0.0042 = {pull:.2f} sigma")
         if re.search(r"r\s*~?=\s*0\.0315", flat):
             m = re.search(r"r\s*~?=\s*0\.0315", flat)
-            mentions_act = bool(re.search(r"0\.016|ACT DR6", flat))
-            if not mentions_act and exp_r.get("status") == "HIGH_TENSION":
-                says_holds = bool(re.search(r"prediction holds|falls within (?:this|the observational) bound", flat))
-                add("R-STATUS", work, "contradicts" if says_holds else "omits", _snippet(flat, m),
-                    f"{exp_r.get('id')} status {exp_r.get('status')}: {exp_r.get('verdict')}")
+            says_holds = bool(re.search(r"prediction holds|falls within (?:this|the observational) bound", flat))
+            status = exp_r.get("status")
+            if status == "HIGH_TENSION":
+                verdict = "contradicts" if says_holds else "omits"
+            elif status == "CONSISTENT":
+                verdict = "consistent"
             else:
-                add("R-STATUS", work, "consistent", _snippet(flat, m), f"{exp_r.get('id')} {exp_r.get('status')}")
+                verdict = "unsupported" if says_holds else "unverified"
+            add("R-STATUS", work, verdict, _snippet(flat, m),
+                f"{exp_r.get('id')} status {status}: {exp_r.get('verdict')}")
         for m in re.finditer(r"k_CS\s*=\s*(\d+)(?![\d²^])", flat):
             value = int(m.group(1))
             pairs = {(int(a), int(b)) for a, b in re.findall(r"\((\d),\s*(\d)\)", flat)}
@@ -354,7 +357,8 @@ def build_corrections(claims: list[dict[str, Any]], registry: dict[str, Any]) ->
     cmb_gate = _gate(registry, "CMB_AMP_CONFIRMED_IRREDUCIBLE")
     wording = {
         "R-STATUS": (f"Status of r = 0.0315 is {exp_r.get('status')}: {exp_r.get('verdict')} "
-                     f"Kill condition: {exp_r.get('kill_condition', 'see registry')}."),
+                     f"Historical routing threshold: {exp_r.get('kill_condition', 'see registry')}. "
+                     f"{exp_r.get('kill_condition_scope', 'Threshold requires independent verification.')}"),
         "CMB-IRREDUCIBLE": (f"The CMB amplitude question is open, not irreducible. {cmb_gate.get('description')} "
                             f"Normalisation: {assessment.get('cmb_normalization')}"),
         "DESI-LABEL": (f"Status {exp_desi.get('status')} (monitored under DESI_DR3_MONITORING): {exp_desi.get('verdict')}"),
@@ -371,7 +375,7 @@ def build_corrections(claims: list[dict[str, Any]], registry: dict[str, Any]) ->
             "inputs, no further parameter is adjusted."),
     }
     issue = {
-        "R-STATUS": "States or implies the r prediction is in good standing; the registry rates it under high tension.",
+        "R-STATUS": "The observational status of the r prediction requires qualification against the current registry.",
         "CMB-IRREDUCIBLE": "Repeats an irreducibility inference the registry has withdrawn as invalid.",
         "DESI-LABEL": "Uses a status label the registry does not assign to this lane.",
         "DESI-SCOPE": "Describes a tension drawn from three data combinations as coming from one experiment.",
@@ -469,17 +473,20 @@ def audit_exports(exports: dict[str, str] | None = None, index: dict[str, Any] |
     def where(rows: list[dict[str, Any]]) -> str:
         return "; ".join(f"#{r['position']} '{r['work']}': \"{r['evidence'][:160]}\"" for r in rows[:3])
 
-    r_rows = sorted(claim_rows("R-STATUS"), key=lambda r: r["verdict"] != "contradicts")
+    r_rows = sorted(
+        claim_rows("R-STATUS", verdicts=("contradicts", "omits", "unverified", "unsupported")),
+        key=lambda r: r["verdict"] not in ("contradicts", "unsupported"),
+    )
     if r_rows:
-        asserting = [r for r in r_rows if r["verdict"] == "contradicts"]
+        asserting = [r for r in r_rows if r["verdict"] in ("contradicts", "unsupported")]
         findings.append(_finding(
-            "PX-R-TENSION-OMITTED", "high" if asserting else "medium",
-            "Articles say the r prediction holds without the ACT DR6 tension",
-            f"{len(asserting)} article(s) state r = 0.0315 holds against BICEP/Keck r < 0.036 alone; "
-            f"{len(r_rows) - len(asserting)} more list r = 0.0315 with no status. {where(r_rows)}. "
+            "PX-R-OBSERVATION-UNVERIFIED", "high" if asserting else "medium",
+            "Articles need a source-qualified tensor comparison",
+            f"{len(asserting)} article(s) make a detected unsupported or contradictory status assertion; "
+            f"{len(r_rows) - len(asserting)} more require status qualification. {where(r_rows)}. "
             f"Registry: {r_rows[0]['authority']}",
-            "Revise these articles to state the current status: consistent with BICEP/Keck and SPT-3G, under high "
-            "tension with ACT DR6 r < 0.016."))
+            "Describe r = 0.0315 as an implementation output; observational comparison is unverified until "
+            "the model's pivot and likelihood conventions are reconciled with a sourced bound."))
     cmb_rows = claim_rows("CMB-IRREDUCIBLE")
     if cmb_rows:
         findings.append(_finding(

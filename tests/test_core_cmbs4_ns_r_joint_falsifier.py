@@ -41,57 +41,51 @@ class TestNsTension:
         result = ns_tension(0.975, 0.001)
         assert result["in_falsification_window"] is False
 
-    def test_falsified_only_when_precision_sufficient(self):
-        # Outside window but big sigma → not falsified
-        result = ns_tension(0.950, 0.010)
-        assert result["falsified"] is False
-        # Outside window + small sigma → falsified
-        result2 = ns_tension(0.950, 0.0005)
-        assert result2["falsified"] is True
+    @pytest.mark.parametrize("sigma", [0.010, 0.0005])
+    def test_no_observational_falsification(self, sigma):
+        assert ns_tension(0.950, sigma)["falsified"] is None
 
 
 class TestRTension:
-    def test_r_bicep_consistent(self):
-        # r < 0.036 (BICEP/Keck) → should be consistent
-        result = r_tension(0.018, 0.012)
-        assert not result["falsified_too_high"]
+    @pytest.mark.parametrize("r,sigma", [
+        (0.018, 0.012), (0.005, 0.001), (0.050, 0.003), (UM_R, 0.002),
+    ])
+    def test_comparison_is_withheld(self, r, sigma):
+        result = r_tension(r, sigma)
+        assert result["falsified"] is None
+        assert result["falsified_too_low"] is None
+        assert result["falsified_too_high"] is None
+        assert result["tension_sigma"] is None
 
-    def test_r_too_low_falsified(self):
-        # r = 0.005 ± 0.001 → upper 3σ = 0.008 < 0.010 → falsified
-        result = r_tension(0.005, 0.001)
-        assert result["falsified_too_low"] is True
-
-    def test_r_too_high_falsified(self):
-        # r = 0.050 ± 0.003 → lower 3σ = 0.041 > 0.036 → falsified
-        result = r_tension(0.050, 0.003)
-        assert result["falsified_too_high"] is True
-
-    def test_um_r_not_falsified(self):
-        result = r_tension(UM_R, 0.002)
-        assert result["falsified"] is False
-
-    def test_r_tension_zero_at_um(self):
-        result = r_tension(UM_R, 0.002)
-        assert result["tension_sigma"] < 0.1
+    @pytest.mark.parametrize("value,sigma", [
+        (float("nan"), 0.01), (float("inf"), 0.01),
+        (0.01, float("nan")), (0.01, 0), (0.01, -0.01),
+    ])
+    def test_invalid_inputs_rejected(self, value, sigma):
+        with pytest.raises(ValueError):
+            r_tension(value, sigma)
 
 
 class TestJointNsRVerdict:
-    def test_um_prediction_gives_pass(self):
-        verdict = joint_ns_r_verdict(UM_NS, 0.002, UM_R, 0.001, "test", 2030)
-        assert verdict["route"] == "PASS"
+    @pytest.mark.parametrize("ns,ns_sigma,r,r_sigma", [
+        (UM_NS, 0.002, UM_R, 0.001),
+        (0.9649, 0.0042, 0.020, 0.012),
+        (0.9635, 0.002, 0.005, 0.001),
+        (0.950, 0.0005, UM_R, 0.001),
+    ])
+    def test_joint_decision_is_withheld(self, ns, ns_sigma, r, r_sigma):
+        verdict = joint_ns_r_verdict(ns, ns_sigma, r, r_sigma)
+        assert verdict["route"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert verdict["joint_sigma"] is None
+        assert verdict["claim_update_authorized"] is False
 
-    def test_planck_current_gives_pass(self):
-        verdict = joint_ns_r_verdict(0.9649, 0.0042, 0.020, 0.012, "Planck", 2024)
-        assert verdict["route"] == "PASS"
-
-    def test_falsification_below_r(self):
-        verdict = joint_ns_r_verdict(0.9635, 0.002, 0.005, 0.001, "CMB-S4", 2030)
-        assert verdict["route"] == "FALSIFIED"
-        assert "r" in " ".join(verdict["reason"]).lower() or "falsified" in verdict["status"].lower()
-
-    def test_ns_outside_window_at_precision_falsifies(self):
-        verdict = joint_ns_r_verdict(0.950, 0.0005, UM_R, 0.001, "Future", 2032)
-        assert verdict["route"] == "FALSIFIED"
+    @pytest.mark.parametrize("ns,sigma", [
+        (float("nan"), 0.001), (float("inf"), 0.001),
+        (0.96, float("nan")), (0.96, 0), (0.96, -0.001),
+    ])
+    def test_invalid_ns_rejected(self, ns, sigma):
+        with pytest.raises(ValueError):
+            joint_ns_r_verdict(ns, sigma, UM_R, 0.001)
 
     def test_result_has_required_keys(self):
         verdict = joint_ns_r_verdict(UM_NS, 0.002, UM_R, 0.001, "test", 2030)
@@ -125,16 +119,16 @@ class TestReadinessReport:
         report = cmbs4_readiness_report()
         assert len(report["projection_scenarios"]) == 3
 
-    def test_report_has_falsification_conditions(self):
+    def test_report_does_not_assert_falsification_conditions(self):
         report = cmbs4_readiness_report()
-        assert len(report["falsification_conditions"]) >= 3
+        assert report["falsification_conditions"] == []
 
-    def test_current_status_is_pass(self):
+    def test_current_status_is_unverified_without_fabricated_measurement(self):
         report = cmbs4_readiness_report()
-        assert report["current_status"]["route"] == "PASS"
+        assert report["current_status"]["route"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert "measurement" not in report["current_status"]
 
-    def test_worst_case_scenario_not_pass(self):
-        # Scenario 3: n_s high, r low → should be tension or falsified
+    def test_all_scenarios_withhold_verdicts(self):
         report = cmbs4_readiness_report()
-        worst = report["projection_scenarios"][2]
-        assert worst["route"] in ("TENSION", "FALSIFIED")
+        assert all(s["route"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+                   for s in report["projection_scenarios"])

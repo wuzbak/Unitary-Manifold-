@@ -6,7 +6,7 @@ colorTo: indigo
 sdk: static
 pinned: true
 license: other
-short_description: Full AxiomZero portal — apps, OS, engines, IP, knowledge
+short_description: Source portal and repository status links
 tags:
   - physics
   - kaluza-klein
@@ -16,15 +16,30 @@ tags:
   - portal
 ---
 
-# AxiomZero Open Science Portal — Hugging Face
+# AxiomZero Open Science Portal — Hugging Face source
 
-**Full webspace** for [axiomzerospc.org](https://axiomzerospc.org) — mirrored and extended on HF Spaces.
+This directory contains static portal source and a repository-maintained list
+of Hugging Face links for the AxiomZero ecosystem. It is not an account-wide
+inventory and does not establish that any linked Space is currently deployed,
+running, owned by a particular account, or in parity with axiomzerospc.org.
 
-Status source: **`9-INFRASTRUCTURE/um_live_status.json`** (canonical live version/tests/Lean4/pillars; no hardcoded snapshots).
+The page resolves one GitHub `main` commit, then reads both
+`9-INFRASTRUCTURE/um_live_status.json` and `12-AZ-IP/IP_REGISTRY.json` at
+that immutable revision. The catalog links each registry entry to the same
+revision and displays the recorded status date and commit. Those values are
+not a live CI result, deployment health check, or scientific confirmation.
+Fetch and validation errors are displayed as unavailable, not replaced with
+cached success-shaped values. The repository's
+[`hf-spaces/README.md`](../README.md) describes the shared commit-pinned
+reader and its limits.
 
-## Spaces in this Organization
+## Links recorded in this source
 
-| Space | Description |
+The entries below are links and descriptions retained in this portal source;
+verify each destination, account owner, current revision, and runtime
+independently before describing it as live.
+
+| Listed destination | Source description |
 |-------|-------------|
 | [az-portal](https://huggingface.co/spaces/axiomzero/az-portal) | This portal — hub for all spaces |
 | [oracle-space](https://huggingface.co/spaces/axiomzero/oracle-space) | Grand Synthesis Engine + OX Alpha |

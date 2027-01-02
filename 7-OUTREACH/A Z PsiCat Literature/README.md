@@ -4,8 +4,8 @@ This folder is the curated PsiCat editorial lane for outreach.
 
 ## Structure
 
-- `Books/` — **59 individual, complete books**, one Markdown file per book:
-  50 narrative rewrites and 9 original commissioned works.
+- `Books/` — **60 individual, complete books**, one Markdown file per book:
+  50 narrative rewrites and 10 original commissioned works.
 - `Articles/` — short-form narrative rewrites (tight, readable, precise)
 - [`Whitepapers/`](Whitepapers/README.md) — a separate, source-grounded set of
   22 focused papers across seven categories; editorial self-checks are complete,
@@ -39,7 +39,8 @@ Each piece is:
 
 Books 51, 52 and 53 are original commissioned works, not rewrites. They were authored by PsiCat (Merlin) on Base44 in collaboration with the steward, ThomasCory Walker-Pearson, as field tests of PsiCat outside this repository, and were committed here by the steward. Later original works identify their own production provenance; the Base44 origin of Books 51–53 must not be inferred for other commissions. Because no substack source exists for original commissions, they follow a separate contract instead of the rewrite contract above. Each file carries:
 - the marker `PsiCat Original Work v1 · Series/Season One`
-- the AxiomZero commissioned-work credit (investigated and written by PsiCat Ai)
+- an AxiomZero commissioned-work credit with the actual production
+  attribution; an editorial voice is not by itself a runtime authorship claim
 - an explicit `Original-work provenance:` line stating that the piece is not a rewrite
 
 No grounded rewrite source is assigned to these works, because none exists. Book 51 names the substack source it builds on as a grounding source, not as a rewrite source.
@@ -65,7 +66,7 @@ Books 1–52 are unchanged; no books have been combined with one another.
 
 Coverage so far: **50 / 50 rewrite books**, **357 / 357 articles**.
 
-Original works (not rewrites): **11** — Books 51, 52, 53, 54, 55, 56, 57, 58, 59; Articles 353, 354.
+Original works (not rewrites): **12** — Books 51–60; Articles 353, 354.
 
 ### Books
 
@@ -133,6 +134,7 @@ Original works (not rewrites): **11** — Books 51, 52, 53, 54, 55, 56, 57, 58, 
 9. [`book-57-axiomzero-applied-sciences-and-intellectual-properties.md`](Books/book-57-axiomzero-applied-sciences-and-intellectual-properties.md) — *AxiomZero Applied Sciences and Intellectual Properties* (complete single-volume original commissioned manuscript with six internal sections; all 45 canonical products, their integration boundaries, applied-science aims, and the separately pinned AZ ML master-plan development branch).
 10. [`book-58-the-state-of-the-manifold.md`](Books/book-58-the-state-of-the-manifold.md) — *The State of the Manifold: The AxiomZero Monorepo* (complete single-volume original commissioned manuscript with six internal sections; scientific foundations, formal and observational evidence, independent governance, applied domains, publication, engineering, holistic strengths, weaknesses, and next decisions).
 11. [`book-59-the-work-between-the-equations.md`](Books/book-59-the-work-between-the-equations.md) — *The Work Between the Equations* (original commissioned synthesis of cross-domain coordination, PsiCat publications, Base44 webspace boundaries, Markdown/RAG context reuse, and the project's value independent of a future LiteBIRD outcome; researched with the local RAG index and the supplied Nov. 10 publication export, with no external PsiCat inference or live-site verification claimed).
+12. [`book-60-the-year-we-kept-the-light-on.md`](Books/book-60-the-year-we-kept-the-light-on.md) — *The Year We Kept the Light On* (full-length 13-chapter original year-in-review narrative, composed by GitHub Copilot in PsiCat's editorial voice; user assertions, source timing and evidence boundaries are explicit. Not a statutory or financial report; no PsiCat runtime authorship claimed).
 
 ### Articles
 

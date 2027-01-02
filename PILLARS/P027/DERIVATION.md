@@ -5,6 +5,14 @@
 **Theory:** ThomasCory Walker-Pearson  
 **Documentation:** GitHub Copilot (AI)
 
+> **Current scope:** This is a historical model narrative, not a verified
+> physical derivation or observational closure. The selected parameters and
+> physical reduction remain under audit. The numerical r comparison has not
+> been matched to the published pivot and likelihood; the β values below
+> differ from the current `braided_winding.py` scenario. See
+> [`docs/R_TENSION_FORMAL_STATUS.md`](../../docs/R_TENSION_FORMAL_STATUS.md)
+> and [`docs/TRUTH_LAYER.md`](../../docs/TRUTH_LAYER.md).
+
 ---
 
 ## 1 · Physical Motivation
@@ -30,10 +38,9 @@ $$c_s = \frac{49 - 25}{49 + 25} = \frac{24}{74} = \frac{12}{37} \approx 0.324$$
 ### Translation from code
 
 ```python
-# src/core/braided_winding.py
-def sound_speed_from_braid(n1, n2):
-    k_cs = n1**2 + n2**2
-    return (n2**2 - n1**2) / k_cs          # c_s = (n₂²−n₁²)/k_CS
+from src.core.braided_winding import braided_sound_speed
+
+c_s = braided_sound_speed(5, 7, 74)
 ```
 
 This is **not** a fit — it is a mathematical consequence of the braid
@@ -70,7 +77,8 @@ where $\varepsilon = (V'/V)^2/2$ evaluated at $\phi^*$.  This gives:
 
 $$r_\mathrm{braided} \approx \mathbf{0.0315}$$
 
-BICEP/Keck 2022 bound: $r < 0.036$ ✓
+BICEP/Keck XIII reports $r_{0.05} < 0.036$ at 95% confidence; the model's
+pivot and likelihood have not been matched to this bound.
 
 ### 3.3 Birefringence Angle $\beta$
 
@@ -85,36 +93,31 @@ LiteBIRD target window $[0.22°, 0.38°]$: both values inside ✓
 
 ---
 
-## 4 · Degeneracy Argument: Why 5D Topology Is Required
+## 4 · Projection-Degeneracy Scenario
 
-A generic 4D EFT with 3 free parameters can always fit 3 observables — no
-predictive content.  The UM uses 2 integers $(n_1, n_2)$ that lock all three
-via the chain above.  The probability that a random 4D EFT prior satisfies
-the constraint $c_s = 12/37 \equiv (n_2^2 - n_1^2)/k_\mathrm{CS}$ is:
+The historical projection scan counts points passing specified finite-scan
+cuts and reports a nominal resolution-box volume divided by a chosen prior
+volume. Its boxes are not clipped or unioned, and the $n_s$ and $r$ prior
+ranges are not selection cuts. The resulting ratio is **not a probability**,
+statistical significance, or a demonstration that 5D topology is required.
+Independent parameter selection and a physical derivation remain open.
 
-$$f_\mathrm{tuning} \approx 4 \times 10^{-4}$$
-
-(roughly 1 in 2400).  No 4D mechanism naturally produces this value.
-
-### Translation from code
+### Current code entry point
 
 ```python
-# src/core/braided_winding.py
-def birefringence_projection_degeneracy_fraction():
-    # Returns ~4e-4: fraction of 4D EFT prior satisfying c_s = 12/37
-    ...
+from src.core.braided_winding import projection_degeneracy_fraction
 ```
 
 ---
 
 ## 5 · Summary Table
 
-| Observable | Prediction | Measurement | Status |
+| Observable | Scenario output | Comparator / registered window | Status |
 |-----------|-----------|-------------|--------|
-| $n_s$ | 0.9635 | $0.9649 \pm 0.0042$ | 0.33σ ✓ |
-| $r$ | 0.0315 | $< 0.036$ | in window ✓ |
-| $\beta$ (5,7) | 0.331° | $[0.22°, 0.38°]$ | in window ✓ |
-| $\beta$ (5,6) | 0.273° | $[0.22°, 0.38°]$ | in window ✓ |
+| $n_s$ | 0.9635 | $0.9649 \pm 0.0042$ | Numerical offset |
+| $r$ | 0.0315 | $< 0.036$ | Numerical cutoff; observational comparison unverified |
+| $\beta$ (5,7) | 0.331° | $[0.22°, 0.38°]$ | Registered window, not a measurement |
+| $\beta$ (5,6) | 0.273° | $[0.22°, 0.38°]$ | Registered window, not a measurement |
 
 **Falsification:** LiteBIRD (launch ~2032).  Any $\beta$ outside
 $[0.22°, 0.38°]$, or landing in the gap $[0.29°, 0.31°]$, falsifies both
@@ -126,11 +129,10 @@ braid pairs simultaneously.
 
 ```python
 from src.core.braided_winding import (
-    sound_speed_from_braid,
-    ns_from_braid,
-    r_braided,
-    beta_birefringence,
-    birefringence_projection_degeneracy_fraction,
+    braided_ns_r,
+    braided_sound_speed,
+    birefringence_scenario_scan,
+    projection_degeneracy_fraction,
 )
 ```
 

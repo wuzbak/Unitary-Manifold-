@@ -10,6 +10,18 @@
 *Epistemic category: **P** (physics derivation with quantitative predictions).*
 *v9.29, May 2026.*
 
+> **Current scope correction:** This rewrite preserves a historical derivation
+> narrative, not an independently verified physical derivation. The displayed
+> sum-of-squares identity is algebraically valid when n₁+n₂ ≠ 0, conditional
+> on the stated anomaly and APS formulas; it does not establish those physical
+> formulas or the selection of (5,7). The current implementation also
+> documents a radius chosen to reproduce a level near 74 for a β target, so
+> independent parameter selection is not established. The article's claims
+> that the level was uniquely derived and that the listed physical reductions
+> are settled remain open to source and derivation audit. See
+> [`docs/R_TENSION_FORMAL_STATUS.md`](../../../docs/R_TENSION_FORMAL_STATUS.md)
+> and [`docs/TRUTH_LAYER.md`](../../../docs/TRUTH_LAYER.md).
+
 ---
 
 ## The Gap Between Pillars

@@ -105,7 +105,8 @@ class TestBraidedWindingChain:
         assert "c_s" in r_pred
         assert "r_braided" in r_pred
         assert "r_nlo" in r_pred
-        assert r_pred["free_parameters"] == 0
+        assert r_pred["free_parameters"] is None
+        assert r_pred["central_matches_chain"] is False
 
     def test_r_prediction_matches_central(self):
         r_pred = r_um_prediction()
@@ -119,25 +120,25 @@ class TestTensionAnalysis:
 
     def test_tension_level(self):
         tension = act_dr6_tension_analysis()
-        assert tension["tension_level"] == "HIGH_TENSION"
+        assert tension["tension_level"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
-    def test_r_um_exceeds_bound(self):
+    def test_act_bound_unverified(self):
         tension = act_dr6_tension_analysis()
-        assert tension["r_um"] > tension["r_act_dr6_upper_95cl"]
+        assert tension["r_act_dr6_upper_95cl"] is None
+        assert tension["historical_scenario_target"] == pytest.approx(0.016)
 
-    def test_excess_factor_approx_two(self):
+    def test_no_observational_excess_factor(self):
         tension = act_dr6_tension_analysis()
-        # r_UM/r_ACT = 0.0315/0.016 ≈ 2
-        assert 1.5 < tension["excess_factor"] < 3.0
+        assert tension["excess_factor"] is None
 
     def test_tension_estimate_sigma(self):
         tension = act_dr6_tension_analysis()
-        # Tension should be ~2–4σ estimate
-        assert 1.0 < tension["approximate_tension_sigma"] < 6.0
+        assert tension["approximate_tension_sigma"] is None
+        assert tension["sigma_act_estimate"] is None
 
     def test_falsification_condition_present(self):
         tension = act_dr6_tension_analysis()
-        assert "MEASURED" in tension["falsification_condition"]
+        assert "likelihood" in tension["falsification_condition"]
 
 
 class TestSODetection:
@@ -161,21 +162,27 @@ class TestSODetection:
 
 
 class TestRoutingProtocol:
-    def test_r_below_010_falsified(self):
-        result = route_so_dr1(r_measured=0.005, r_sigma=0.003, is_measurement=True)
-        assert result["verdict"] == "FALSIFIED"
+    @pytest.mark.parametrize("r,is_measurement", [
+        (0.005, True), (0.0315, True), (0.023, True), (0.060, True),
+        (0.015, False), (0.035, False),
+    ])
+    def test_routing_withholds_verdict_without_likelihood(self, r, is_measurement):
+        result = route_so_dr1(r_measured=r, r_sigma=0.003, is_measurement=is_measurement)
+        assert result["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert result["n_sigma_from_um"] is None
+        assert "before any claim update" in result["required_actions"][0]
 
-    def test_r_at_um_prediction_confirmed(self):
-        result = route_so_dr1(r_measured=0.0315, r_sigma=0.003, is_measurement=True)
-        assert result["verdict"] == "CONFIRMED"
+    @pytest.mark.parametrize("r,sigma,is_measurement", [
+        (float("nan"), 0.003, True), (0.03, float("inf"), True),
+        (0.03, 0.0, True), (-0.01, 0.003, False),
+    ])
+    def test_routing_rejects_invalid_input(self, r, sigma, is_measurement):
+        with pytest.raises(ValueError):
+            route_so_dr1(r, sigma, is_measurement)
 
-    def test_r_slightly_below_confirmed(self):
-        result = route_so_dr1(r_measured=0.023, r_sigma=0.003, is_measurement=True)
-        assert result["verdict"] in ("CONSISTENT", "HIGH_TENSION")
-
-    def test_r_above_upper_high_tension(self):
-        result = route_so_dr1(r_measured=0.060, r_sigma=0.003, is_measurement=True)
-        assert result["verdict"] == "HIGH_TENSION_ABOVE"
+    def test_zero_sigma_upper_limit_and_negative_measurement_are_accepted(self):
+        assert route_so_dr1(0.015, 0.0, False)["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert route_so_dr1(-0.005, 0.003)["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_result_has_pillar(self):
         result = route_so_dr1(r_measured=0.030, r_sigma=0.003)
@@ -189,12 +196,7 @@ class TestRoutingProtocol:
     def test_result_has_n_sigma(self):
         result = route_so_dr1(r_measured=0.030, r_sigma=0.003)
         assert "n_sigma_from_um" in result
-        assert result["n_sigma_from_um"] >= 0
-
-    def test_r_um_confirmed_at_known_value(self):
-        # At r=0.035, sigma=0.003: 0.5σ from r_UM → CONFIRMED
-        result = route_so_dr1(r_measured=0.035, r_sigma=0.003, is_measurement=True)
-        assert result["verdict"] in ("CONFIRMED", "CONSISTENT")
+        assert result["n_sigma_from_um"] is None
 
 
 class TestPreregistration:
@@ -216,9 +218,10 @@ class TestPreregistration:
         assert "FALSIFIED" in branches
         assert "CONFIRMED" in branches
 
-    def test_free_parameters_zero(self):
+    def test_parameter_count_unverified(self):
         manifest = preregistration_manifest()
-        assert manifest["prediction"]["free_parameters"] == 0
+        assert manifest["prediction"]["free_parameters"] is None
+        assert manifest["routing_status"] == "BLOCKED_PENDING_INDEPENDENT_COMPARISON"
 
 
 class TestFullReport:
@@ -239,7 +242,7 @@ class TestFullReport:
 
     def test_falsification_condition(self):
         report = so_full_report()
-        assert "MEASURED" in report["falsification_condition"]
+        assert "likelihood" in report["falsification_condition"]
 
     def test_separation_guard(self):
         report = so_full_report()

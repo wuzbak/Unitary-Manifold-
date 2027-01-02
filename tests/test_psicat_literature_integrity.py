@@ -20,8 +20,9 @@ ARCHIVE_DIR = PSICAT_ROOT / "Archive" / "2026-11-05-books-53-58"
 EXPECTED_BOOK_COUNT = 50
 EXPECTED_ARTICLE_COUNT = 357
 EXPECTED_REWRITE_ARTICLE_COUNT = 355
-EXPECTED_ORIGINAL_WORKS = {"51", "52", "53", "54", "55", "56", "57", "58", "59"}
+EXPECTED_ORIGINAL_WORKS = {"51", "52", "53", "54", "55", "56", "57", "58", "59", "60"}
 EXPECTED_ORIGINAL_ARTICLES = {"353", "354"}
+COPILOT_COMPOSED_BOOK = "book-60-the-year-we-kept-the-light-on.md"
 
 ORIGINAL_WORK_MARKERS = (
     "PsiCat Original Work v1 · Series/Season One",
@@ -115,7 +116,13 @@ def _check_original_lane(
     for path in files:
         text = path.read_text(encoding="utf-8")
         assert text.startswith("# "), f"{path.name} must start with a markdown title"
-        for marker in ORIGINAL_WORK_MARKERS:
+        markers = ORIGINAL_WORK_MARKERS
+        if path.name == COPILOT_COMPOSED_BOOK:
+            markers = (ORIGINAL_WORK_MARKERS[0], ORIGINAL_WORK_MARKERS[2])
+            assert "GitHub Copilot composed it in PsiCat's editorial voice" in text
+            assert "No PsiCat runtime, external PsiCat inference, or Base44 authoring session was invoked" in text
+            assert ORIGINAL_WORK_MARKERS[1] not in text
+        for marker in markers:
             assert marker in text, f"{path.name} is missing original-work marker: {marker}"
         assert not SOURCE_PATTERN.search(text), (
             f"{path.name} is an original work and must not claim a grounded rewrite source"
@@ -162,10 +169,10 @@ def test_psicat_readme_coverage_matches_actual_corpus() -> None:
     assert expected_articles == EXPECTED_ARTICLE_COUNT
 
 
-def test_collection_has_exactly_59_individual_complete_books() -> None:
+def test_collection_has_exactly_60_individual_complete_books() -> None:
     books = _markdown_files(BOOKS_DIR)
     numbers = [int(BOOK_NUMBER_PATTERN.match(path.name).group(1)) for path in books]
-    assert sorted(numbers) == list(range(1, 60))
+    assert sorted(numbers) == list(range(1, 61))
     assert not any("-part-" in path.name or path.name.endswith("-FULL.md") for path in books)
 
 
@@ -311,6 +318,12 @@ def test_commissioned_books_have_complete_book_length_manuscripts() -> None:
         assert "GitHub Copilot" in index
         assert "d9efc894947c8b45e584e74ed59ff809d407fb52" in index
         assert "095ae666b4ad3052c038d6a082bf535df07aa0be" in index
+
+
+def test_year_in_review_has_thirteen_chapters() -> None:
+    manuscript = (BOOKS_DIR / COPILOT_COMPOSED_BOOK).read_text(encoding="utf-8")
+    chapters = re.findall(r"^## Chapter (\d+)\b", manuscript, re.MULTILINE)
+    assert list(map(int, chapters)) == list(range(1, 14))
 
 
 def test_applied_sciences_book_traces_all_commissioned_products() -> None:

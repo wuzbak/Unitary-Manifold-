@@ -1,47 +1,54 @@
-# AxiomZero HuggingFace Spaces
+# AxiomZero Hugging Face integrations
 
-The real AxiomZero webspace — built on HuggingFace Spaces (free tier, CPU).
+`hf-spaces/` contains repository-owned source for Hugging Face applications,
+shared runtime code and data components. It is not an account-wide inventory
+and does not prove that a Space is deployed, running, or owned by a particular
+Hugging Face account.
 
-## Live Spaces (15)
+## Repository connection
 
-| # | Space | Description | AI | Status |
-|---|-------|-------------|----|--------|
-| 1 | [psicat-navigator](https://huggingface.co/spaces/Wuzbak/psicat-navigator) | AI chat, repo status, products | \u2705 | LIVE |
-| 2 | axiomzero-portal | Landing page, mission, framework | | CODE READY |
-| 3 | geo-monitor | USGS, NASA EONET, GDACS, NWS, volcanoes | | CODE READY |
-| 4 | sdr-radio | 50k+ stations, NASA/defense news | | CODE READY |
-| 5 | dnd-assistant | Dice, NPC gen, encounters, AI DM | \u2705 | CODE READY |
-| 6 | falsification-lab | 7 live experiments tracker | | CODE READY |
-| 7 | terra-os | Weather, hardiness zones, climate | | CODE READY |
-| 8 | knowledge-hub | Framework docs, repo browser, pillars | | CODE READY |
-| 9 | training-gym | Pillar challenge console | | CODE READY |
-| 10 | delphi-oracle | 5 AI oracles (physics/ethics/gov/pred/manifold) | \u2705 | CODE READY |
-| 11 | axiom-journalist | SEC EDGAR, ICIJ, ProPublica, Wayback | | CODE READY |
-| 12 | film-companion | Call sheets, budget, turnaround, AI AD | \u2705 | CODE READY |
-| 13 | space-weather | Kp index, X-ray flares, solar wind, aurora, SDO | | CODE READY |
-| 14 | lean4-registry | Theorem count, hardgate verdicts, repo browser | | CODE READY |
-| 15 | corporate | SPC charter, Pentad, ECLIPSA, products | | CODE READY |
+The PsiCat Navigator and AxiomZero Portal read the repository's public GitHub
+commit API, then fetch `9-INFRASTRUCTURE/um_live_status.json` and
+`12-AZ-IP/IP_REGISTRY.json` at that same immutable commit. Their status and
+portfolio views link to that revision and report unavailable data instead of
+substituting a stale success-shaped snapshot. Registry entries are a repository
+inventory, not a list of live Hugging Face deployments.
+The shared response contract is `axiomzero.repository-source/v1`.
 
-## Auto-Deploy
+This is a read-only data link. It does not grant write access, make the chat
+model a repository-grounded agent, prove Base44 parity, or certify the
+scientific claims summarized by a status artifact. The chat explicitly says it
+does not receive the status panel or repository documents as prompt context.
+Scientific standing remains in the monorepo's truth layer, fallibility record
+and claim board.
 
-Pushes to `hf-spaces/` trigger `.github/workflows/deploy-hf-spaces.yml`.
-Requires `HF_TOKEN` in GitHub repo secrets.
-Live status source: `9-INFRASTRUCTURE/um_live_status.json`.
+## Source and deployment boundaries
 
-## Design System
+- Gradio app directories containing `app.py` are candidates for the
+  `.github/workflows/deploy-hf-spaces.yml` upload. The workflow's authenticated
+  Hugging Face identity determines the destination owner.
+- `az-portal/` is a static-site source directory and is not uploaded by that
+  workflow, which currently selects directories containing `app.py`.
+- A successful local build or repository status fetch is not evidence that a
+  Hugging Face deployment succeeded. Check each Space and its commit
+  independently before describing it as live.
+- Base44 keeps its own backend and implementation. It may evolve separately;
+  shared contracts and source revisions provide traceable comparison, not
+  runtime identity.
 
-- Deep charcoal (#0B0F13), Amber (#FF9F00), Teal (#4DD0E1)
+## Design system
+
+- Deep charcoal (#0B0F13), amber (#FF9F00), teal (#4DD0E1)
 - JetBrains Mono headings, Inter body
-- Hard-angled containers, glass panels
+- Hard-angled containers and glass panels
 
-## Technology
+## Runtime
 
-- Gradio (pre-installed on HF Spaces)
-- HuggingFace Inference API (Llama-3.1-8B-Instruct)
-- Free public APIs only (no keys needed for users)
+Gradio applications use Hugging Face Inference API only where configured.
+Model availability, credentials, quotas and provider behavior are runtime
+conditions, not guaranteed capabilities. The repository-source reader uses
+Python's standard library and public, read-only GitHub endpoints.
 
-## Theory & Code
+*Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
-- Theory: ThomasCory Walker-Pearson
-- Code: PsiCat Navigator (AI)
-- License: Defensive Public Commons License v1.0
+*Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*

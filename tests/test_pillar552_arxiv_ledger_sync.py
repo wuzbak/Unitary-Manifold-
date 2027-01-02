@@ -155,7 +155,9 @@ def test_sync_cert_what_not_done():
 
 def test_sync_cert_lean4_theorems():
     cert = sync_certificate()
-    assert cert["new_lean4_theorems_since_sync"] > 0
+    assert cert["new_lean4_theorems_since_sync"] is None
+    assert cert["total_current_tests"] is None
+    assert cert["scope"] == "HISTORICAL_INVENTORY_NOT_CURRENT_VERIFICATION"
 
 
 def test_sync_cert_versions_listed():
@@ -199,3 +201,14 @@ def test_pillar_report_structure():
     assert report["pillar"] == 552
     assert report["toe_score_delta"] == pytest.approx(0.0)
     assert report["last_arxiv_sync"] == "v15.8"
+
+
+def test_abstract_and_ingest_do_not_promote_historical_claims():
+    abstract = arxiv_abstract_draft()
+    assert "NOT SUBMISSION READY" in abstract
+    assert "ACT r < 0.016 bound is unsupported" in abstract
+    assert "[0.22°, 0.38°]" in abstract
+    assert "[0.29°, 0.31°]" in abstract
+    assert all(r["scope"] == "HISTORICAL_CLAIMS_NOT_INDEPENDENTLY_VERIFIED"
+               for r in new_results_since_v158())
+    assert "not a current test result" in mcp_ingest_update()["Tests_passing"]

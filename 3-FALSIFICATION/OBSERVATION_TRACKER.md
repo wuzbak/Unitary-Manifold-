@@ -11,6 +11,14 @@
 > This file remains useful for per-observation routing procedures, but it is
 > not the authoritative current execution model.
 >
+> **P3 source correction:** the repository's $r\approx0.0315$ value is an
+> implementation output. The prior ACT DR6 $r<0.016$ claim cites
+> arXiv:2403.05702, an unrelated glaucoma-imaging paper, and is not a verified
+> observational bound. BICEP/Keck XIII reports $r_{0.05}<0.036$ at 95% CL
+> (arXiv:2110.00483); model pivot/likelihood compatibility remains unaudited.
+> Do not route P3 as current HIGH_TENSION until a valid primary source and
+> compatible prediction are established.
+>
 > **Dual-publication system active (v10.28+):** This tracker is the
 > observation-by-observation routing layer. All claims are simultaneously
 > published at:
@@ -65,7 +73,7 @@ and `3-FALSIFICATION/LAB_SCALE_CP_VIOLATION_FALSIFIER.md`.
 | **P1** | Cosmic birefringence — (5,7) primary sector | β (polarization rotation angle) | **0.331° ± 0.007°** | LiteBIRD (primary) + lab substitute lane (parallel) | ~2032 (LiteBIRD), active now (lab lane) | 🟡 PENDING — consistent with current hint β=0.35°±0.14° | 2026-05-09 | Run `falsification_check.py` for LiteBIRD and enforce F-LAB-CP-1..4 in `LAB_LITEBIRD_SUBSTITUTE_PROTOCOL.md` |
 | **P1b** | Cosmic birefringence — (5,6) shadow sector | β | **0.273° ± 0.007°** | LiteBIRD (primary) + lab substitute lane (parallel) | ~2032 (LiteBIRD), active now (lab lane) | 🟡 PENDING — second viable lossless branch | 2026-05-09 | Await LiteBIRD sector discrimination; keep lab decision-grade CP campaign running in parallel |
 | **P2** | CMB scalar spectral index | nₛ | **0.9635** | Planck 2018, ACT DR6, SPT-3G | Ongoing | 🟢 CONSISTENT — Planck: 0.9649±0.0042 (0.33σ) | 2026-05-04 | Monitor if error bar tightens below ±0.002; check ACT DR6 |
-| **P3** | Tensor-to-scalar ratio (braided) | r | **0.0315** | BICEP/Keck, ACT DR6, SPT-3G, Simons Observatory, CMB-S4 | ~2027 (SO), ~2030 (CMB-S4) | 🟠 HIGH_TENSION — BICEP/Keck: r<0.036 ✓; SPT-3G: r<0.036 ✓ (CONSISTENT); ACT DR6 (2024): r<0.016 (95%CL) → UM r=0.0315 exceeds bound by ~2×; P2 falsifier NOT triggered (P2 condition: r<0.010 at ≥3σ *measured*, not upper-bounded); SO preregistered: CONSISTENT if r_meas≥0.020; FALSIFIED if r<0.010 at ≥3σ | 2026-05-20 | Await Simons Observatory DR1 (~2027) — first measurement-capable instrument; SO 5-yr should detect r at ~10σ if UM correct; CMB-S4 (~2030) definitive |
+| **P3** | Tensor-to-scalar ratio (braided) | r | **Implementation output ≈0.0315; derivation open** | BICEP/Keck XIII, ACT DR6, SPT-3G, Simons Observatory, CMB-S4 | ~2027 (SO), ~2030 (CMB-S4) | 🟡 OBSERVATIONAL_COMPARISON_UNVERIFIED — BK18 reports r₀.₀₅<0.036 (arXiv:2110.00483); pivot/likelihood match unaudited; prior ACT r<0.016 citation invalid | 2027-01-01 | Locate valid ACT primary source if one exists; reconcile code/document formulas and matched pivot before restoring a tension label |
 | **P4** | Dark energy equation of state | wₐ (CPL parametrization) | **wₐ = 0, w₀ = −1** (frozen radion; single coherent mechanism) | DESI Year 3 / DR2; DR3 | DR2 published (arXiv:2503.14738); DESI 5-yr complete Apr 2026; DR3 expected late 2026 | 🟠 HIGH_TENSION — DESI Y3/DR2 CPL (wₐ free): wₐ = −0.62±0.30 → **2.07σ**; w₀ = −0.838±0.072 → 2.25σ; combined BAO+CMB+SNe: 2.75σ; 2D joint χ² (ρ=−0.97): **≈ 2.30σ** (correlation reduces tension for frozen-radion point); NOT falsified. **Pillar 428 correction:** w₀CDM comparison (0.11σ) is circular and is retired; correct comparison uses CPL fit (wₐ free). | 2026-05-25 | **PILLAR 428 CORRECTED:** strict ingest + mock-drill implemented; correct comparison = CPL fit (NOT w₀CDM); await DESI DR3 publication, then sync `kk_de_wa_cpl.py`, `pillar428_desi_cpl_consistency_audit.py`, this tracker, and canonical falsifier feed the same day |
 
 > **DESI Y3 Routing Protocol (execute immediately on publication):**

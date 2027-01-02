@@ -59,7 +59,14 @@ def test_unresolved_risk_ledger_not_empty():
     assert all("P16" not in entry["risk"] for entry in risks)
     assert any("P28" in entry["risk"] for entry in risks)
     lane_counts = Counter(entry["lane"] for entry in risks)
-    assert lane_counts == {"Lane B": 1, "Lane C": 1, "Lane D": 1}
+    assert lane_counts == {"Lane B": 1, "Lane C": 2, "Lane D": 1}
+    assert any("CMB-S4" in entry["risk"] for entry in risks)
+
+
+def test_observation_lane_withholds_unverified_tensor_readiness():
+    lane = finish_line_command_board()["lane_status"]["Lane C"]
+    assert lane["cmbs4_current_route"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+    assert lane["command_layer_ready"] is False
 
 
 def test_release_decision_go_when_prereqs_met():

@@ -12,6 +12,9 @@ Two layers of checks are provided:
    (README, STATUS, FALLIBILITY, DERIVATION_STATUS, WAVE_CHANGELOG,
    mas_tracker) agree on version and regression counts.
 
+   WAVE_CHANGELOG is append-only, so its version is read from a versioned
+   section heading rather than from inline historical references.
+
 2. ``onboarding_docs_consistency_report`` — checks that the user-facing
    onboarding documents (CONTRIBUTING, 2-REPRODUCIBILITY/README,
    9-INFRASTRUCTURE/TEST/README, .github/copilot-instructions,
@@ -104,6 +107,7 @@ HISTORICAL_SNAPSHOT_MARKERS: Dict[str, List[str]] = {
 }
 
 VERSION_RE = re.compile(r"v\d+\.\d+")
+CHANGELOG_VERSION_HEADING_RE = re.compile(r"^#{1,6}\s+(v\d+\.\d+)\b", re.MULTILINE)
 # Canonical ledgers currently render large counts with space-separated thousands,
 # but we also tolerate comma-separated and plain digit formatting for robustness.
 REGRESSION_RE = re.compile(r"(\d+(?:[,\s]+\d{3})*) passed\s*[·,]\s*(\d+) skipped\s*[·,]\s*(\d+) deselected", re.IGNORECASE)
@@ -210,6 +214,11 @@ def _extract_version(text: str) -> str | None:
     return match.group(0) if match else None
 
 
+def _extract_changelog_version(text: str) -> str | None:
+    match = CHANGELOG_VERSION_HEADING_RE.search(text)
+    return match.group(1) if match else None
+
+
 def _extract_regression(text: str) -> Dict[str, int] | None:
     match = REGRESSION_RE.search(text)
     if not match:
@@ -228,7 +237,11 @@ def canonical_ledger_snapshot() -> Dict[str, Dict[str, object]]:
         text = _read(path)
         snapshot[key] = {
             "path": str(path),
-            "version": _extract_version(text),
+            "version": (
+                _extract_changelog_version(text)
+                if key == "wave_changelog"
+                else _extract_version(text)
+            ),
             "regression": _extract_regression(text),
         }
     return snapshot

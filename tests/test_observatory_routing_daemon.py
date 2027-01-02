@@ -117,13 +117,13 @@ class TestRouteJuno:
 
 
 class TestRouteSO:
-    def test_r_at_um_confirmed(self):
+    def test_r_at_um_unverified(self):
         r = route_so(0.0315, 0.003)
-        assert r["verdict"] == "CONFIRMED"
+        assert r["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
-    def test_r_below_010_falsified(self):
+    def test_r_below_010_unverified(self):
         r = route_so(0.005, 0.003)
-        assert r["verdict"] == "FALSIFIED"
+        assert r["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_has_verdict(self):
         r = route_so(0.030, 0.003)
@@ -222,7 +222,14 @@ class TestDispatch:
 
     def test_dispatch_so(self):
         result = dispatch("SIMONS_OBSERVATORY", r_measured=0.0315, r_sigma=0.003)
-        assert result["verdict"] == "CONFIRMED"
+        assert result["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+
+    def test_dispatch_cmb_s4_does_not_authorize_claim_updates(self):
+        result = dispatch("CMB_S4", r_measured=0.005, r_sigma=0.003)
+        assert result["experiment"] == "CMB-S4"
+        formatted = format_verdict(result)
+        assert formatted["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert formatted["documents_to_update"] == []
 
     def test_dispatch_desi(self):
         result = dispatch("DESI_DR3", wa_measured=0.0, wa_sigma=0.17)
@@ -263,12 +270,12 @@ class TestFormatVerdict:
     def test_has_severity(self):
         routing = route_so(0.0315, 0.003)
         fv = format_verdict(routing)
-        assert fv["severity"] == "POSITIVE"
+        assert fv["severity"] == "UNASSESSED"
 
-    def test_falsified_requires_fast_response(self):
+    def test_unverified_requires_no_automatic_response(self):
         routing = route_so(0.005, 0.003)
         fv = format_verdict(routing)
-        assert fv["required_response_hours"] == 24
+        assert fv["required_response_hours"] is None
 
     def test_consistent_no_response_required(self):
         routing = route_so(0.030, 0.003)
@@ -277,18 +284,15 @@ class TestFormatVerdict:
         if fv["verdict"] == "CONSISTENT":
             assert fv["required_response_hours"] is None
 
-    def test_documents_to_update_for_falsified(self):
+    def test_documents_to_update_for_low_unverified_tensor_input(self):
         routing = route_so(0.005, 0.003)
         fv = format_verdict(routing)
-        docs = fv["documents_to_update"]
-        assert "docs/CLAIM_MASTER_BOARD.md" in docs
-        assert "STATUS.md" in docs
+        assert fv["documents_to_update"] == []
 
-    def test_documents_to_update_for_confirmed(self):
+    def test_documents_to_update_for_central_unverified_tensor_input(self):
         routing = route_so(0.0315, 0.003)
         fv = format_verdict(routing)
-        docs = fv["documents_to_update"]
-        assert "STATUS.md" in docs
+        assert fv["documents_to_update"] == []
 
 
 class TestSimulation:
@@ -306,11 +310,11 @@ class TestSimulation:
 
     def test_so_confirmed(self):
         sims = simulate_all_experiments()
-        assert sims["SO_um_confirmed"]["verdict"] == "CONFIRMED"
+        assert sims["SO_um_confirmed"]["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_so_falsified(self):
         sims = simulate_all_experiments()
-        assert sims["SO_falsified_test"]["verdict"] == "FALSIFIED"
+        assert sims["SO_falsified_test"]["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
     def test_desi_um_confirmed(self):
         sims = simulate_all_experiments()

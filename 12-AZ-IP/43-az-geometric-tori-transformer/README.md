@@ -22,6 +22,100 @@ existing published architecture. Every op (matmul, softmax, layer norm,
 GELU, embedding gather, the rotary encoding, and the relative-position
 bias) is implemented and differentiated here (`tensor.py`), in NumPy only.
 
+## Implementation provenance
+
+Results in this document and in `positional_ablation.py` belong to this
+Python implementation. The webspace and the Hugging Face Tori Space describe
+a separate browser implementation; their reported results do not establish
+Python results, and Python tests do not verify their JavaScript. A comparison
+of one deployed webspace asset below finds different phase schedules and
+architectures; it is not evidence about the Hugging Face deployment or other
+versions. Issue #1380 remains open for broader cross-implementation checks.
+
+### Observed webspace phase comparison
+
+On 2027-01-01 the live `https://axiomzerospc.org/` entry referenced the public
+[`encoding-3zihVhbb.js`](https://axiomzerospc.org/assets/encoding-3zihVhbb.js)
+asset, SHA-256
+`b3568c07025d73c1972c871cf3a5f2a50921999fb838fac8f6fddd424391466a`.
+Its deployed exports were called in the browser for eight pairs and positions
+0–74. Its windings are `[5, 7, 9, 11, 13, 15, 17, 19]`, while Python's
+`rotation_steps_for_dim(16)` yields `[5, 14, 15, 28, 25, 42, 35, 56]`.
+Both full vectors have period 74. At position 1 the maximum absolute difference
+between corresponding cosine/sine entries is approximately 1.9982; the first
+pair agrees through position 74 within floating-point error. The webspace
+matrix's maximum wrap deviation from position 0 at 74 was approximately
+1.18e-14; Python's modulo-indexed table repeats exactly at that wrap.
+
+The browser check compared its actual exported table with the Python formula
+reconstructed in JavaScript; a separate Python calculation and
+`test_observed_webspace_phase_sample_has_a_different_default_schedule` compare
+the Python table with the observed position-1 sample. That frozen sample
+does not monitor future deployments. The deployed benchmark adds its phase
+matrix to token embeddings; Python rotates queries and keys and adds a learned
+bank-distance bias. Similar period and first-pair phases therefore do not
+establish model or benchmark parity.
+
+The webspace separately publishes a
+[source export](https://axiomzerospc.org/machine-source.json), generated
+2026-12-28 at commit `97dafbb338600984f9c92e927abf31f6c0180244`. The
+retrieved JSON's SHA-256 was
+`12aae92b1a2c53b6819327e9e424148358659372364c2efafbe9606651c5e488`.
+It includes a separate `transformer3.js` with bias, parity and optional radion
+parameters. The phase observation above concerns the deployed legacy
+`encoding` asset, not a verification of that advanced model. The dated export
+is not itself proof that every source file matches the current served bundle;
+other claims and invariants remain to be checked against their respective
+implementations.
+
+For the export's six named invariants, the local tests cover modular closure
+and integer periodicity, the 38 orbits of the `Z_74` negation quotient, the
+finite braid-square identity, and matched Python ablation parameter schemas.
+Python has even rotation steps that can close at 37, unlike the exported
+eight-pair coprime ladder. The Python product has no counterpart to
+`transformer3`'s per-plane parity bias masks, so that invariant is not
+applicable to its current bias implementation. These local checks are not a
+generated coverage gate for all published claims and do not test the webspace
+or prove physical interpretation.
+
+On 2027-01-01 the live browser benchmark
+[`transformerBench-xHjsguFY.js`](https://axiomzerospc.org/assets/transformerBench-xHjsguFY.js)
+(SHA-256 `0bd04cd4731702aec9954997f551dde6d9ab2d30d12ba1491963a8412780789d`)
+was executed for its `mod74` task with one block and seeds 11, 23 and 37.
+Both arms had 3,482 parameters and reached 100% on the 74 training positions;
+on positions 74–147, Tori achieved 95.95%, 97.30% and 98.65%, while RoPE
+achieved 0%, 0% and 0%. This task uses constant tokens and position modulo 74
+as its label, with 200 training steps and learning rate 0.02. The second lap
+is evaluated in a sequence that also includes the first lap.
+
+Those observations and the Python longer-sequence cyclic-copy results below
+measure different architectures and tasks: one predicts positional state
+from constant tokens, the other copies random token content with a shifted
+target. The evidence supports neither a general Tori advantage nor a claim
+that these two experiments contradict one another. Neither establishes
+real-corpus quality, the advanced `transformer3` behavior, or physical
+information flow.
+
+The Python model has a further structural limitation on this task: when every
+input token is identical, its value vectors are identical at every position.
+Rotating queries and keys or changing attention bias changes attention weights,
+but a normalized weighted sum of identical values remains identical. The
+positionwise residual, feed-forward and output layers preserve that equality,
+including across multiple blocks. Thus the current Python model cannot learn
+different absolute-position labels from a constant-token sequence merely by
+training these parameters. A regression test covers all three positional
+modes, causal and noncausal attention, two layers and nonzero learned biases;
+it is a software property, not a physical claim.
+
+An exploratory Python run on this constant-token task used 74 input/output
+classes, dimension 16, four heads, one block, feed-forward dimension 32,
+causal attention, 200 Adam steps at learning rate 0.02 and seeds 11, 23 and 37.
+The toroidal and matched-RoPE arms each had 4,802 parameters; both achieved
+only 1/74 accuracy on both the first and second laps for all three seeds.
+These settings are not architecture- or parameter-count-equivalent to the
+webspace benchmark. Supporting that task locally would require an explicit
+architecture change, not simply adopting the webspace's reported result.
+
 ## Separate instruction-backend verification
 
 `verify_embedded_engine.py` validates an absolute-path, checksum-pinned local
@@ -196,15 +290,41 @@ benchmark. The legacy `"rope"` mode remains available and unchanged.
 # From this product directory:
 ```bash
 python run.py ablate --steps 120 --seed 0
+python run.py ablate --steps 120 --seed 0 --seq-len 12 --eval-seq-len 80
 python run.py diagnose --seq-len 80 --head-dim 8
 ```
 
 The ablation JSON reports shared settings, matched parameter schema/count,
-and per-arm initial/final loss and evaluation accuracy. The diagnostic JSON
+and per-arm initial/final loss and evaluation accuracy. Parameter counts are
+trainable totals, not measured active counts: for length 12 the training
+batch accesses only 12 of 38 bias buckets per head. The report records the
+accessed-bucket count and leaves `active_parameter_count` unmeasured. The optional longer
+evaluation uses the same held-out batch for both arms and reports its accuracy
+separately from training-length accuracy. Its target wraps modulo the longer
+sequence length, so it is a changed-length cyclic-copy task, not a test of
+language modelling, causal state retention, or the webspace benchmark. Both
+arms retain the learned bank bias; this is not an unbiased standard-RoPE
+baseline. The diagnostic JSON
 reports each rotary pair's modular period and collision counts, plus
 two-coordinate-code and scalar-bank aliases. `TICK_PHASE_STEP=24` encodes a
 discrete cadence only; it is not interpreted as physical velocity or sound
 speed.
+
+For the command above and seeds 0–2, the Python implementation produced the
+following held-out accuracies. Training used length 12, evaluation used
+lengths 12 and 80, shift 7, vocabulary 8, dimension 16, four heads, one
+layer, batch size 8, 120 steps, and learning rate 0.02. Each arm has 3,680
+parameters; each evaluation uses 64 generated sequences.
+
+| Seed | Tori, length 12 | Matched RoPE, length 12 | Tori, length 80 | Matched RoPE, length 80 |
+|------|----------------:|------------------------:|----------------:|------------------------:|
+| 0 | 1.0000 | 1.0000 | 0.1406 | 0.3914 |
+| 1 | 1.0000 | 1.0000 | 0.1389 | 0.3896 |
+| 2 | 1.0000 | 1.0000 | 0.1363 | 0.3617 |
+
+These particular runs do not support a longer-sequence Tori advantage.
+They are a small synthetic measurement, not a general ranking or a
+reproduction of the external JavaScript experiment.
 
 **Future direction (not implemented):** preserve and consume the two torus
 coordinates as independent axes (for example, separate per-axis phase/bias

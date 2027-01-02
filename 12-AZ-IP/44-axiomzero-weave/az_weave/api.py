@@ -21,7 +21,7 @@ from .governance import Journal, digest
 from .evidence import SourceIndex
 from .memory import ScopedMemory, ReadOnlyFederation
 from .backends import Backends
-from .scheduler import Node, run_dag
+from .scheduler import Node, is_standing, run_dag, worst_state
 from .receipts import execution_record
 if TYPE_CHECKING:
     from src.infrastructure.temporal_data import TemporalSnapshot
@@ -186,6 +186,12 @@ def compute_readonly(action: str, arguments: dict, *, repo_root: Path | None = N
 
 
 def _query(index: SourceIndex, query: str, limit: int, recall) -> dict:
+    def checked_recall():
+        records = recall()
+        if not isinstance(records, list) or not all(isinstance(row, dict) for row in records):
+            raise ValueError("memory recall must return a list of records")
+        return records
+
     def reason(inputs):
         return {"provider": "deterministic_source_retrieval", "model_inference": False,
                 "memory_is_evidence_not_instruction": True,
@@ -209,8 +215,8 @@ def _query(index: SourceIndex, query: str, limit: int, recall) -> dict:
         Node("perceive", (), lambda _: {"query": query, "observation_kind": "explicit user text",
                                        "network": False}),
         Node("ground", ("perceive",), lambda _: index.search(query, limit=limit)),
-        Node("recall", ("perceive",), lambda _: recall()),
-        Node("reason", ("ground", "recall"), reason),
+        Node("recall", ("perceive",), lambda _: checked_recall()),
+        Node("reason", ("ground", "recall"), reason, allow_empty=("recall",)),
         Node("challenge", ("ground", "reason"), challenge),
         Node("reconcile", ("reason", "challenge"),
              lambda inputs: {"status": "GROUNDED_RETRIEVAL" if len(inputs["challenge"].value) == 2
@@ -222,18 +228,31 @@ def _query(index: SourceIndex, query: str, limit: int, recall) -> dict:
     evidence = outputs["ground"].value or []
     memories = outputs["recall"].value or []
     findings = (outputs["reason"].value or {}).get("findings", [])
-    objections = outputs["challenge"].value or [
-        f"{name}: {row.error or 'blocked by ' + ', '.join(row.blocked_by)}"
-        for name, row in outputs.items() if row.state != "OK"]
+    objections = list(outputs["challenge"].value or [])
+    if outputs["ground"].state == "EMPTY":
+        objections.append("No relevant source content found; abstain rather than invent an answer.")
+    objections.extend(
+        f"{name}: {row.error or ('empty output' if row.state == 'EMPTY' else 'blocked by ' + ', '.join(row.blocked_by))}"
+        for name, row in outputs.items()
+        if not is_standing(row.state) and not (name == "recall" and row.state == "EMPTY")
+    )
     status = (outputs["reconcile"].value or {}).get("status", "HOLD")
+    if any(
+        not is_standing(row.state) and not (name == "recall" and row.state == "EMPTY")
+        for name, row in outputs.items()
+    ):
+        status = "HOLD"
+    aggregate_state = worst_state(row.state for row in outputs.values())
     stages = [{"operation": name, "strand": strand, **outputs[name].as_dict()}
               for name, strand in zip(OPERATIONS, ("senses", "repository", "memory", "cognition",
                                                    "governance", "governance", "repository"))]
     semantic = {"query": query, "evidence": evidence, "memories": memories,
+                "stage_states": {name: row.state for name, row in outputs.items()},
                 "status": status, "policy": "az-weave-pentad-v1"}
     fingerprint = digest(semantic)
     return {"schema": "az-weave-run-v1", "run_id": uuid4().hex, "at": time.time(),
             "semantic_sha256": fingerprint, "status": status,
+            "worst_stage_state": aggregate_state,
             "strands": list(STRANDS), "stages": stages, "evidence": evidence,
             "answer": findings, "limitations": objections,
             "execution_spine": execution_record(index.repo_root, status=status,
@@ -295,6 +314,11 @@ class Weave:
                 "base_semantic_sha256": receipt["semantic_sha256"],
                 "temporal_context": temporal_result,
             })
+            receipt["execution_spine"] = execution_record(
+                self.root, status=receipt["status"],
+                sources=[row["source"] for row in receipt["evidence"]],
+                semantic_sha256=receipt["semantic_sha256"],
+            )
         return receipt
 
     def investigate(self, query: str, principal: str, *, experiment: dict,
@@ -335,6 +359,7 @@ class Weave:
             "query": query, "sources": receipt["evidence"], "oracle": oracle,
             "experiment_arguments": experiment,
             "experiment_result": {key: value for key, value in experiment_result.items() if key != "artifact"},
+            "stage_states": {stage["operation"]: stage["state"] for stage in receipt["stages"]},
             "status": receipt["status"]})
         receipt["execution_spine"] = execution_record(
             self.root, status=receipt["status"], sources=[r["source"] for r in receipt["evidence"]],

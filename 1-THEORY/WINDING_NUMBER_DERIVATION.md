@@ -14,7 +14,11 @@
 > [`BRAID_CORRESPONDENCE_AUDIT.md`](BRAID_CORRESPONDENCE_AUDIT.md),
 > [`BRAID_HISTORY_AUDIT.md`](BRAID_HISTORY_AUDIT.md),
 > [`DERIVATION_STATUS.md`](DERIVATION_STATUS.md), and
-> [`../FALLIBILITY.md`](../FALLIBILITY.md).
+> [`../FALLIBILITY.md`](../FALLIBILITY.md). The finite scans described below
+> do not establish independent parameter selection, a matched tensor
+> likelihood, or physical uniqueness. Their historical box-volume ratio is
+> not a probability; see
+> [`../docs/R_TENSION_FORMAL_STATUS.md`](../docs/R_TENSION_FORMAL_STATUS.md).
 
 ---
 
@@ -123,22 +127,11 @@ This is verified in `cmb_topology.triple_constraint_unique_pairs()`.
 
 ## 4 · The Adversarial Projection-Degeneracy Argument (v9.11 — `src/core/braided_winding.py`)
 
-A 4D EFT has 3 free parameters to fit 3 observables — no predictive content.
-The UM has 2 integers (n₁, n₂) that lock all three via:
-
-```
-nₛ = 1 − 36/(n₁ × 2π)²
-k_cs = n₁² + n₂²
-β = k_cs × Δφ / (2π f_a)
-r_eff = r_bare × (n₂² − n₁²) / k_cs
-```
-
-The tuning fraction — what fraction of a 4D EFT prior volume happens to satisfy
-the 5D integer constraint c_s = 12/37 ≡ (n₂² − n₁²)/k_cs — is ~4 × 10⁻⁴
-(roughly 1 in 2400). No 4D mechanism naturally produces c_s = 12/37 without the
-underlying 5D integer topology.
-
-This is implemented in `birefringence_projection_degeneracy_fraction()`.
+`projection_degeneracy_fraction()` reports a finite-scan nominal box-volume
+ratio. Its boxes are neither clipped to the prior nor corrected for overlap,
+and the nₛ and r prior ranges are not selection cuts. The ratio is not a
+probability, a test of 4D alternatives, or evidence that 5D topology is
+required. The statistical and physical questions remain open.
 
 ---
 
@@ -263,8 +256,8 @@ from src.core.solitonic_charge import (
 # The triple constraint over all braid pairs
 from src.core.cmb_topology import triple_constraint_unique_pairs
 
-# The adversarial projection-degeneracy fraction
-from src.core.braided_winding import birefringence_projection_degeneracy_fraction
+# The finite-scan box-volume ratio (not a probability)
+from src.core.braided_winding import projection_degeneracy_fraction
 ```
 
 ---

@@ -26,6 +26,11 @@ from .toroidal_geometry import HALF_TURN
 __all__ = ["ToroidalMultiHeadAttention"]
 
 
+def _causal_mask(seq_len: int) -> Tensor:
+    """Exclude future positions even when finite attention logits are large."""
+    return Tensor(np.triu(np.full((seq_len, seq_len), -np.inf), k=1))
+
+
 def apply_rotation(x: Tensor, cos: np.ndarray, sin: np.ndarray) -> Tensor:
     """Differentiable pairwise rotation of ``x``'s last axis by exact (cos, sin) tables."""
     data = x.data
@@ -114,8 +119,7 @@ class ToroidalMultiHeadAttention:
         logits = logits + bias.reshape(1, self.num_heads, seq_len, seq_len)
 
         if self.causal:
-            mask = np.triu(np.full((seq_len, seq_len), -1e9), k=1)
-            logits = logits + Tensor(mask)
+            logits = logits + _causal_mask(seq_len)
 
         attn = softmax(logits, axis=-1)
         out = attn @ v

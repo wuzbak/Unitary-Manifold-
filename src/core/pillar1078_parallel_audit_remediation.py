@@ -75,7 +75,7 @@ _OPEN_TENSIONS = [
     {"name": "α_s Type-B floor", "status": "ALPHA_S_TYPE_B_FLOOR"},
     {"name": "CMB amplitude floor", "status": "CMB_AMP_CONFIRMED_IRREDUCIBLE"},
     {"name": "DESI dark-energy lane", "status": "HIGH_TENSION"},
-    {"name": "Tensor-to-scalar ratio r", "status": "HIGH_TENSION"},
+    {"name": "Tensor-to-scalar ratio r", "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED"},
 ]
 
 
@@ -105,7 +105,13 @@ def _canonical_status_surface_fields(live_status: dict[str, Any]) -> dict[str, A
 
 def _shared_public_prediction_fragments() -> dict[str, Any]:
     return {
-        "r": {"um": 0.0315, "bound": 0.036, "status": "HIGH_TENSION"},
+        "r": {
+            "um": 0.0315,
+            "bound": 0.036,
+            "bound_source": "BICEP/Keck XIII r_0.05, 95% CL; arXiv:2110.00483",
+            "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+            "scope": "Implementation output; model derivation and pivot/likelihood compatibility unaudited",
+        },
         "w_a": {"um": 0.0, "status": "HIGH_TENSION"},
     }
 
@@ -323,9 +329,9 @@ def live_status_alignment_check() -> dict[str, Any]:
         "status": "PASS" if (
             normalized_repo == normalized_built
             and repo_predictions["EXP-2"]["status"] == "HIGH_TENSION"
-            and repo_predictions["EXP-4"]["status"] == "HIGH_TENSION"
+            and repo_predictions["EXP-4"]["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
             and built_predictions["EXP-2"]["status"] == "HIGH_TENSION"
-            and built_predictions["EXP-4"]["status"] == "HIGH_TENSION"
+            and built_predictions["EXP-4"]["status"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
             and _REQUIRED_OPEN_GATES.issubset(repo_open_gate_names)
             and _REQUIRED_OPEN_GATES.issubset(built_open_gate_names)
         ) else "FAIL",

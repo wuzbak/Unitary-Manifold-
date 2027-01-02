@@ -232,6 +232,20 @@ entry; its previous seal is retained in `IP_REGISTRY.json` reseal history.
 
 ---
 
+### Navigator Tori API refresh — 2027-01-01
+
+These manifest-listed assets add bounded Tori requests, explicit tool errors,
+and evidence-bounded webspace snapshot tools. The earlier Product 43
+fingerprints above remain historical; these files are not entries in
+`IP_REGISTRY.json`.
+
+| Asset | SHA-256 | Size |
+|-------|---------|-----:|
+| `12-AZ-IP/20-psicat-navigator/ox_navigator/engine/merlin_tools.py` | `69f750d2813c62b3ef4302eaf8538094d089c37595c6cec1af9c0e4240481f3d` | 163099 |
+| `12-AZ-IP/20-psicat-navigator/ox_navigator/app/server.py` | `d4d7d65583e1bf9b89b0e20db84ceefcd11095178c7a2c50d40dcbd3435d1fad` | 124070 |
+
+---
+
 ### AZ-KERNEL manifest reseal — 2026-11-02
 
 The AZ-KERNEL manifest fingerprint was refreshed after the kernel-owned heap
@@ -1674,3 +1688,92 @@ startup and cleanup.
 | Asset | SHA-256 | Bytes |
 |-------|---------|------:|
 | `12-AZ-IP/24-psicat-web-browser/desktop/runtime.js` | `a7b99f699f8f47b53f72d675cbd496fbc473e12c5682800fb17d534281f226ea` | 31495 |
+
+### Product 44 failure-propagation documentation reseal — 2027-01-01
+
+Document fail-closed stage failures and worker-reported timeouts, without
+claiming scheduler cancellation or parity with the webspace's state model.
+The prior registered seal remains in `IP_REGISTRY.json` history.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/44-axiomzero-weave/README.md` | `c643184ebf262129f5a8040e78f7853db4217ddde8a9a9eb4bd8489b3165b0a8` | 17084 |
+
+### Product 43 implementation provenance reseal — 2027-01-01
+
+Separate the Python product's results from the browser implementation and
+record that cross-implementation parity remains unverified. The prior
+registered seal remains in `IP_REGISTRY.json` history.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `cac5d987939ced119221a018b3160fbc39e70e0d75da259274c734afb3aee947` | 26190 |
+
+### Product 44 worker-state contract reseal — 2027-01-01
+
+Document local worker-state reporting and fail-closed dependencies without
+claiming webspace parity or hard cancellation. The prior seal remains in
+`IP_REGISTRY.json` history.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/44-axiomzero-weave/README.md` | `f03ad1aa44d213439555cd090742d984b7fcd372820f6e7f627207deda68413c` | 17697 |
+
+### Product 43 longer-sequence evaluation reseal — 2027-01-01
+
+Document the optional matched synthetic ablation and its measured results at
+a longer sequence length, separating trainable and active counts without
+claiming webspace parity, causal state retention or model superiority. The
+prior seal remains in `IP_REGISTRY.json` history.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `d60314c0b4ba2f50fe8d1177de3f33a0e7dac3544ff6369a4ac087e10303903d` | 27779 |
+
+### Product 43 deployed phase comparison reseal — 2027-01-01
+
+Record a version-specific webspace phase comparison and the different
+positional mechanisms without asserting broader cross-implementation parity.
+The prior seal remains in `IP_REGISTRY.json` history.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `99d3c03a83ed6a8dfd158379b9286e732e4f9566eb5c7446636dc2159f40b05c` | 29396 |
+
+### Public webspace source and reconciliation observations — 2027-01-01
+
+Record the dated source export, scope the Tori phase comparison to its
+legacy deployed model, and describe the observed Weave all-empty discrepancy.
+Prior seals remain in `IP_REGISTRY.json` history.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `cbb1b7c3aa291ffc81d8f64d67aa9d8f1482d71b82657db9805e2395b0512918` | 29901 |
+| `12-AZ-IP/44-axiomzero-weave/README.md` | `f71611469f38396fbca0259766d7c6007cfa7e1c03bff51f4a05c83fb723b3fa` | 18448 |
+
+### Product 43 local invariant mapping — 2027-01-01
+
+Map the webspace's named structural invariants to scoped Python checks,
+including the non-applicable parity mask, without claiming a coverage gate.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `0a721dc0abc8369b0a9066b4b43e49395ce0be0624b5c089bf0d3e35346a22c4` | 30532 |
+
+### Product 43 live benchmark comparison — 2027-01-01
+
+Record the observed live webspace positional-state experiment separately
+from the Python random-content cyclic-copy ablation.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `d2e4417907a099182e0e4c744f2862c8c26a6d86be716e6fa9e52f377e8c9858` | 31649 |
+
+### Product 43 constant-token limitation — 2027-01-01
+
+Document why the current Python positional mechanisms cannot distinguish
+positions in a constant-token sequence and report a scoped experiment.
+
+| Asset | SHA-256 | Bytes |
+|-------|---------|------:|
+| `12-AZ-IP/43-az-geometric-tori-transformer/README.md` | `5c94cde7d7d61d601a752d0ad3debfaaf3f2fed8f8dbefc0c84f0cd394e6c1cb` | 32990 |

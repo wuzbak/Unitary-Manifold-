@@ -37,6 +37,25 @@ def test_space_deployment_is_mainline_or_explicit_manual_with_read_only_github_t
     assert workflow["jobs"]["deploy"]["timeout-minutes"] == 30
 
 
+def test_static_portal_uses_commit_pinned_status_and_registry() -> None:
+    portal = (_MODULE_PATH.parents[1] / "hf-spaces" / "az-portal" / "index.html")
+    text = portal.read_text(encoding="utf-8")
+
+    assert "/commits/main" in text
+    assert "`${RAW_ROOT}/${revision}/${STATUS_PATH}`" in text
+    assert "12-AZ-IP/IP_REGISTRY.json" in text
+    assert "`${RAW_ROOT}/${revision}/${REGISTRY_PATH}`" in text
+    assert 'data-stat="failures"' in text
+    assert 'data-stat="snapshot"' in text
+    assert "status-source-message" in text
+    assert "product-catalog-message" in text
+    assert "Complete Webspace" not in text
+    assert "Every component of axiomzerospc.org deployed" not in text
+    assert "0 failures" not in text
+    assert "Canonical 23 Products" not in text
+    assert "HF Hosted 01–20" not in text
+
+
 @pytest.mark.parametrize(
     "readme",
     sorted((_MODULE_PATH.parents[1] / "hf-spaces").glob("*/README.md")),

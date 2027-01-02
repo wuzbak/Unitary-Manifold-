@@ -79,7 +79,8 @@ def test_claims_against_live_registry() -> None:
     verdicts = {(c["rule"], c["verdict"]) for c in claims}
     for rule in ("NS-VALUE", "NS-PULL", "KCS-VALUE", "CS-VALUE", "BETA-VALUE", "DESI-SIGMA", "JUNO-SIGMA"):
         assert (rule, "consistent") in verdicts and (rule, "contradicts") not in verdicts
-    assert ("R-STATUS", "contradicts") in verdicts
+    assert ("R-STATUS", "unsupported") in verdicts
+    assert ("R-STATUS", "consistent") not in verdicts
     assert ("CMB-IRREDUCIBLE", "contradicts") in verdicts
     assert ("DESI-LABEL", "contradicts") in verdicts
     assert ("TEST-COUNT", "stale") in verdicts
@@ -91,13 +92,24 @@ def test_claim_rules_follow_registry_changes() -> None:
               "It predicts r ~= 0.0315 and the prediction holds."}]
     registry = copy.deepcopy(load_live_registry())
     rows = check_claims(works, registry)
-    assert {r["rule"]: r["verdict"] for r in rows} == {"NS-VALUE": "consistent", "R-STATUS": "contradicts"}
+    assert {r["rule"]: r["verdict"] for r in rows} == {"NS-VALUE": "consistent", "R-STATUS": "unsupported"}
     for item in registry["predictions"]:
         if item["id"] == "EXP-4":
             item["status"] = "CONSISTENT"
     registry["physics"]["cmb_spectral_index_n_s"] = 0.9700
     rows = check_claims(works, registry)
     assert {r["rule"]: r["verdict"] for r in rows} == {"NS-VALUE": "contradicts", "R-STATUS": "consistent"}
+    next(p for p in registry["predictions"] if p["id"] == "EXP-4")["status"] = "HIGH_TENSION"
+    rows = check_claims(works, registry)
+    assert {r["rule"]: r["verdict"] for r in rows}["R-STATUS"] == "contradicts"
+
+
+def test_tensor_value_without_verified_comparison_is_not_consistent() -> None:
+    works = [{"title": "t", "position": 1, "text": "The model output is r ~= 0.0315."}]
+    registry = load_live_registry()
+    assert next(r for r in check_claims(works, registry) if r["rule"] == "R-STATUS")["verdict"] == "unverified"
+    registry["predictions"] = []
+    assert next(r for r in check_claims(works, registry) if r["rule"] == "R-STATUS")["verdict"] == "unverified"
 
 
 def test_rendering_checks() -> None:
@@ -125,7 +137,7 @@ def test_library_counts_reproduce() -> None:
 def test_export_findings() -> None:
     report = audit_exports()
     ids = {f["id"]: f["severity"] for f in report["findings"]}
-    assert ids["PX-R-TENSION-OMITTED"] == "high" and ids["PX-CMB-IRREDUCIBLE-RETIRED"] == "high"
+    assert ids["PX-R-OBSERVATION-UNVERIFIED"] == "high" and ids["PX-CMB-IRREDUCIBLE-RETIRED"] == "high"
     for fid in ("PX-CONTENTS-PAGES", "PX-GLYPH-CORRUPTION", "PX-DESI-MISSTATED", "PX-PROOF-OVERSTATED"):
         assert ids[fid] == "medium"
     assert "PX-VALUE-MISMATCH" not in ids and "PX-INVENTORY-MISMATCH" not in ids
@@ -288,5 +300,6 @@ def test_correction_packet() -> None:
     exp = next(p for p in registry["predictions"] if p["id"] == "EXP-4")
     exp["verdict"] = "SENTINEL VERDICT."
     assert exp["status"] in r_fix
+    assert exp["kill_condition_scope"] in r_fix
     report = audit_exports(registry=registry)
     assert any("SENTINEL VERDICT." in c["suggested_wording"] for c in report["corrections"])

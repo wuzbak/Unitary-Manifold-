@@ -5,6 +5,11 @@ src/core/braided_winding.py
 ===========================
 Braided-geometry extension of the Unitary Manifold winding sector.
 
+Scope: this module implements conditional model formulas and finite scans.
+Its numerical checks do not establish the physical reduction, independent
+parameter selection, or a matched observational likelihood. Some historical
+function and field names retain stronger wording than their calculations warrant.
+
 Background
 ----------
 The single-winding-mode theory (n_w = 5) sits at the Planck 2018 ns bullseye
@@ -56,24 +61,19 @@ Numerical result
 At n_w = 5, k_cs = 74 (the sum-of-squares resonance):
 
     ns_braided ≈ 0.9635   (0.33σ from Planck central — unchanged)
-    r_braided  ≈ 0.0315   (below BICEP/Keck 2021 limit of 0.036 ✓)
+    r_braided  ≈ 0.0315   (numerically below 0.036)
 
-This is the first configuration in the Unitary Manifold parameter space that
-simultaneously satisfies both the Planck ns constraint and the BICEP/Keck r
-upper limit.
+The comparison to BICEP/Keck is not yet verified: the model's pivot and
+likelihood conventions must first be matched to the published result.
 
 Physical origin of [2]
 ----------------------
-The CS level k_cs = 74 was derived independently from the birefringence
-measurement (β ≈ 0.35°) and found to equal 5² + 7².  The integer 74 is the
-unique minimiser of |β(k) − 0.35°| over k ∈ [1, 100].  Its coincidence with
-5² + 7² is the **resonance identity** — the Chern–Simons level is precisely
-the Euclidean norm-squared of the braid vector (n₁, n₂) = (5, 7).  This
-identity appears to be structurally non-accidental — k_cs = n₁² + n₂² connects the
-CS level to the Euclidean norm-squared of the braid pair.  Whether this identity
-follows necessarily from the compact-dimension topology or represents an additional
-structural coincidence is an open question.  [HYPOTHESIS — not yet derived from
-first principles independent of the birefringence observation]
+The identity 74 = 5² + 7² is arithmetic, conditional on the selected pair.
+The canonical radius below is documented as chosen to reproduce a level near
+74 for a β target of 0.35°.  Consequently this implementation does not
+establish independent selection of k_cs from birefringence, nor that the
+resonance follows necessarily from compact-dimension topology.  The competing
+physical derivation narrative remains an open provenance and derivation audit.
 
 Connections
 -----------
@@ -84,20 +84,10 @@ Connections
 
 Honest Status of Equation [4] — r_braided = r_bare × c_s
 ----------------------------------------------------------
-Equation [4] is derived from the braided kinetic-mixing structure:
-the 5D CS/WZW reduction yields K=[[1,ρ],[ρ,1]], so c_s=√(det K)=√(1−ρ²)
-exactly (no series truncation in ρ).  For (5,7), c_s=12/37 follows from
-ρ=35/37 and the exact Pythagorean identity 12²+35²=37².
-
-This module now includes non-perturbative referee hardening:
-`wzw_nonperturbative_validation()` validates algebraic exactness, exact
-Mukhanov-Sasaki mode-equation agreement, and a broad ρ-sweep envelope.
-
-Remaining honest open items are explicit and bounded:
-- full two-field non-adiabatic corrections beyond the adiabatic reduction;
-- tensor non-perturbative corrections beyond the current tree/one-loop lanes.
-
-These boundaries are tracked as hardgate items rather than hidden gaps.
+The code assumes K=[[1,ρ],[ρ,1]] and computes √(det K)=√(1−ρ²).
+For (5,7), c_s=12/37 follows algebraically.  These checks do not independently
+derive the physical 5D reduction or establish the tensor relation [4]; the
+legacy suppression formula and the two-field treatment remain open questions.
 
 Public API
 ----------
@@ -148,18 +138,10 @@ kk_tower_cs_floor(n1, n2, k_cs, n_kk_max) -> KKTowerResult
 projection_degeneracy_fraction(ns_prior, r_prior, beta_prior,
                                 ns_resolution, r_resolution,
                                 beta_resolution) -> ProjectionDegeneracyResult
-    Attack 1 — Projection Degeneracy Test (with Look-Elsewhere Effect).
-    Quantify the fine-tuning required for a pure-4D EFT to accidentally
-    satisfy the 5D locked relation  r_eff = r_bare(nₛ) × c_s(nₛ, β)
-    without invoking the 5D integer topology.  Returns the fraction of
-    the prior parameter volume that satisfies the constraint, the
-    number of degrees of freedom consumed by the 4D vs 5D descriptions,
-    and the LEE-corrected global p-value answering: "could a 4D theorist
-    argue that any integer pair would have been declared meaningful?"
-    The result includes lee_trials_factor, lee_corrected_tuning,
-    lee_sigma_equivalent, and isolation_confirmed — the last being True
-    when each viable k_cs value has a *unique* SOS decomposition, making
-    the conditional LEE trials factor exactly 1.
+    Return a finite-scan box-volume ratio under specified scenario inputs.
+    The historical ratio is neither a probability nor a union volume: boxes
+    are not clipped to the prior or corrected for overlaps.  A look-elsewhere
+    trials factor, p-value, and significance are not established.
 """
 
 
@@ -254,9 +236,11 @@ class BraidedPrediction:
     r_bare      : float — bare tensor-to-scalar ratio (no braiding)
     r_eff       : float — braided r = r_bare × c_s
     ns_sigma    : float — |ns − 0.9649| / 0.0042  (Planck 2018 tension)
-    r_satisfies_planck  : bool — r_eff < R_PLANCK_95
-    r_satisfies_bicep   : bool — r_eff < R_BICEP_KECK_95
-    both_satisfied      : bool — ns within 2σ AND r_eff < R_PLANCK_95
+    r_satisfies_planck  : bool — numerical r_eff < R_PLANCK_95 cutoff only
+    r_satisfies_bicep   : bool — numerical r_eff < R_BICEP_KECK_95 cutoff only
+    both_satisfied      : bool — numerical ns window and Planck r cutoff only
+
+    These legacy flags do not certify a matched observational comparison.
     """
     n1: int
     n2: int
@@ -404,11 +388,10 @@ def braided_kinetic_matrix(
     n2: int,
     k_cs: int | None = None,
 ) -> dict:
-    """Two-field kinetic mixing matrix K from the 5D CS braided action.
+    """Evaluate the assumed two-field kinetic mixing matrix K.
 
-    The 5D CS action at level k_cs for the (n₁, n₂) braid pair produces a
-    4D effective kinetic mixing.  In the two-field basis (φ₁, φ₂) the kinetic
-    matrix is:
+    The historical reduction proposes this matrix in the two-field basis
+    (φ₁, φ₂); this function does not derive it from a 5D action:
 
         K = [[1, ρ],
              [ρ, 1]]
@@ -449,10 +432,10 @@ def cs_wzw_dispersion(
     n2: int,
     k_cs: int | None = None,
 ) -> dict:
-    """Derive c_s from the 5D CS → 4D WZW kinetic rotation argument.
+    """Evaluate two algebraically equivalent expressions under the model.
 
-    The 5D CS term, upon reduction on S¹/Z₂, produces a Wess-Zumino-Witten
-    (WZW) type coupling in 4D that rotates the kinetic metric by angle
+    The historical model posits that reduction on S¹/Z₂ produces a
+    Wess-Zumino-Witten (WZW) type coupling that rotates the kinetic metric by angle
     arcsin(ρ) in field space.  The adiabatic combination of (φ₁, φ₂) is
     obtained by rotating to the eigenframe:
 
@@ -462,7 +445,8 @@ def cs_wzw_dispersion(
 
         c_s = cos(arcsin(ρ)) = √(1 − ρ²)
 
-    Two independent methods confirm this:
+    These expressions are the same trigonometric identity, not independent
+    physical derivations:
     1. **Rotation method**: c_s = cos(arcsin(ρ))
     2. **Algebraic method**: c_s = √(1 − ρ²)
 
@@ -496,10 +480,10 @@ def cs_wzw_dispersion(
         "agreement": agreement,
         "mode_equation_prefactor": float(1.0 - rho**2),
         "derivation_chain": (
-            "5D CS → 4D WZW → field-space rotation angle arcsin(ρ) "
-            "→ c_s = cos(arcsin(ρ)) = √(1−ρ²)"
+            "Assumed rotation angle arcsin(ρ) "
+            "→ cos(arcsin(ρ)) = √(1−ρ²)"
         ),
-        "status": "DERIVED from 5D CS Wess-Zumino-Witten reduction",
+        "status": "CONDITIONAL_ALGEBRA; PHYSICAL_REDUCTION_UNVERIFIED",
     }
 
 
@@ -509,9 +493,11 @@ def braided_power_spectra_derivation(
     n2: int,
     k_cs: int | None = None,
 ) -> dict:
-    """Derive scalar and tensor power spectra and their ratio r_braided.
+    """Evaluate the model's assumed scalar and tensor ratios.
 
-    Starting from the WZW-modified kinetic structure:
+    The following historical physical interpretation is conditional; this
+    function does not independently establish the WZW reduction or solve
+    the two-field perturbation equations:
 
     * **Tensor power spectrum** P_h = 2H²/(π²M_Pl²): unchanged.
       The CS term is odd-parity and does NOT couple to the even-parity
@@ -562,9 +548,7 @@ def braided_power_spectra_derivation(
         "c_s_unchanged_P_h": True,
         "enhancement_factor": float(enhancement),
         "suppression_factor": float(c_s),
-        "status": (
-            "DERIVED from 5D CS WZW reduction + standard WKB mode equation"
-        ),
+        "status": "CONDITIONAL_MODEL; PHYSICAL_DERIVATION_UNVERIFIED",
     }
 
 
@@ -574,7 +558,7 @@ def braided_r_full_derivation(
     phi0_bare: float = PHI0_BARE_FTUM,
     k_cs: int | None = None,
 ) -> dict:
-    """Complete derivation chain for r_braided from the 5D CS action.
+    """Evaluate the historical r_braided model chain under its assumptions.
 
     Executes four derivation steps:
 
@@ -583,8 +567,9 @@ def braided_r_full_derivation(
     3. WKB mode equations give P_h (unchanged) and P_ζ (enhanced by 1/c_s).
     4. r_braided = r_bare × c_s   [the full ratio].
 
-    This closes the gap previously labelled "STRONGLY MOTIVATED" in
-    FALLIBILITY.md Admission 5 and DERIVATION_STATUS.md Part IV.
+    Agreement among these calculations does not independently derive the
+    physical reduction, resolve the legacy formula discrepancy, or close
+    the physical derivation gap.
 
     Parameters
     ----------
@@ -630,12 +615,13 @@ def braided_r_full_derivation(
         "r_braided": float(r_braided),
         "c_s": float(c_s),
         "rho": float(rho),
-        "overall_status": "DERIVED",
+        "overall_status": "PHYSICAL_DERIVATION_UNVERIFIED",
         "provenance": (
-            "Garriga-Mukhanov (1999) + 5D CS WZW reduction (Pillar 97-B)"
+            "Historical model cites Garriga-Mukhanov (1999) and "
+            "a 5D CS WZW reduction (Pillar 97-B); applicability unverified"
         ),
         "old_status": "STRONGLY MOTIVATED",
-        "new_status": "DERIVED",
+        "new_status": "PHYSICAL_DERIVATION_UNVERIFIED",
     }
 
 
@@ -796,42 +782,14 @@ class KKTowerResult:
 
 
 # ---------------------------------------------------------------------------
-# LEE helper utilities (no external deps beyond math)
+# Finite sum-of-squares helper
 # ---------------------------------------------------------------------------
-
-def _sigma_from_onetail_p(p: float) -> float:
-    """Convert a one-sided p-value to a Gaussian-equivalent sigma.
-
-    Uses the Abramowitz & Stegun rational approximation (26.2.17),
-    maximum absolute error < 4.5 × 10⁻⁴.  Valid for p ∈ (0, 0.5].
-
-    Parameters
-    ----------
-    p : float — one-tailed p-value
-
-    Returns
-    -------
-    float — Gaussian sigma z such that P(Z > z) ≈ p
-    """
-    import math
-    if p <= 0.0:
-        return float("inf")
-    if p >= 0.5:
-        return 0.0
-    t = math.sqrt(-2.0 * math.log(p))
-    c0, c1, c2 = 2.515517, 0.802853, 0.010328
-    d1, d2, d3 = 1.432788, 0.189269, 0.001308
-    t_sq = t * t
-    return t - (c0 + c1 * t + c2 * t_sq) / (
-        1.0 + d1 * t + d2 * t_sq + d3 * t_sq * t
-    )
-
 
 def _count_sos_decompositions(k: int, n_max: int) -> int:
     """Count ordered pairs (n1, n2) with 1 ≤ n1 < n2 ≤ n_max and n1²+n2² == k.
 
     Used to determine whether a given CS level k is the *unique* sum-of-squares
-    decomposition within the scan range (isolation test for the LEE).
+    decomposition within the scan range. This is not a trials-factor test.
 
     Parameters
     ----------
@@ -852,48 +810,30 @@ def _count_sos_decompositions(k: int, n_max: int) -> int:
 
 @dataclass
 class ProjectionDegeneracyResult:
-    """Quantified fine-tuning required for a 4D EFT to fake the 5D lock.
+    """Finite-scan geometry proxy, not a statistical or physical certificate.
 
     Produced by :func:`projection_degeneracy_fraction`.
 
     Attributes
     ----------
-    n_4d_params         : int   — free parameters in the 4D EFT (ns, r, β → 3)
-    n_5d_params         : int   — free integer parameters in the 5D framework
-                          (n1, n2 → 2)
-    prior_volume        : float — volume of the 4D EFT prior cube
-    viable_volume       : float — volume occupied by all triply-viable 5D points
-    tuning_fraction     : float — viable_volume / prior_volume  (local p-value)
-    n_viable_points     : int   — number of discrete triply-viable (n1, n2) pairs
-    constraint_violated : bool  — True iff the locked relation
-                          r_eff ≈ r_bare(ns) × c_s(ns, β) has NO solution at
-                          the given (ns, β) input (i.e. no integer solution exists)
-    n_candidates        : int   — total integer pairs (n1, n2) with n1 < n2 ≤ n_max
-                          scanned; equals n_max × (n_max − 1) / 2.  This is the
-                          Look-Elsewhere Effect (LEE) trials factor: the number
-                          of distinct integer hypotheses that were in principle
-                          testable.
-    lee_trials_factor   : int   — equals n_candidates; the number of independent
-                          integer-pair hypotheses a 4D theorist could point to as
-                          "would have been declared meaningful."
-    lee_corrected_tuning: float — global p-value after LEE correction:
-                              1 − (1 − tuning_fraction)^lee_trials_factor
-                          This is the probability that at least one of the N
-                          candidate pairs would accidentally satisfy the 5D locked
-                          constraint in a random 4D EFT, granting the maximum
-                          possible post-hoc flexibility to the 4D description.
-    lee_sigma_equivalent: float — Gaussian sigma equivalent of lee_corrected_tuning
-                          (one-tailed).  Values ≥ 3 indicate the coincidence is
-                          statistically isolated even after full LEE correction.
-    isolation_confirmed : bool  — True iff every triply-viable (n1, n2) pair has
-                          a *unique* SOS decomposition within the scan range, i.e.
-                          its CS level k_cs = n1² + n2² cannot be written as
-                          m1² + m2² for any other m1 < m2 ≤ n_max.  When True,
-                          the conditional LEE trials factor is exactly 1: k_cs was
-                          derived independently from birefringence data, so there
-                          was never a search over multiple pairs — the (5,7)
-                          solution was the only possibility, making the coincidence
-                          argument mathematically untenable.
+    n_4d_params, n_5d_params : int — historical illustrative parameter counts,
+                          not an audit of all model parameters.
+    prior_volume        : float — product of the supplied prior widths.
+    viable_volume       : float — sum of nominal box volumes; neither clipped
+                          to the prior nor corrected for overlapping boxes.
+    tuning_fraction     : float — legacy name for viable_volume / prior_volume;
+                          can exceed one and is not a probability.
+    n_viable_points     : int — pairs passing the finite scan's ns, r and beta
+                          cuts; the ns and r prior ranges are not selection cuts.
+    constraint_violated : None — no general violation is established.
+    scan_empty          : bool — no points passed this finite scan's cuts.
+    n_candidates        : int — number of scanned integer pairs.
+    lee_trials_factor, lee_corrected_tuning, lee_sigma_equivalent : None
+                          — withheld because no statistical model is specified.
+    isolation_confirmed : bool — every selected level has one decomposition
+                          within this finite scan; says nothing about statistical
+                          independence or historical parameter selection.
+    statistical_status  : str — explicitly identifies the withheld inference.
     """
     n_4d_params: int
     n_5d_params: int
@@ -901,12 +841,14 @@ class ProjectionDegeneracyResult:
     viable_volume: float
     tuning_fraction: float
     n_viable_points: int
-    constraint_violated: bool
+    constraint_violated: None
+    scan_empty: bool
     n_candidates: int
-    lee_trials_factor: int
-    lee_corrected_tuning: float
-    lee_sigma_equivalent: float
+    lee_trials_factor: None
+    lee_corrected_tuning: None
+    lee_sigma_equivalent: None
     isolation_confirmed: bool
+    statistical_status: str
 
 
 # ===========================================================================
@@ -1111,58 +1053,14 @@ def projection_degeneracy_fraction(
     ns_sigma_max: float = 2.0,
     r_limit: float = R_BICEP_KECK_95,
 ) -> ProjectionDegeneracyResult:
-    """Quantify the fine-tuning required for a 4D EFT to reproduce the 5D lock.
+    """Calculate a finite-scan resolution-box ratio, not a statistical test.
 
-    A **pure-4D EFT** has three independent parameters to fit three observables
-    (nₛ, r, β): the spectral tilt, the tensor amplitude, and the axion-photon
-    coupling constant.  Any triplet (nₛ, r, β) is achievable with no constraint.
-
-    The **5D braided-winding framework** has two integer parameters (n1, n2).
-    These fix all three observables through the locked chain:
-
-        nₛ   = nₛ(n1)                         [KK Jacobian, one winding]
-        k_cs = n1² + n2²                       [SOS resonance identity]
-        β    = β(k_cs)                         [birefringence formula]
-        r_eff = r_bare(n1) × (n2²−n1²)/k_cs  [braided tensor ratio]
-
-    The constraint reduces three independent observables to two integers.  A
-    4D EFT can reproduce any specific triplet — but it must be *tuned* to lie
-    on the 2D surface in (nₛ, r, β) space defined by the 5D relation.  The
-    **tuning fraction** measures what fraction of the prior parameter volume
-    satisfies this constraint within observational resolution.
-
-    The local calculation:
-
-        tuning_fraction = (N_viable × V_resolution) / V_prior
-
-    where V_prior is the prior cube volume, V_resolution is the volume per
-    viable 5D point (set by instrumental precision), and N_viable is the number
-    of discrete triply-viable (n1, n2) pairs.
-
-    With default parameters (3σ Planck nₛ window, LiteBIRD β resolution 0.05°,
-    future r precision 0.005), tuning_fraction ~ 4 × 10⁻⁴ (roughly 1 in 2400).
-
-    Look-Elsewhere Effect (LEE) correction
-    ---------------------------------------
-    A 4D sceptic might argue: "you scanned N integer pairs and picked the one
-    that works — any pair might have been declared 'the answer', so you have N
-    effective trials."  The function addresses this rigorously:
-
-    1. **Unconditional LEE**: the full search space contains
-           n_candidates = n_max × (n_max − 1) / 2
-       integer pairs.  The LEE-corrected global p-value is
-           lee_corrected_tuning = 1 − (1 − tuning_fraction)^n_candidates
-       which is always larger (less impressive) than the local value.
-
-    2. **Conditional isolation**: k_cs = 74 was derived *independently* from
-       the birefringence measurement β ≈ 0.35° *before* any search over (n1, n2)
-       pairs.  The relevant question is therefore not "how many pairs were
-       scanned?" but "given k_cs = 74, how many (n1, n2) pairs satisfy
-       n1² + n2² = 74?"  The answer is exactly 1: (5, 7).  When
-       ``isolation_confirmed`` is True every triply-viable k_cs value has a
-       *unique* SOS decomposition in the scan range, so the conditional LEE
-       trials factor is 1 and the coincidence argument is mathematically
-       untenable — there was never a multiple-hypothesis search.
+    The historical ``tuning_fraction`` is N_selected times the product of
+    the supplied resolutions, divided by the product of the prior widths.
+    The boxes are not clipped or unioned, and ns_prior and r_prior affect only
+    the denominator. The cuts and resolutions are scenario inputs; they do
+    not establish an observational comparison or an independent 4D model.
+    The ratio may exceed one, and has no p-value or sigma interpretation.
 
     Parameters
     ----------
@@ -1176,12 +1074,29 @@ def projection_degeneracy_fraction(
     alpha_em        : float   — fine-structure constant (default 1/137.036)
     n_max           : int     — maximum winding number scanned (default 15)
     ns_sigma_max    : float   — Planck window in σ (default 2.0)
-    r_limit         : float   — BICEP/Keck r bound (default 0.036)
+    r_limit         : float   — scenario tensor cutoff (default 0.036)
 
     Returns
     -------
     ProjectionDegeneracyResult
     """
+    for name, bounds in (("ns_prior", ns_prior), ("r_prior", r_prior), ("beta_prior", beta_prior)):
+        if len(bounds) != 2 or not all(np.isfinite(value) for value in bounds) or bounds[0] >= bounds[1]:
+            raise ValueError(f"{name} must have finite, strictly increasing bounds")
+    for name, resolution in (
+        ("ns_resolution", ns_resolution),
+        ("r_resolution", r_resolution),
+        ("beta_resolution", beta_resolution),
+    ):
+        if not np.isfinite(resolution) or resolution < 0:
+            raise ValueError(f"{name} must be finite and nonnegative")
+    if isinstance(n_max, bool) or not isinstance(n_max, int) or n_max < 1:
+        raise ValueError("n_max must be a positive integer")
+    if not np.isfinite(ns_sigma_max) or ns_sigma_max < 0:
+        raise ValueError("ns_sigma_max must be finite and nonnegative")
+    if not np.isfinite(r_limit) or r_limit < 0:
+        raise ValueError("r_limit must be finite and nonnegative")
+
     delta_phi = field_displacement_gw(_canonical_phi_min_phys(r_c))
 
     # Collect all triply-viable (n1, n2) pairs
@@ -1207,29 +1122,14 @@ def projection_degeneracy_fraction(
     )
     viable_vol_per_point = ns_resolution * r_resolution * beta_resolution
     viable_vol = len(viable) * viable_vol_per_point
-    tuning = viable_vol / prior_vol if prior_vol > 0 else float("inf")
+    if not np.isfinite(prior_vol) or prior_vol <= 0 or not np.isfinite(viable_vol):
+        raise ValueError("prior and resolution volumes must be finite, with positive prior volume")
+    tuning = viable_vol / prior_vol
+    if not np.isfinite(tuning):
+        raise ValueError("resolution-box ratio must be finite")
 
-    # -----------------------------------------------------------------------
-    # Look-Elsewhere Effect (LEE) correction
-    # -----------------------------------------------------------------------
-    # The full scan covers every ordered pair (n1, n2) with n1 < n2 <= n_max.
     n_candidates = n_max * (n_max - 1) // 2
 
-    # Global p-value: probability that at least one of the n_candidates pairs
-    # accidentally satisfies the 5D locked constraint in a random 4D EFT.
-    if tuning <= 0.0:
-        lee_corrected = 0.0
-    elif tuning >= 1.0:
-        lee_corrected = 1.0
-    else:
-        lee_corrected = float(1.0 - (1.0 - tuning) ** n_candidates)
-
-    lee_sigma = _sigma_from_onetail_p(lee_corrected) if lee_corrected > 0 else float("inf")
-
-    # Isolation: every viable k_cs must have exactly one SOS decomposition
-    # within the scan range.  If True the conditional LEE trials factor is 1:
-    # k_cs was derived independently from birefringence data, so there was
-    # never a choice among competing integer-pair hypotheses.
     isolation_confirmed = bool(
         len(viable) > 0
         and all(
@@ -1244,12 +1144,14 @@ def projection_degeneracy_fraction(
         viable_volume=float(viable_vol),
         tuning_fraction=float(tuning),
         n_viable_points=len(viable),
-        constraint_violated=len(viable) == 0,
+        constraint_violated=None,
+        scan_empty=len(viable) == 0,
         n_candidates=n_candidates,
-        lee_trials_factor=n_candidates,
-        lee_corrected_tuning=float(lee_corrected),
-        lee_sigma_equivalent=float(lee_sigma),
+        lee_trials_factor=None,
+        lee_corrected_tuning=None,
+        lee_sigma_equivalent=None,
         isolation_confirmed=isolation_confirmed,
+        statistical_status="NOT_ASSESSED",
     )
 
 

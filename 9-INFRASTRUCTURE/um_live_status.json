@@ -293,9 +293,14 @@
     {
       "id": "EXP-4",
       "name": "CMB-S4 / ACT tensor-to-scalar ratio r",
-      "status": "HIGH_TENSION",
-      "verdict": "BICEP/Keck and SPT-3G remain consistent, but ACT DR6 reports r<0.016 (95% CL), placing the UM r=0.0315 prediction under high tension; the measured-value falsifier is not yet triggered.",
+      "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+      "verdict": "The code output r≈0.0315 is not itself a verified physical prediction. The previously cited ACT r<0.016 source is unrelated; BICEP/Keck XIII reports r_0.05<0.036 at 95% CL, but model pivot and likelihood compatibility remain unaudited.",
       "kill_condition": "r < 0.010 at >3σ (CMB-S4 ~2030)",
+      "kill_condition_scope": "Historical routing threshold only; physical derivation, model pivot, primary likelihood and decision rule require reassessment before empirical use.",
+      "references": [
+        "docs/R_TENSION_FORMAL_STATUS.md",
+        "https://arxiv.org/abs/2110.00483"
+      ],
       "decision_window": "Simons Observatory ~2027 / CMB-S4 ~2028-2030",
       "pillar": 793
     },

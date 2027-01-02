@@ -90,12 +90,13 @@ tests/test_metric.py::TestComputeCurvature::test_output_shapes PASSED           
 > Canonical live status and latest verified regression totals are tracked in [`STATUS.md`](STATUS.md), [`docs/mas_tracker.yml`](docs/mas_tracker.yml), and [`9-INFRASTRUCTURE/um_live_status.json`](9-INFRASTRUCTURE/um_live_status.json).
 > Passing tests verify their particular implementation assertions, not all derivation chains or physical correctness. Historical regression receipts are not a current repository-wide all-clear.
 >
-> 🟡 **HIGH_TENSION signals — read before citing:**
-> - **r-tension:** Framework predicts r = 0.0315 (derived from N_w=5, k_CS=74, braid geometry). ACT DR6 combined bound: r < 0.016 (95% CL). Gap: ~2σ. Status: ARCHITECTURE_LIMIT_CERTIFIED (Pillar 396) — irreducible in current 5D-EFT. Decidable by CMB-S4 (~2030). Formal treatment: [`docs/R_TENSION_FORMAL_STATUS.md`](docs/R_TENSION_FORMAL_STATUS.md).
+> 🟡 **Tensor-ratio evidence boundary — read before citing:**
+> - The current implementation returns r ≈ 0.0315 for declared inputs; this is not by itself a verified physical derivation or observational comparison. The prior ACT DR6 r < 0.016 citation (arXiv:2403.05702) is unrelated glaucoma-imaging research. The former observational HIGH_TENSION and architecture-limit labels are unverified; no replacement ACT bound is asserted.
+> - BICEP/Keck XIII reports r₀.₀₅ < 0.036, but pivot and likelihood compatibility with the code output have not been audited. Pillars 303/396 remain conditional calculations, not empirical evidence for the old 0.016 target. See [`docs/R_TENSION_FORMAL_STATUS.md`](docs/R_TENSION_FORMAL_STATUS.md).
 > - **w_a tension:** Framework predicts w_a = 0 (cosmological constant). DESI DR2 wₐ signal: 2.30σ. Status: ARCHITECTURE_LIMIT_CERTIFIED (Pillar 301). DESI DR3 tripwire preregistered (Pillar 486).
 > - **Flavor-family boundary:** Sprint BL maps CKM θ₁₃ / |Vub| and fermion-magnitude residuals into one shared UV flavor lane. Current runtime status is `FLAVOR_FAMILY_BOUNDARY_MAPPED`, with `radii_lock` carrying the dominant unresolved burden.
 > - **α_s Type-B floor:** Sprint BL adds PDG/FLAG α_s ingestion and rerun routing, but the tightened compactification window still does not contain PDG α_s(M_Z); this remains an architecture-boundary problem, not a closed derivation.
-> - Both tensions are documented in the canonical ledger. Neither crosses the 3σ falsification threshold.
+> - The DESI DR2 comparison remains a separately tracked 2.30σ signal; it does not validate the tensor-ratio comparison. No tensor-ratio significance or observational falsification standing is currently established.
 > Most headline quantities are tracked with explicit epistemic labels (DERIVED / FITTED / CONSTRAINED / OPEN) in [`1-THEORY/DERIVATION_STATUS.md`](1-THEORY/DERIVATION_STATUS.md) and [`docs/mas_tracker.yml`](docs/mas_tracker.yml).
 > Taken together, this is an unusually complete, code-backed speculative physics framework — still pending external peer review, independent reproduction, and decisive laboratory/cosmology confirmation. It is not a Theory of Everything: the SM gauge group requires additional compact dimensions beyond the 5D core, fermion masses still retain a UV flavor/moduli residual, and the w_a dark energy tension is live at 2.30σ (pre-registered falsification threshold: ≥3σ).
 > It is also an unusually compressed human-AI scientific synthesis and reproducibility event: original monograph, executable proof path, and public audit trail built with explicit provenance.
@@ -264,18 +265,18 @@ Start with the layer that matches your purpose:
 >
 > ```
 > ────────────────────────────────────────────────────────────────────────
->   UNITARY MANIFOLD — OBSERVABLE CONSISTENCY CHECKS (208 pillars + Ω₀)
->   Hook: (n₁,n₂)=(5,7) → nₛ=0.9635, r=0.0315, β≈0.331° [canonical FTUM PRIMARY; GW-radion: 0.351°]  (< 1 s)
+>   UNITARY MANIFOLD — CONDITIONAL MODEL-OUTPUT CHECKS
+>   Hook: declared (n₁,n₂)=(5,7) inputs → nₛ≈0.9635, r_code≈0.0315, β≈0.331° [model outputs; derivation/compatibility limits apply]
 > ────────────────────────────────────────────────────────────────────────
 >   Check                         Value                   Reference       Result
 > ────────────────────────────────────────────────────────────────────────
 >   1.  k_cs = 5²+7²              74                      = 74 (exact)    [PASS] ✓
 >   2.  c_s = 12/37               0.324324                12/37=0.324324  [PASS] ✓
 >   3.  nₛ (Planck 1σ check)      0.9635  (0.33σ)         0.9649±0.0042   [PASS] ✓
->   4.  r < BICEP/Keck 0.036      0.0315                  < 0.036         [PASS] ✓
->   5.  β (5,7) canonical [PRIMARY]  0.331°  (0.13σ)         0.35°±0.14°     [PASS] ✓
->   6.  Surviving pairs (nₛ+r)   2 pair(s): (5,6), (5,7) expect 2        [PASS] ✓
->   7.  Unique topology (5 axioms) S¹/Z₂ (1 of 8)          S¹/Z₂ only      [PASS] ✓
+>   4.  r_code vs nominal 0.036  0.0315             BK13 comparator      [NUMERIC ONLY]
+>   5.  β output vs measured hint 0.331° (0.14σ)     0.35°±0.14°         [CONSISTENCY ONLY]
+>   6.  Finite pair scan         2 pairs in n_max=10  scan assumptions    [FINITE SCAN]
+>   7.  Topology under 5 axioms  S¹/Z₂ (1 of 8)      declared axioms      [CONDITIONAL]
 >   8.  FTUM fixed point          S=0.250000  (128 iter)  S*=0.2500       [PASS] ✓
 >   9.  φ₀ self-consistency       φ₀=31.4159              Pillar 56       [PASS] ✓
 >   10.  n_w action minimum       n_w=5  (k_eff=74<130)   = 5 dominant    [PASS] ✓
@@ -286,6 +287,11 @@ Start with the layer that matches your purpose:
 > ────────────────────────────────────────────────────────────────────────
 >   VERDICT: 14/14 PASS  —  elapsed 0.0s
 > ```
+>
+> `PASS` in the executable check means that a stated code-level assertion or
+> numerical comparison held. It does not establish the physical derivation,
+> pivot/likelihood compatibility, topology uniqueness from first principles,
+> or experimental confirmation.
 >
 > **This is falsifiable.** LiteBIRD (~2032) will measure β to ±0.01°.
 > If β ∉ [0.22°, 0.38°] or β lands in the predicted gap [0.29°–0.31°], the framework is falsified. See [`HOW_TO_BREAK_THIS.md`](1-THEORY/HOW_TO_BREAK_THIS.md).

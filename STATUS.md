@@ -2,6 +2,14 @@
 
 *v38.9 Sprint DE (2026-11-11): Pillar 1138 derives the quadratic zero-mode radion–gauge action and its physical-coordinate-time equations around constant-radion Minkowski space. The radion and two transverse gauge polarizations obey the null wave equation; the longitudinal Maxwell sector obeys Gauss/electric-field constraints. This advances only the linearized fixed-background sector: the relaxation-time law and framework-level physical-time obligations remain open. No hardgate, score, falsifier, Lean-count, or framework-closure change. Historical combined Sprint CU receipt: 64,150 passed · 22 skipped · 18 deselected · 0 failed. Fresh per-scope validation: `tests/` 62,409 passed · 69 skipped · 66 deselected; `recycling/` 316 passed; Unitary Pentad 3,088 passed · 3 skipped; 0 failures. These were separate commands, with the default slow-test filter for `tests/`, not a whole-repository clearance. Lean4 total→4080 (+0); next slot 1139.*
 
+> **Tensor-r source correction (2027-01-01):** the code output near
+> `r=0.0315` is not a verified physical derivation. The cited ACT DR6
+> `r<0.016` source is unrelated to tensor constraints, and the former
+> observational HIGH_TENSION / architecture-limit standing is unverified.
+> BICEP/Keck XIII is only a nominal comparator until pivot and likelihood
+> compatibility are audited. No pillar, hardgate score, falsifier, or Lean
+> count changes here; see the current claim board and tensor-r status audit.
+
 > **Action-derived linearized radion–gauge evolution (2026-11-11; v38.9 Sprint DE, Pillar 1138):**
 > derives the quadratic zero-mode action and physical-coordinate-time equations
 > about constant-radion Minkowski space. The radion and two transverse gauge

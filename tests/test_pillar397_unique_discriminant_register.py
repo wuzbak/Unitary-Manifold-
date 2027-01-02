@@ -71,7 +71,7 @@ class TestRegisterStructure:
 
     def test_free_parameters_nonnegative(self):
         for r in DISCRIMINANT_REGISTER:
-            assert r.free_parameters_used >= 0
+            assert r.free_parameters_used is None or r.free_parameters_used >= 0
 
     def test_alternatives_is_list(self):
         for r in DISCRIMINANT_REGISTER:
@@ -94,14 +94,15 @@ class TestSpecificPredictions:
         assert r.discriminant_class == DiscriminantClass.UNIQUELY_DISCRIMINATING
         assert r.free_parameters_used == 0
 
-    def test_p2_r_uniquely_discriminating(self):
+    def test_p2_r_uniqueness_not_assessed(self):
         r = self._get("P2")
-        assert r.discriminant_class == DiscriminantClass.UNIQUELY_DISCRIMINATING
-        assert r.free_parameters_used == 0
+        assert r.discriminant_class == DiscriminantClass.NOT_ASSESSED
+        assert r.free_parameters_used is None
 
-    def test_p2_mentions_act_tension(self):
+    def test_p2_does_not_assert_observational_consistency_or_act_tension(self):
         r = self._get("P2")
-        assert "ACT" in r.pdg_or_observed or "TENSION" in r.pdg_or_observed.upper()
+        assert r.residual == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
+        assert "unsupported" in r.uniqueness_argument
 
     def test_p11_lambda_qcd_uniquely_discriminating(self):
         r = self._get("P11")
@@ -176,8 +177,10 @@ class TestDiscriminantPower:
             power["uniquely_discriminating_count"]
             + power["shared_with_alternatives_count"]
             + power["consistency_only_count"]
+            + power["not_assessed_count"]
         )
         assert total == 28
+        assert power["scope"] == "HISTORICAL_UNAUDITED_LABEL_COUNTS_NOT_PROOF_OF_DISCRIMINANT_POWER"
 
     def test_power_fraction_in_range(self):
         power = discriminant_power()
@@ -255,7 +258,11 @@ class TestUniqueDiscriminantSignature:
         sig = unique_discriminant_signature()
         tensions = sig["active_tension_predictions"]
         assert isinstance(tensions, list)
-        assert len(tensions) >= 2
+        assert all("ACT" not in tension for tension in tensions)
+        assert sig["scope"] == "HISTORICAL_UNAUDITED_LABELS"
+        assert "[0.22°,0.38°]" in sig["primary_falsifier"]
+        assert "[0.29°,0.31°]" in sig["primary_falsifier"]
+        assert "P2" not in sig["signature_labels"]
 
     def test_birefringence_in_signature(self):
         sig = unique_discriminant_signature()
@@ -369,5 +376,6 @@ class TestPillarStatus:
             int(status["uniquely_discriminating"])
             + int(status["shared"])
             + int(status["consistency_only"])
+            + int(status["not_assessed"])
         )
         assert total == 28

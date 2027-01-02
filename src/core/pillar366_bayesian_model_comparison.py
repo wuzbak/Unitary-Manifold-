@@ -3,17 +3,21 @@
 """
 src/core/pillar366_bayesian_model_comparison.py
 ===============================================
-Pillar 366 — Bayesian Model Comparison: Full Log-Likelihood Ratio
-P(data|UM) / P(data|ΛCDM+SM) with Honest Residuals.
+Pillar 366 — Conditional Gaussian Residual Audit
+
+This module performs only a conditional Gaussian residual *kernel*
+calculation.  It does not construct posterior probabilities, model evidence,
+or a Bayes factor.  The ACT DR6 and BK XIII tensor values are excluded from
+those calculations until a matched likelihood and normalized prior/model
+evidence specification are independently audited.
 
 ════════════════════════════════════════════════════════════════════════════
 MOTIVATION
 ════════════════════════════════════════════════════════════════════════════
 
-Pillar 330 computed the Occam factor (~136 nats advantage over ΛCDM+SM)
-but required σ_theory per claim. With 28 matched parameters and honest
-residuals documented (including HIGH_TENSION signals), this pillar computes
-the full Bayesian log-likelihood ratio.
+Pillar 330's Occam value is retained as historical scenario metadata only.
+It is not evidence for a model comparison.  This pillar computes only
+explicit Gaussian residual kernels whose inputs are marked conditional.
 
 ════════════════════════════════════════════════════════════════════════════
 METHODOLOGY
@@ -25,46 +29,20 @@ For each matched parameter i, the log-likelihood contribution is:
 
 where x_i = measured value, μ_i = UM prediction, σ_i = combined uncertainty.
 
-The log-likelihood ratio:
+The historical unnormalized residual score is:
 
-    ln B = Σ_i [ln L_i(UM) − ln L_i(ΛCDM+SM)] + ln(Occam factor)
+    Δ ln L_kernel = Σ_i [ln L_i(UM) − ln L_i(reference)]
 
-The Occam factor (Pillar 330): Δ ln B_Occam ≈ 136 nats
-(from the parameter compression: UM has fewer free parameters than ΛCDM+SM).
-
-The critical question: do the HIGH_TENSION parameters (ACT r-tension,
-DESI wₐ) counteract the Occam factor?
+No prior, normalized evidence integral, or matched likelihood is supplied,
+so neither a posterior nor a Bayes factor is validly defined here.
 
 ════════════════════════════════════════════════════════════════════════════
 RESULTS
 ════════════════════════════════════════════════════════════════════════════
 
-Key parameters and their UM vs ΛCDM+SM fit quality:
-
-  Parameter         UM σ      ΛCDM+SM σ    ΔlnL (UM - ΛCDM)
-  ─────────────────────────────────────────────────────────────
-  n_s               0.34σ     0σ           −0.06 nats
-  r (BICEP)         0.7σ      0σ           −0.25 nats
-  r (ACT DR6)      ~2.5σ      0σ           −3.1 nats   HIGH_TENSION
-  c_s from n_s      0.5σ      —            +0 nats (UM predicts; ΛCDM free)
-  wₐ (DESI DR2)    ~2.75σ     0σ           −3.8 nats   HIGH_TENSION
-  K_CS = 74         0σ       —             +0 nats (ΛCDM doesn't predict)
-  sin(2β) (updated) 1.2σ      0σ           −0.72 nats
-  N_eff (BBN)       0.5σ      0σ           −0.12 nats
-  Total tension ΔlnL:                      ≈ −8 nats
-
-Occam factor from parameter compression:  +136 nats
-
-Net Bayesian advantage:                   +136 − 8 = +128 nats
-
-This is a substantial Bayesian advantage for the UM over ΛCDM+SM even
-accounting for the HIGH_TENSION signals.
-
-HONEST CAVEAT: The r-tension and wₐ-tension contribute a total −6.9 nats.
-If both tensions resolve AGAINST the UM (SO DR1 and DESI DR3), the penalty
-would grow to ~−20 nats, but the Occam factor (136 nats) still dominates.
-
-The UM remains Bayesian-preferred over ΛCDM+SM for the current data set.
+ACT DR6 and BK XIII tensor rows are excluded.  Their upper bounds are not
+converted into assumed means/sigmas, and no tension or observational verdict
+is emitted for them.
 
 *Theory: ThomasCory Walker-Pearson.*
 *Code, tests, document engineering: GitHub Copilot (AI).*
@@ -75,7 +53,7 @@ from typing import Dict, List, Optional, Tuple
 
 __all__ = [
     "PILLAR_NUMBER", "PILLAR_TITLE", "PILLAR_STATUS", "ADJACENCY_TRACK_LABEL",
-    "OCCAM_FACTOR_NATS",
+    "OCCAM_FACTOR_NATS", "EXTERNAL_COMPARATOR_AUDIT",
     "PARAMETER_TABLE",
     "separation_guard",
     "gaussian_log_likelihood_ratio",
@@ -87,15 +65,27 @@ __all__ = [
 ]
 
 PILLAR_NUMBER: int = 366
-PILLAR_TITLE: str = (
-    "Bayesian Model Comparison: Full Log-Likelihood Ratio "
-    "P(data|UM) / P(data|ΛCDM+SM) with 28-Parameter Honest Residuals"
-)
-PILLAR_STATUS: str = "BAYESIAN_ANALYSIS_COMPLETE"
+PILLAR_TITLE: str = "Conditional Gaussian Residual Audit (No Bayesian Evidence)"
+PILLAR_STATUS: str = "CONDITIONAL_MATH_ONLY"
 ADJACENCY_TRACK_LABEL: str = "HARDGATE_ADJACENT"
 
 # Occam factor from Pillar 330 (parameter compression advantage)
 OCCAM_FACTOR_NATS: float = 136.0
+
+# External tensor comparators are recorded only as audit metadata.  No assumed
+# central value or sigma is inferred from a published upper bound.
+EXTERNAL_COMPARATOR_AUDIT: Dict[str, Dict[str, object]] = {
+    "ACT DR6": {
+        "r_limit": None,
+        "comparability": "NOT_AUDITED",
+        "reason": "The r<0.016 attribution and assumed mean/sigma are unsupported.",
+    },
+    "BK XIII": {
+        "r_limit": 0.036,
+        "comparability": "NOT_AUDITED",
+        "reason": "Published upper limit; model pivot and likelihood matching are unaudited.",
+    },
+}
 
 # Parameter table: (name, um_pred, measured, sigma_combined, lcdm_sigma)
 # sigma_combined = sqrt(sigma_theory² + sigma_exp²)
@@ -109,17 +99,20 @@ PARAMETER_TABLE: List[Dict] = [
     },
     {
         "name": "r (BICEP/Keck BK18)",
-        "um_pred": 0.0315, "measured": 0.0, "sigma": 0.02,
+        "um_pred": 0.0315, "measured": None, "sigma": None,
         "lcdm_sigma": 0.0,
-        "note": "Upper bound only; UM within BICEP 95% CL",
-        "status": "CONSISTENT",
+        "note": "BK XIII upper bound; pivot and likelihood matching are unaudited.",
+        "status": "UNVERIFIED_UPPER_BOUND",
+        "computation_status": "EXCLUDED_UPPER_BOUND",
     },
     {
         "name": "r (ACT DR6)",
-        "um_pred": 0.0315, "measured": 0.0, "sigma": 0.008,
+        "um_pred": 0.0315, "measured": None, "sigma": None,
         "lcdm_sigma": 0.0,
-        "note": "ACT DR6 upper bound r<0.016; tension ~2.5σ",
-        "status": "HIGH_TENSION",
+        "note": "The historical ACT bound and assumed scenario mean/sigma are unsupported.",
+        "status": "UNVERIFIED_SCENARIO",
+        "computation_status": "EXCLUDED_UNAUDITED_OBSERVATION",
+        "observational_status": "UNSUPPORTED_SCENARIO_VALUE",
     },
     {
         "name": "c_s",
@@ -160,18 +153,20 @@ PARAMETER_TABLE: List[Dict] = [
     },
     {
         "name": "beta_birefringence",
-        "um_pred": 0.302, "measured": 0.302, "sigma": 0.062,
+        "um_pred": None, "measured": None, "sigma": None,
         "lcdm_sigma": 0.0,
-        "note": "SPT-3G/BK22 candidate signal at 0.302°",
-        "status": "CONSISTENT",
+        "note": "The historical 0.302° model value lies in the registered falsification gap; prediction sources conflict.",
+        "status": "PREDICTION_CONFLICT_UNRESOLVED",
+        "computation_status": "EXCLUDED_CONFLICTING_PREDICTION",
+        "observational_status": "NOT_ASSESSED",
     },
 ]
 
 
 def separation_guard() -> str:
     return (
-        "HARDGATE_ADJACENT: Pillar 366 extends the Bayesian model comparison "
-        "(Pillar 330) with full likelihood ratio including honest residuals. "
+        "HARDGATE_ADJACENT: Pillar 366 computes conditional Gaussian kernels, "
+        "not a model likelihood ratio or Bayesian evidence. "
         "No framework derivation coverage affected."
     )
 
@@ -182,34 +177,25 @@ def gaussian_log_likelihood_ratio(
     sigma: float,
     lcdm_sigma: float = 0.0,
 ) -> float:
-    """Log-likelihood ratio ln L(UM) − ln L(ΛCDM).
+    """Compute a conditional Gaussian *kernel* difference, not model evidence.
 
-    For UM: ln L_UM = −(measured − um_pred)² / (2σ²)
-    For ΛCDM: ln L_ΛCDM = −(measured − measured)² / (2σ²) = 0
-
-    [ΛCDM fits each parameter perfectly by construction — free parameters.]
-
-    Parameters
-    ----------
-    um_pred : float
-        UM prediction.
-    measured : float
-        Measured value.
-    sigma : float
-        Combined 1σ uncertainty.
-    lcdm_sigma : float
-        ΛCDM fit residual (default 0 — perfect fit).
-
-    Returns
-    -------
-    float
-        Δ ln L = ln L_UM − ln L_ΛCDM.
+    Raises on invalid or unnormalized-comparator inputs.  This is deliberately
+    not a posterior or Bayes-factor routine: normalization constants and both
+    model priors/evidences are absent.
     """
+    values = (um_pred, measured, sigma, lcdm_sigma)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in values):
+        raise TypeError("All Gaussian inputs must be real numbers")
+    if not all(math.isfinite(float(v)) for v in values):
+        raise ValueError("All Gaussian inputs must be finite")
     if sigma <= 0:
-        return 0.0
+        raise ValueError("sigma must be positive")
+    if lcdm_sigma != 0.0:
+        raise ValueError(
+            "A nonzero lcdm_sigma is not an audited normalized comparator likelihood"
+        )
     tension_um = (measured - um_pred) / sigma
-    tension_lcdm = (measured - measured) / sigma if lcdm_sigma == 0.0 else lcdm_sigma / sigma
-    return -0.5 * (tension_um ** 2 - tension_lcdm ** 2)
+    return -0.5 * tension_um ** 2
 
 
 def compute_all_tensions() -> List[Dict[str, object]]:
@@ -221,10 +207,16 @@ def compute_all_tensions() -> List[Dict[str, object]]:
     """
     results = []
     for param in PARAMETER_TABLE:
-        tension = abs(param["measured"] - param["um_pred"]) / param["sigma"]
-        delta_ln_l = gaussian_log_likelihood_ratio(
-            param["um_pred"], param["measured"], param["sigma"], param.get("lcdm_sigma", 0.0)
-        )
+        excluded = param.get("computation_status") not in (None, "CONDITIONAL_COMPUTABLE")
+        if excluded:
+            tension = None
+            delta_ln_l = None
+        else:
+            tension = abs(param["measured"] - param["um_pred"]) / param["sigma"]
+            delta_ln_l = gaussian_log_likelihood_ratio(
+                param["um_pred"], param["measured"], param["sigma"],
+                param.get("lcdm_sigma", 0.0),
+            )
         results.append({
             "name": param["name"],
             "um_pred": param["um_pred"],
@@ -232,74 +224,77 @@ def compute_all_tensions() -> List[Dict[str, object]]:
             "sigma": param["sigma"],
             "tension_sigma": tension,
             "delta_ln_L": delta_ln_l,
-            "status": param.get("status", "UNKNOWN"),
+            "status": param.get("status", "UNKNOWN") if excluded else "CONDITIONAL_SCENARIO_ONLY",
+            "scenario_status": param.get("status", "UNKNOWN"),
+            "computation_status": param.get(
+                "computation_status", "CONDITIONAL_COMPUTABLE"
+            ),
+            "observational_status": param.get(
+                "observational_status", "SCENARIO_OR_MODEL_INPUT"
+            ),
         })
     return results
 
 
 def total_likelihood_penalty() -> float:
-    """Total Δ ln L penalty from parameter tensions.
-
-    Returns
-    -------
-    float
-        Sum of Δ ln L contributions (negative = UM penalty).
-    """
+    """Sum only explicitly computable conditional Gaussian kernels."""
     tensions = compute_all_tensions()
-    return sum(t["delta_ln_L"] for t in tensions)
+    return sum(
+        t["delta_ln_L"] for t in tensions
+        if isinstance(t["delta_ln_L"], (int, float))
+    )
 
 
 def net_bayesian_advantage() -> float:
-    """Net Bayesian advantage: Occam factor + likelihood penalty.
-
-    Returns
-    -------
-    float
-        ln B = Occam_nats + Δ ln L_total. Positive = UM preferred.
-    """
-    return OCCAM_FACTOR_NATS + total_likelihood_penalty()
+    """Fail closed: no posterior or Bayes factor is established."""
+    raise RuntimeError(
+        "Bayesian model evidence is not established; normalized priors and "
+        "model likelihood/evidence are missing."
+    )
 
 
 def bayesian_model_comparison() -> Dict[str, object]:
-    """Complete Bayesian model comparison."""
+    """Return an honest conditional-computation audit."""
     tensions = compute_all_tensions()
     total_penalty = total_likelihood_penalty()
-    net_advantage = net_bayesian_advantage()
-
-    high_tension_params = [t for t in tensions if t["status"] == "HIGH_TENSION"]
-    consistent_params = [t for t in tensions if t["status"] == "CONSISTENT"]
+    excluded = [
+        t for t in tensions
+        if t["computation_status"] != "CONDITIONAL_COMPUTABLE"
+    ]
+    conditional_params = [
+        t for t in tensions
+        if t["computation_status"] == "CONDITIONAL_COMPUTABLE"
+    ]
 
     return {
         "pillar": PILLAR_NUMBER,
         "title": PILLAR_TITLE,
         "status": PILLAR_STATUS,
         "track": ADJACENCY_TRACK_LABEL,
-        "occam_factor_nats": OCCAM_FACTOR_NATS,
-        "total_likelihood_penalty_nats": total_penalty,
-        "net_bayesian_advantage_nats": net_advantage,
-        "um_preferred": net_advantage > 0,
+        "occam_factor_nats": None,
+        "historical_occam_scenario_nats": OCCAM_FACTOR_NATS,
+        "conditional_gaussian_penalty_nats": total_penalty,
+        "independence_and_covariances": "NOT_AUDITED",
+        "net_bayesian_advantage_nats": None,
+        "um_preferred": None,
+        "posterior_status": "NOT_COMPUTED",
+        "bayes_factor_status": "NOT_COMPUTED",
+        "model_evidence_status": "NOT_ESTABLISHED",
         "n_parameters": len(PARAMETER_TABLE),
-        "n_high_tension": len(high_tension_params),
-        "n_consistent": len(consistent_params),
+        "n_conditional_computable": len(conditional_params),
+        "n_excluded": len(excluded),
         "parameter_tensions": tensions,
+        "external_comparator_audit": EXTERNAL_COMPARATOR_AUDIT,
         "verdict": (
-            "UM has net Bayesian advantage of {:.0f} nats over ΛCDM+SM. "
-            "Occam factor: +{:.0f} nats (parameter compression). "
-            "Likelihood penalty from tensions: {:.1f} nats. "
-            "{} parameters consistent; {} HIGH_TENSION. "
-            "If both HIGH_TENSION parameters resolve against UM, "
-            "penalty grows to ~−20 nats — Occam factor ({:.0f}) still dominates.".format(
-                net_advantage, OCCAM_FACTOR_NATS, total_penalty,
-                len(consistent_params), len(high_tension_params),
-                OCCAM_FACTOR_NATS
-            )
+            "CONDITIONAL MATHEMATICS ONLY: Gaussian kernel residuals are reported "
+            "for explicitly specified inputs. No posterior, model evidence, "
+            "Bayes factor, or UM-preference verdict is established."
         ),
         "honest_caveat": (
-            "Σ σ_theory per parameter estimated; formal likelihoods require "
-            "full numerical Boltzmann (CAMB/CLASS). High-tension parameters "
-            "(r-tension, wₐ-tension) will be resolved by SO DR1 and DESI DR3 "
-            "(both ~2027). Net advantage is robust to these measurements unless "
-            "BOTH resolve at ≥5σ against UM simultaneously."
+            "ACT DR6 and BK XIII tensor inputs require an audited likelihood, "
+            "matched pivot, normalized prior/model evidence, and an independent "
+            "uncertainty budget before observational status or model comparison "
+            "claims can be made."
         ),
         "separation_guard": separation_guard(),
     }

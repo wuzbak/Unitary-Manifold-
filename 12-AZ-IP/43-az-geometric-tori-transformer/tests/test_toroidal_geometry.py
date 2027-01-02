@@ -55,6 +55,21 @@ def test_orbifold_fold_is_the_circular_distance_to_zero() -> None:
         assert orbifold_fold(i) == circular_distance(i, 0)
 
 
+def test_orbifold_fold_distinguishes_exactly_the_38_involution_orbits() -> None:
+    orbits = {frozenset((i, wrap(-i))) for i in range(LATTICE_ORDER)}
+    assert len(orbits) == 38
+    assert sum(len(orbit) == 1 for orbit in orbits) == 2
+    assert len({orbifold_fold(i) for i in range(LATTICE_ORDER)}) == len(orbits)
+    assert all(len({orbifold_fold(i) for i in orbit}) == 1 for orbit in orbits)
+
+
+def test_braid_winding_square_identity_is_arithmetic_not_selection() -> None:
+    for first in range(1, 13):
+        for second in range(first + 1, 14):
+            hypotenuse = first * first + second * second
+            assert (second * second - first * first) ** 2 + (2 * first * second) ** 2 == hypotenuse ** 2
+
+
 def test_braid_bank_requires_two_coordinates() -> None:
     with pytest.raises(ValueError):
         braid_bank((1,))
@@ -81,6 +96,15 @@ def test_orbit_period_divides_lattice_order() -> None:
     for step in range(LATTICE_ORDER):
         period = orbit_period(step)
         assert LATTICE_ORDER % period == 0
+
+
+def test_all_lattice_steps_close_exactly_at_multiples_of_their_minimal_period() -> None:
+    for step in range(LATTICE_ORDER):
+        period = orbit_period(step)
+        orbit = {wrap(step * position) for position in range(period)}
+        assert len(orbit) == period
+        for displacement in range(2 * LATTICE_ORDER + 1):
+            assert (wrap(step * displacement) == 0) == (displacement % period == 0)
 
 
 def test_wrap_is_idempotent_and_bounded() -> None:

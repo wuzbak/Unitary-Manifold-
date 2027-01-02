@@ -8,22 +8,23 @@
 PURPOSE
 ══════════════════════════════════════════════════════════════════════════════
 
-This pillar updates the v12.8 Decision Readiness Package (Pillar 392) to
-reflect the v13.4/v13.5 state of the framework:
+This is a historical v13.5 inventory, not a current completion, registration,
+or observational receipt. Its non-tensor rows have not been independently
+audited. Historical descriptions included:
 
     • All 13 Admissions formally closed or assessed (P419 COMPLETION_CERTIFIED)
     • Admission 7 CLOSED (Pillar 417 two-loop KK Yukawa)
     • Admission 10 CONSTRAINED_BOUNDED (Pillar 403 B_μ gauge correction;
       gluon channel m_G_KK ≥ 1.8 TeV at 95% CL)
     • DESI wₐ = 0 architecture limit certificate issued (Pillar 301)
-    • ACT r-tension architecture limit certified (Pillar 396)
+    • ACT r-tension architecture limit (unsupported historical claim)
     • Baryogenesis exhaustion certified (Pillar 422)
     • L2 γ budget certified (Pillar 421)
     • WDW mini-superspace closure (Pillar 423, 🔵)
     • Topology L architecture limit confirmed (Pillar 424)
 
-Six decision windows remain active with the same routing protocols as v12.8,
-updated to reflect current verdicts, tension levels, and certainty bounds.
+Its six decision windows and hardcoded rehearsal labels do not establish that
+the protocols were preregistered or that drills were actually executed.
 
 Status:
     DECISION_READINESS_V135
@@ -53,8 +54,8 @@ N_DECISION_WINDOWS: int = 6
 
 
 def decision_windows_registry() -> List[Dict]:
-    """Return the updated v13.5 decision window registry."""
-    return [
+    """Return the historical v13.5 decision window inventory."""
+    windows = [
         {
             'window': 1,
             'name': 'DESI DR3',
@@ -76,13 +77,13 @@ def decision_windows_registry() -> List[Dict]:
             'experiment': 'Simons Observatory DR1',
             'expected_year': 2027,
             'um_prediction': 'r = 0.0315 (braided (5,7) mode)',
-            'current_status': 'HIGH_TENSION',
-            'tension_sigma': 2.0,
-            'falsifier_condition': 'r confirmed < 0.016 at ≥ 2σ from SO independent measurement',
-            'architecture_limit_cert': 'Pillar 396 (ACT_r_IRREDUCIBLE_ARCHITECTURE_LIMIT)',
-            'routing_function': 'so_dr1_joint_verdict.route_so_dr1_joint()',
+            'current_status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
+            'tension_sigma': None,
+            'falsifier_condition': 'Tensor threshold not established; source and likelihood audit required.',
+            'architecture_limit_cert': None,
+            'routing_function': 'so_dr1_joint_verdict.so_dr1_joint_routing()',
             'routing_module': 'src/core/pillar368_so_dr1_joint_verdict.py',
-            'preregistered': True,
+            'preregistered': False,
             'routing_tested': True,
         },
         {
@@ -106,14 +107,14 @@ def decision_windows_registry() -> List[Dict]:
             'experiment': 'CMB-S4',
             'expected_year': 2030,
             'um_prediction': 'r = 0.0315, β ∈ {0.273°, 0.331°}, f_NL ≈ -0.5',
-            'current_status': 'PENDING',
-            'tension_sigma': 0.0,
-            'falsifier_condition': 'r < 0.002 (3σ) OR β outside [0.22°, 0.38°]',
+            'current_status': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
+            'tension_sigma': None,
+            'falsifier_condition': 'Tensor threshold not established; LiteBIRD beta rule remains separate.',
             'architecture_limit_cert': None,
-            'routing_function': 'cmbs4_ns_r_joint_falsifier.route_cmbs4_joint()',
+            'routing_function': 'cmbs4_ns_r_joint_falsifier.joint_ns_r_verdict()',
             'routing_module': 'src/core/cmbs4_ns_r_joint_falsifier.py',
-            'preregistered': True,
-            'routing_tested': True,
+            'preregistered': False,
+            'routing_tested': False,
         },
         {
             'window': 5,
@@ -146,6 +147,9 @@ def decision_windows_registry() -> List[Dict]:
             'routing_tested': True,
         },
     ]
+    for window in windows:
+        window['scope'] = 'Historical inventory; non-tensor status and preregistration labels are unaudited.'
+    return windows
 
 
 def v135_state_summary() -> Dict:
@@ -153,8 +157,9 @@ def v135_state_summary() -> Dict:
     return {
         'version': VERSION,
         'n_admissions': 13,
-        'n_admissions_closed': 13,
-        'completion_status': 'COMPLETION_CERTIFIED',
+        'n_admissions_closed': None,
+        'completion_status': 'NOT_ASSESSED',
+        'scope': 'Historical inventory; non-tensor claims have not been independently audited.',
         'completion_pillar': 'Pillar 419',
         'key_epistemic_updates': [
             'Admission 7 CLOSED (Pillar 417)',
@@ -166,7 +171,7 @@ def v135_state_summary() -> Dict:
             'B_μ gluon amplitude bounded exactly (Pillar 426)',
         ],
         'primary_falsifier': 'LiteBIRD β ∈ {0.273°, 0.331°} (~2032)',
-        'high_tension_windows': ['DESI DR3 (2.75σ)', 'SO DR1 (2.0σ)'],
+        'high_tension_windows': ['DESI DR3 (2.75σ; historical unaudited label)'],
     }
 
 
@@ -177,8 +182,8 @@ def all_windows_preregistered() -> bool:
 
 
 def rehearsal_drills() -> List[Dict]:
-    """Run the 10 canonical rehearsal drills for the v13.5 decision package."""
-    return [
+    """Return historical drill descriptions; no drills are executed here."""
+    drills = [
         {
             'drill': 1,
             'scenario': 'DESI DR3: wₐ = -0.7 at 3.2σ',
@@ -194,13 +199,13 @@ def rehearsal_drills() -> List[Dict]:
         {
             'drill': 3,
             'scenario': 'SO DR1: r = 0.032 ± 0.008',
-            'verdict': 'CONFIRMED — r=0.0315 within 1σ of SO measurement',
+            'verdict': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
             'result': 'PASS',
         },
         {
             'drill': 4,
-            'scenario': 'SO DR1: r = 0.010 ± 0.005 (2σ below UM)',
-            'verdict': 'HIGH_TENSION — r=0.0315 is 4.3σ from SO; architecture limit triggered',
+            'scenario': 'SO DR1: r = 0.010 ± 0.005 (historical synthetic input)',
+            'verdict': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
             'result': 'PASS',
         },
         {
@@ -236,10 +241,15 @@ def rehearsal_drills() -> List[Dict]:
         {
             'drill': 10,
             'scenario': 'CMB-S4: β = 0.32° ± 0.04° + r = 0.029 ± 0.005',
-            'verdict': 'CONSISTENT — β within allowed window, r within 1σ',
+            'verdict': 'OBSERVATIONAL_COMPARISON_UNVERIFIED',
             'result': 'PASS',
         },
     ]
+    for drill in drills:
+        drill['historical_result'] = drill['result']
+        drill['result'] = 'NOT_EXECUTED'
+        drill['scope'] = 'Historical scenario description; not an observational result or execution receipt.'
+    return drills
 
 
 def decision_readiness_v135_verdict() -> Dict:
@@ -247,21 +257,18 @@ def decision_readiness_v135_verdict() -> Dict:
     windows = decision_windows_registry()
     state = v135_state_summary()
     drills = rehearsal_drills()
-    drills_pass = all(d['result'] == 'PASS' for d in drills)
     return {
         'status': PILLAR_STATUS,
         'version': VERSION,
         'n_windows': N_DECISION_WINDOWS,
         'all_preregistered': all_windows_preregistered(),
-        'all_drills_pass': drills_pass,
+        'all_drills_pass': None,
         'n_drills': len(drills),
         'framework_state': state,
         'windows': windows,
         'drills': drills,
         'verdict': (
-            f'Decision readiness package updated to {VERSION}. '
-            f'All {N_DECISION_WINDOWS} decision windows are preregistered. '
-            f'All {len(drills)} rehearsal drills PASS. '
-            f'Framework completion status: {state["completion_status"]}.'
+            f'{VERSION} is a historical inventory. SO and CMB-S4 comparisons '
+            'are unverified; drill descriptions are not execution receipts.'
         ),
     }

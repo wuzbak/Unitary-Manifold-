@@ -1,36 +1,10 @@
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
 # SPDX-License-Identifier: LicenseRef-DefensivePublicCommons-1.0
-"""Pillar 535 — Full Architecture Closure Certificate v3.
+"""Pillar 535 — historical v18.0 architecture inventory.
 
-══════════════════════════════════════════════════════════════════════════════
-STATUS: ARCHITECTURE_CLOSURE_CERT_V3
-══════════════════════════════════════════════════════════════════════════════
-
-CONTEXT
-══════════════════════════════════════════════════════════════════════════════
-
-This pillar certifies the state of all architecture limits and gap closures
-after the v18.0 sprint (Pillars 525–534). It is the terminal closure
-certificate for the current implementation phase.
-
-Certified open items (architecture limits — IRREDUCIBLE in current 5D-EFT):
-    1. CMB A_s suppression (×4–7) — Pillar 517/518/528 CONFIRMED
-    2. Tensor r > ACT DR6 limit — Pillar 517/529 CONFIRMED (2.0×)
-    3. DESI wₐ 2.30σ tension — Pillar 530 TRACKED, below 3σ threshold
-    4. JUNO Δm²₃₁ at full statistics — Pillar 527 SAFE (NLO residual < 0.02%)
-
-Certified closed gaps (previously conditional):
-    5. Vol(CY₃) — closed by Pillar 526 (G4 flux quantization)
-    6. p_R seesaw participation — closed by Pillar 527 (unconditional)
-    7. WdW radion stability — closed by Pillar 531 (confirmed stable)
-    8. θ₁₂ MSW routing — closed by Pillar 533 (consistent with JUNO)
-
-RESULT
-══════════════════════════════════════════════════════════════════════════════
-
-Architecture closure v3: 2 IRREDUCIBLE limits confirmed,
-1 tension below threshold, 4 gaps closed in this sprint.
-Framework state: hardgate physics labels UNCHANGED.
+The retained entries are historical sprint labels, not independent closure
+certificates. Foundation obligations remain open. The former ACT tensor
+comparison and all-orders architecture-limit claims are unverified.
 """
 
 from __future__ import annotations
@@ -44,9 +18,9 @@ __all__ = [
 ]
 
 PILLAR_NUMBER: int = 535
-PILLAR_STATUS: str = "ARCHITECTURE_CLOSURE_CERT_V3"
+PILLAR_STATUS: str = "HISTORICAL_INVENTORY_NOT_CLOSURE_CERTIFICATE"
 PILLAR_TITLE: str = (
-    "Full Architecture Closure Certificate v3 — v18.0 Sprint Complete"
+    "Historical Architecture Inventory v3 — v18.0"
 )
 
 # Architecture limits (irreducible in current 5D-EFT)
@@ -58,14 +32,15 @@ ARCHITECTURE_LIMITS: List[Dict] = [
         "status": "IRREDUCIBLE_IN_5D_EFT",
         "resolution_path": "6D+ extension with quantum inflationary corrections",
     },
-    {
-        "name": "TENSOR_RATIO_ACT_TENSION",
-        "pillars_certified": [517, 529],
-        "description": "r = 0.0315 > ACT DR6 0.016 (2.0×); NLO correction < 1%",
-        "status": "IRREDUCIBLE_IN_5D_EFT",
-        "resolution_path": "Modified inflation sector or 6D extension",
-    },
 ]
+
+OPEN_TENSOR_SCENARIO: Dict = {
+    "name": "TENSOR_RATIO_ACT_TENSION",
+    "historical_pillars": [517, 529],
+    "description": "The ACT 0.016 attribution and tensor comparison are unverified.",
+    "status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+    "resolution_path": "Audit the source, pivot, likelihood and physical derivation.",
+}
 
 # Tensions below threshold (tracked, not falsified)
 TENSIONS_BELOW_THRESHOLD: List[Dict] = [
@@ -99,9 +74,6 @@ CLOSED_GAPS: List[Dict] = [
     {"name": "CMB_AMPLITUDE_CY3_SCAN", "pillar_closed": 528,
      "from_status": "NOT_SCANNED", "to_status": "SCANNED_CONFIRMED",
      "description": "Architecture limit confirmed across CY₃ family"},
-    {"name": "TENSOR_NLO_CORRECTION", "pillar_closed": 529,
-     "from_status": "NOT_COMPUTED", "to_status": "NLO_CERTIFIED",
-     "description": "r^{NLO} = 0.0312; ACT tension persists at architecture limit"},
     {"name": "GW_BRAID_SPECTRUM", "pillar_closed": 532,
      "from_status": "NOT_COMPUTED", "to_status": "SPECTRUM_CERTIFIED",
      "description": "f_peak ~ 10^12 Hz; outside LISA/PTA detector bands"},
@@ -111,10 +83,14 @@ CERT_V3_SUMMARY: Dict = {
     "version": "v3",
     "sprint": "v18.0",
     "pillars_in_sprint": list(range(525, 536)),
-    "n_architecture_limits": len(ARCHITECTURE_LIMITS),
+    "scope": "HISTORICAL_UNAUDITED_SPRINT_LABELS",
+    "n_architecture_limits": None,
+    "n_historical_architecture_entries": len(ARCHITECTURE_LIMITS),
     "n_tensions_below_threshold": len(TENSIONS_BELOW_THRESHOLD),
-    "n_closed_gaps": len(CLOSED_GAPS),
-    "toe_score": "28/28",
+    "n_closed_gaps": None,
+    "n_historical_gap_entries": len(CLOSED_GAPS),
+    "toe_score": None,
+    "historical_toe_score": "28/28",
     "hardgate_lanes": "UNCHANGED",
     "status": PILLAR_STATUS,
 }
@@ -124,6 +100,7 @@ def architecture_closure_v3_report() -> Dict:
     """Return the full v3 architecture closure report."""
     return {
         "architecture_limits": ARCHITECTURE_LIMITS,
+        "open_tensor_scenario": OPEN_TENSOR_SCENARIO,
         "tensions_below_threshold": TENSIONS_BELOW_THRESHOLD,
         "closed_gaps": CLOSED_GAPS,
         "summary": CERT_V3_SUMMARY,

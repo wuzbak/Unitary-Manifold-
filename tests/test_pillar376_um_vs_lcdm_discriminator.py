@@ -62,12 +62,20 @@ class TestUmVsLcdmDiscriminatorMatrix:
 
     def test_unique_ranks(self):
         matrix = um_vs_lcdm_discriminator_matrix()
-        ranks = [e["rank"] for e in matrix]
+        ranks = [e["rank"] for e in matrix if e["rank"] is not None]
         assert len(ranks) == len(set(ranks))
 
     def test_scores_positive(self):
         for e in um_vs_lcdm_discriminator_matrix():
-            assert e["discriminating_power_score"] > 0
+            assert e["discriminating_power_score"] is None or e["discriminating_power_score"] > 0
+
+    def test_tensor_entry_is_unassessed(self):
+        tensor = next(e for e in um_vs_lcdm_discriminator_matrix() if e["observable"] == "Tensor-to-scalar ratio r")
+        assert tensor["rank"] is None
+        assert tensor["discriminating_power_score"] is None
+        assert tensor["um_vs_lcdm_separation_sigma"] is None
+        assert tensor["current_tension_sigma"] is None
+        assert tensor["verdict"] == "OBSERVATIONAL_COMPARISON_UNVERIFIED"
 
 
 class TestTopDiscriminators:
@@ -81,7 +89,7 @@ class TestTopDiscriminators:
     def test_highest_score_first(self):
         top = top_discriminators(1)
         all_matrix = um_vs_lcdm_discriminator_matrix()
-        max_score = max(e["discriminating_power_score"] for e in all_matrix)
+        max_score = max(e["discriminating_power_score"] for e in all_matrix if e["discriminating_power_score"] is not None)
         assert abs(top[0]["discriminating_power_score"] - max_score) < 0.1
 
 
@@ -91,8 +99,9 @@ class TestRankByDiscriminatingPower:
         assert len(rank_by_discriminating_power()) == len(um_vs_lcdm_discriminator_matrix())
     def test_sorted_descending(self):
         ranked = rank_by_discriminating_power()
-        scores = [r["discriminating_power_score"] for r in ranked]
+        scores = [r["discriminating_power_score"] for r in ranked if r["discriminating_power_score"] is not None]
         assert all(scores[i] >= scores[i + 1] for i in range(len(scores) - 1))
+        assert ranked[-1]["discriminating_power_score"] is None
 
 
 class TestPreregisteredRoutingSummary:
@@ -109,6 +118,11 @@ class TestPreregisteredRoutingSummary:
     def test_each_has_falsification_condition(self):
         for key, val in preregistered_routing_summary().items():
             assert "falsification_condition" in val
+    def test_so_verdicts_are_withheld(self):
+        route = preregistered_routing_summary()["simons_observatory_dr1"]
+        assert route["falsification_condition"] is None
+        assert route["confirmation_condition"] is None
+        assert route["preregistration_verified"] is False
 
 
 class TestCatalogueForExternalReviewers:
@@ -127,9 +141,11 @@ class TestCatalogueForExternalReviewers:
         c = catalogue_for_external_reviewers()
         timeline = c["decisive_test_timeline"]
         assert "2032" in timeline
-    def test_preregistered_routing_list(self):
+    def test_historical_routing_list(self):
         c = catalogue_for_external_reviewers()
-        assert len(c["preregistered_routing"]) >= 5
+        assert c["preregistered_routing"] is None
+        assert len(c["historical_routing_entries"]) >= 5
+        assert any("Tensor" in e["observable"] for e in c["unassessed"])
 
 
 class TestPillar376Summary:
@@ -139,4 +155,6 @@ class TestPillar376Summary:
     def test_high_power_count(self): assert pillar376_summary()["high_power_count"] >= 2
     def test_new_addition_fnl(self):
         assert "f_NL" in pillar376_summary()["new_addition"] or "fnl" in pillar376_summary()["new_addition"].lower()
-    def test_preregistered_routing_count(self): assert pillar376_summary()["preregistered_routing_count"] >= 5
+    def test_historical_routing_count(self):
+        assert pillar376_summary()["preregistered_routing_count"] is None
+        assert pillar376_summary()["historical_routing_entry_count"] >= 5

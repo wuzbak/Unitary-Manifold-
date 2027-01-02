@@ -1,34 +1,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026  AxiomZero Technologies & Consulting, SPC
-"""Pillar 288 — ACT DR6 CMB Cross-Check and Verdict Routing.
+"""Pillar 288 — legacy CMB routing and conditional tensor scenario.
 
-🔵 ADJACENT TRACK — NON_HARDGATE_ADJACENT
-
-The Atacama Cosmology Telescope Data Release 6 (ACT DR6, 2024) provides the
-most precise ground-based CMB power spectrum to date.  This module explicitly
-tests UM predictions for nₛ, r, and A_s against ACT DR6 and routes verdicts
-through the observation framework established in Pillar 247.
-
-ACT DR6 key results (arXiv:2503.14738 + companion papers, 2024):
-- n_s (ACT alone):               0.9719 ± 0.0036
-- n_s (ACT + Planck combined):   0.9660 ± 0.0038
-- r (ACT + Planck, 95% CL):      < 0.016
-- A_s (ACT + Planck):            ≈ 2.105 × 10⁻⁹ (consistent with Planck)
-
-UM predictions (hardgated):
-- n_s = 0.9635  (P1, DERIVED, 0.33σ from Planck 0.9649)
-- r   = 0.0315  (P2, DERIVED, consistent with BICEP/Keck < 0.036)
-- A_s ≈ 2.105 × 10⁻⁹ (nominal; known ×4–7 suppression at acoustic peaks vs ΛCDM)
-
-Verdict routing:
-- n_s: |0.9635 − 0.9660| / 0.0038 = 0.66σ → CONSISTENT
-- r:   0.0315 > 0.016 (95% CL upper limit) → HIGH_TENSION
-  Note: the P2 falsifier condition (r < 0.010 at ≥3σ *measured*) is NOT
-  triggered.  ACT DR6 sets a 95% CL upper limit, not a ≥3σ measurement of
-  r < 0.010.  The tension is real and honestly reported, but it does not
-  advance the formal falsifier countdown.
-- A_s: nominal ACT DR6 A_s consistent with Planck; existing ×4–7 suppression
-  at acoustic peaks remains the known documented tension (FALLIBILITY Admission 2).
+The historical ACT attribution of r < 0.016 is unverified. The nominal
+r = 0.0315 and 0.016 target are inputs to arithmetic, not an observational
+comparison, likelihood, tension significance, or falsification decision.
+BICEP/Keck XIII reports r_0.05 < 0.036 at 95% CL (arXiv:2110.00483);
+the model's pivot and likelihood compatibility have not been established.
+The n_s and A_s routines retain their historical input comparisons and have
+not been independently source-audited here.
 """
 from __future__ import annotations
 
@@ -44,6 +24,7 @@ __all__ = [
     "UM_AS",
     "ACT_DR6_NS",
     "ACT_DR6_NS_SIGMA",
+    "R_SCENARIO_TARGET",
     "ACT_DR6_R_UPPER_95",
     "ACT_DR6_AS",
     "ACT_DR6_AS_SIGMA",
@@ -59,15 +40,16 @@ ADJACENCY_TRACK_LABEL: str = "NON_HARDGATE_ADJACENT"
 PILLAR_NUMBER: int = 288
 PILLAR_TITLE: str = "ACT DR6 CMB Cross-Check and Verdict Routing"
 
-# UM hardgated predictions
+# Historical nominal inputs
 UM_NS: float = 0.9635
 UM_R: float = 0.0315
 UM_AS: float = 2.105e-9
 
-# ACT DR6 (2024) data
+# Historical comparison inputs; n_s and A_s provenance is not audited here.
 ACT_DR6_NS: float = 0.9660        # combined ACT + Planck
 ACT_DR6_NS_SIGMA: float = 0.0038
-ACT_DR6_R_UPPER_95: float = 0.016  # 95% CL upper limit
+R_SCENARIO_TARGET: float = 0.016
+ACT_DR6_R_UPPER_95: float = R_SCENARIO_TARGET  # Legacy name, not a sourced bound.
 ACT_DR6_AS: float = 2.105e-9
 ACT_DR6_AS_SIGMA: float = 0.030e-9
 
@@ -114,22 +96,23 @@ def act_dr6_r_verdict(
     um_r: float = UM_R,
     act_r_upper_95: float = ACT_DR6_R_UPPER_95,
 ) -> Dict[str, object]:
-    """Test UM r against ACT DR6 95% CL upper limit."""
-    exceeds_limit = um_r > act_r_upper_95
-    sigma_above = (um_r - act_r_upper_95) / (act_r_upper_95 / 2.0) if exceeds_limit else 0.0
-    verdict = "HIGH_TENSION" if exceeds_limit else "CONSISTENT"
-    p2_falsified = um_r < P2_FALSIFIER_R_THRESHOLD
+    """Compare two scenario inputs without asserting an observational verdict."""
+    if not math.isfinite(um_r) or not math.isfinite(act_r_upper_95):
+        raise ValueError("scenario inputs must be finite")
+    if um_r < 0.0 or act_r_upper_95 <= 0.0:
+        raise ValueError("um_r must be non-negative and the scenario target positive")
     return {
         "um_r": um_r,
-        "act_r_upper_95": act_r_upper_95,
-        "exceeds_95cl_limit": exceeds_limit,
-        "sigma_above_limit": sigma_above,
-        "verdict": verdict,
-        "p2_falsifier_triggered": p2_falsified,
+        "act_r_upper_95": None,
+        "r_scenario_target": act_r_upper_95,
+        "exceeds_scenario_target": um_r > act_r_upper_95,
+        "exceeds_95cl_limit": None,
+        "sigma_above_limit": None,
+        "verdict": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "p2_falsifier_triggered": None,
         "note": (
-            "ACT DR6 sets a 95% CL upper limit, not a ≥3σ measurement of r<0.010. "
-            "The P2 falsifier (r<0.010 at ≥3σ measured) is not triggered. "
-            "HIGH_TENSION is an honest flag; it does not advance the formal falsifier."
+            "The 0.016 ACT attribution is unverified. The comparison is conditional "
+            "arithmetic, not a measured bound, significance, or falsification decision."
         ),
     }
 
@@ -164,12 +147,10 @@ def act_dr6_cross_check_report() -> Dict[str, object]:
         "ns_verdict": ns_v,
         "r_verdict": r_v,
         "as_verdict": as_v,
-        "overall_status": "HIGH_TENSION_ON_R",
-        "p2_falsifier_triggered": bool(r_v["p2_falsifier_triggered"]),
+        "overall_status": "OBSERVATIONAL_COMPARISON_UNVERIFIED",
+        "p2_falsifier_triggered": r_v["p2_falsifier_triggered"],
         "summary": (
-            "n_s CONSISTENT (0.66σ from ACT DR6 combined). "
-            "r HIGH_TENSION: UM r=0.0315 exceeds ACT DR6 95%CL limit of 0.016. "
-            "P2 falsifier NOT triggered (limit ≠ measurement at ≥3σ). "
-            "A_s CONSISTENT."
+            "The n_s and A_s results are historical input comparisons, not source "
+            "audited here. The r observational comparison and P2 decision are unverified."
         ),
     }

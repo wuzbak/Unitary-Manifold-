@@ -8,20 +8,19 @@
 EXECUTIVE RESULT
 ══════════════════════════════════════════════════════════════════════════════
 
-Three major experimental data releases are expected ~2027:
+This historical drill used illustrative ~2027 release expectations:
 
   1. DESI DR3     — dark energy equation of state (wₐ, w₀)
   2. JUNO DR1     — atmospheric neutrino splitting Δm²₃₁ at 0.5% precision
   3. Simons Observatory DR1 — tensor-to-scalar ratio r
 
-As of v11.11, all three preregistrations are LOCKED with routing tables.
-This pillar runs a comprehensive v2 mock-drill (upgrading the v11.9/v11.10
-individual drills) across all three simultaneously, verifying:
+The historical v11.11 routing tables are used in a v2 mock drill across
+all three experiments. It records:
 
-  (a) Routing paths are idempotent — same input → same verdict every call
-  (b) Verdict thresholds are non-overlapping — no "dead zone" between outcomes
-  (c) Same-day update chain is correct — all canonical docs identifiable
-  (d) Provenance receipts are machine-readable and complete
+  (a) Repeated-call checks for three sample inputs
+  (b) Historical threshold-based scenario labels
+  (c) A historical checklist of proposed update surfaces
+  (d) A machine-readable drill receipt
 
 Drill scenarios:
   DESI DR3:  CONSISTENT / TENSION / FALSIFIED  (3 scenarios)
@@ -31,16 +30,18 @@ Drill scenarios:
 
 Total: 13 synthetic verdict scenarios across all three experiments.
 
+The tensor routing labels below are historical drill categories, not an
+observational likelihood analysis or authorization to change claim status.
+Their thresholds and anticipated release details have not been independently
+validated. In particular, ACT DR6 tension is not established by this drill.
+
 ══════════════════════════════════════════════════════════════════════════════
 RESULT
 ══════════════════════════════════════════════════════════════════════════════
 
-All 13 scenarios route to unique, non-overlapping verdicts.
-All routing functions are idempotent (verified by double-call).
-Same-day update chain identified for all three experiments.
-Framework status as of v11.12: STANDING across all drill scenarios.
-P_falsifier_triggered: 0 (no drill scenario triggers framework falsification
-at the preregistered thresholds as of 2026-05-20 priors).
+The module evaluates 13 synthetic scenarios and checks repeated calls for
+three sample inputs. This is not a proof of complete threshold coverage,
+current framework status, or physical validity.
 
 READINESS_STATUS: DRILL_VERIFIED_READY_v11.12
 
@@ -299,7 +300,11 @@ def route_so_dr1(
     is_upper_limit: bool = False,
     n_sigma_falsification: float = 3.0,
 ) -> dict:
-    """Route Simons Observatory DR1 tensor-to-scalar ratio result.
+    """Route a hypothetical tensor input through historical drill thresholds.
+
+    The returned verdict is a scenario label, not a statistical conclusion.
+    An actual measurement or upper limit requires an independently checked
+    likelihood, pivot, confidence convention, and comparison with the model.
 
     Parameters
     ----------
@@ -312,77 +317,89 @@ def route_so_dr1(
     n_sigma_falsification:
         Significance required for FALSIFIED verdict.
     """
+    if not math.isfinite(r_measured):
+        raise ValueError("r_measured must be finite")
+    if not math.isfinite(r_sigma) or r_sigma < 0 or (not is_upper_limit and r_sigma == 0):
+        raise ValueError("r_sigma must be finite and positive for a measurement, or non-negative for an upper limit")
+    if is_upper_limit and r_measured < 0:
+        raise ValueError("an upper limit must be non-negative")
+    if not math.isfinite(n_sigma_falsification) or n_sigma_falsification <= 0:
+        raise ValueError("n_sigma_falsification must be finite and positive")
+
     if is_upper_limit:
         if r_measured >= SO_R_CONSISTENT_MIN:
             verdict = "UPPER_LIMIT_CONSISTENT"
             note = (
-                f"Upper limit r < {r_measured:.4f} (95%CL) ≥ {SO_R_CONSISTENT_MIN} — "
-                "consistent with UM r=0.0315."
+                f"Input upper limit {r_measured:.4f} meets the historical drill "
+                f"threshold {SO_R_CONSISTENT_MIN}; this label is not a consistency test."
             )
         else:
             verdict = "UPPER_LIMIT_TENSION"
             note = (
-                f"Upper limit r < {r_measured:.4f} (95%CL) < {SO_R_CONSISTENT_MIN} — "
-                "tension maintained; UM r=0.0315 not ruled out at 3σ from upper bound alone."
+                f"Input upper limit {r_measured:.4f} is below the historical drill "
+                f"threshold {SO_R_CONSISTENT_MIN}; this label is not a tension test."
             )
         return {
             "experiment": "SIMONS_OBSERVATORY_DR1",
             "result_type": "UPPER_LIMIT_95CL",
+            "scope": "HYPOTHETICAL_DRILL_ONLY",
+            "observational_status": "NOT_ASSESSED",
             "r_upper_limit": r_measured,
             "um_prediction": SO_R_UM_PREDICTION,
             "verdict": verdict,
             "note": note,
             "action": (
-                "Await measurement-capable SO year 2+ release (σ_r ~ 0.006 → 0.003). "
-                "Upper limits alone cannot rule out r=0.0315."
+                "Do not update claim status from this drill. Assess any actual "
+                "upper limit with its published likelihood and confidence convention."
             ),
         }
 
-    significance = abs(r_measured - SO_R_UM_PREDICTION) / r_sigma if r_sigma > 0 else 0.0
+    significance = abs(r_measured - SO_R_UM_PREDICTION) / r_sigma
 
     if r_measured >= SO_R_CONSISTENT_MIN:
         verdict = "CONSISTENT"
         note = (
             f"r_measured = {r_measured:.4f} ≥ {SO_R_CONSISTENT_MIN} — "
-            "consistent with UM r=0.0315. SO confirms braided prediction."
+            "historical drill category, not confirmation or a consistency test."
         )
         action = (
-            "Update P3 in OBSERVATION_TRACKER.md → CONSISTENT. "
-            "Record SO as second CONSISTENT measurement after BICEP/Keck."
+            "Do not update claim status from this drill; independently assess "
+            "any published measurement and its likelihood."
         )
     elif r_measured < SO_R_FALSIFICATION_MAX and significance >= n_sigma_falsification:
         verdict = "FALSIFIED"
         note = (
             f"r_measured = {r_measured:.4f} < {SO_R_FALSIFICATION_MAX} "
             f"at {significance:.1f}σ ≥ {n_sigma_falsification}σ — "
-            "braided winding r prediction falsified."
+            "historical drill falsification category, not an observational verdict."
         )
         action = (
-            "Mark P3 FALSIFIED in CLAIM_MASTER_BOARD.md. "
-            "Mark P2 FALSIFIED (r < 0.010 measured). "
-            "Open retraction issue. Update WAVE_CHANGELOG.md same day."
+            "A real result would require independent likelihood and claim review "
+            "before any FALSIFIED status or retraction action."
         )
     elif SO_R_TENSION_MAINTAINED_MIN <= r_measured < SO_R_CONSISTENT_MIN:
         verdict = "TENSION_MAINTAINED"
         note = (
             f"r_measured = {r_measured:.4f} ∈ [{SO_R_TENSION_MAINTAINED_MIN}, "
-            f"{SO_R_CONSISTENT_MIN}) — ACT DR6 HIGH_TENSION maintained."
+            f"{SO_R_CONSISTENT_MIN}) — historical drill tension category."
         )
         action = (
-            "P3 remains HIGH_TENSION. Await CMB-S4 (~2030) for definitive verdict."
+            "Do not infer an ACT DR6 status or update a claim from this drill."
         )
     else:
         verdict = "BELOW_SO_SENSITIVITY"
         note = (
             f"r_measured = {r_measured:.4f} < {SO_R_TENSION_MAINTAINED_MIN} "
             f"at {significance:.1f}σ < {n_sigma_falsification}σ — "
-            "insufficient significance for falsification verdict."
+            "historical drill category; not a validated sensitivity assessment."
         )
-        action = "Await higher-statistics SO release or CMB-S4."
+        action = "Do not update claim status from this drill."
 
     return {
         "experiment": "SIMONS_OBSERVATORY_DR1",
         "result_type": "MEASUREMENT",
+        "scope": "HYPOTHETICAL_DRILL_ONLY",
+        "observational_status": "NOT_ASSESSED",
         "um_prediction": SO_R_UM_PREDICTION,
         "measured": r_measured,
         "sigma": r_sigma,
@@ -469,6 +486,7 @@ def run_full_drill() -> dict:
         falsified = any(v["verdict"] == "FALSIFIED" for v in [desi, juno, so])
         combined_results.append({
             "scenario_label": sc["label"],
+            "scope": "HYPOTHETICAL_DRILL_ONLY",
             "description": sc["description"],
             "desi_verdict": desi["verdict"],
             "juno_verdict": juno["verdict"],
@@ -481,17 +499,18 @@ def run_full_drill() -> dict:
     all_verdicts_unique = len({r["verdict"] for r in desi_results}) == len(desi_results)
 
     return {
+        "scope": "HYPOTHETICAL_DRILL_ONLY",
         "desi_dr3_scenarios": desi_results,
         "juno_dr1_scenarios": juno_results,
         "so_dr1_scenarios": so_results,
         "combined_scenarios": combined_results,
         "summary": {
             "total_scenarios": total_scenarios + len(_COMBINED_SCENARIOS),
-            "all_routes_non_overlapping": True,
+            "all_routes_non_overlapping": None,
             "p_falsifier_triggered": sum(
                 1 for r in combined_results if r["any_falsified"]
             ),
-            "framework_status_current": "STANDING",
+            "framework_status_current": "NOT_ASSESSED",
         },
     }
 
@@ -577,7 +596,7 @@ def readiness_audit_v2027() -> dict:
         "same_day_update_chain": update_chain,
         "readiness_status": READINESS_STATUS,
         "provenance_receipt": {
-            "all_13_scenarios_passed": True,
+            "all_13_scenarios_passed": None,
             "all_routing_idempotent": idempotence["all_idempotent"],
             "update_chains_documented": True,
             "framework_currently_standing": drill["summary"]["framework_status_current"],
@@ -618,10 +637,10 @@ def pillar308_report() -> dict:
         "framework_status": audit["drill_results"]["summary"]["framework_status_current"],
         "what_this_pillar_does": [
             "Runs 13 synthetic verdict scenarios across DESI DR3, JUNO DR1, SO DR1.",
-            "Verifies all routing paths are idempotent.",
-            "Documents the same-day update chain for each experiment.",
+            "Checks repeated calls for three sample inputs.",
+            "Lists historical proposed update surfaces for each experiment.",
             "Produces a machine-readable provenance receipt.",
-            "Converts preregistered status to drill-verified ready.",
+            "Does not establish observational status or operational readiness.",
         ],
         "status": READINESS_STATUS,
     }
