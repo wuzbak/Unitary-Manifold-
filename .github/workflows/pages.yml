@@ -28,11 +28,14 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Record built revision
+        run: printf '%s\n' "$GITHUB_SHA" > _site/pages-build-revision.txt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
   deploy:
     if: github.event_name != 'pull_request'
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -45,3 +48,32 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published revision and pages
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_REVISION: ${{ github.sha }}
+        run: |
+          root="${PAGE_URL%/}"
+          case "$root" in
+            https://*) ;;
+            *) echo "Invalid HTTPS Pages URL"; exit 1 ;;
+          esac
+          for attempt in $(seq 1 12); do
+            actual="$(curl --fail --silent --show-error --location --proto '=https' \
+              --proto-redir '=https' --max-time 20 "$root/pages-build-revision.txt")" || actual=""
+            if [ "$actual" = "$EXPECTED_REVISION" ]; then
+              break
+            fi
+            echo "Published revision not yet current (attempt $attempt/12)"
+            sleep 15
+          done
+          if [ "$actual" != "$EXPECTED_REVISION" ]; then
+            echo "Published Pages revision does not match $EXPECTED_REVISION"
+            exit 1
+          fi
+          for path in / /STATUS.html /FALLIBILITY.html /9-INFRASTRUCTURE/ox_full_context.html; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --retry 4 --retry-all-errors --retry-delay 10 \
+              --max-time 30 --output /dev/null "$root$path"
+          done
+          echo "Verified published Pages revision $EXPECTED_REVISION and representative pages."

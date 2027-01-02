@@ -326,7 +326,8 @@ Preserve earlier receipts as history rather than replacing them.
 - A complete build with `ghcr.io/actions/jekyll-build-pages:v1.0.13` finished
   locally in 194.559 seconds and produced 4,449 files. This is build evidence,
   not a hosted deployment receipt. The Pages workflow now builds on pull
-  requests without deploying and limits build jobs to 30 minutes.
+  requests without deploying, limits build jobs to 30 minutes, and verifies
+  the published commit marker and representative pages after deployment.
 
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
