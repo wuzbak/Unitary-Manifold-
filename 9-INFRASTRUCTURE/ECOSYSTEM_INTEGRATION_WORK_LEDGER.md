@@ -97,13 +97,81 @@ scientific claim.
    retain open foundation obligations. This PR and its software checks do not
    certify framework-level physical closure or external empirical confirmation.
 
+## Checkpoint — post-merge verification, 2027-01-02T01:42:52Z
+
+- PR #1401 was merged by `wuzbak` at `2027-01-02T00:54:43Z`. Its head was
+  `a0d598a7bf44ce6b181d6388fac00ac50ff3eb02`; merge commit
+  `df6ea3b52e57b5939d3d209570fd4ce111989be4` is the current `main` tip.
+- The original PR's checks currently show 118 successful, 7 skipped, 1 in
+  progress, and 0 failed. The remaining check is `mutation-gate`; CodeQL,
+  full-core checkpoint execution, and the Windows package/smoke check are
+  successful. The mutation result is still pending and must not be reported as
+  passed.
+- The first ledger commit, `5f8757e17271a2135e557b132d766ee214950395`, was
+  pushed after PR #1401 merged. The `main` contents endpoint returned 404 for
+  this file, confirming that this commit is not part of that merge. A clean
+  branch, `integration/ecosystem-integration-ledger`, now starts at merge
+  commit `df6ea3b` and differs from `main` only by this ledger; it is the
+  follow-up needed to preserve the record on `main`.
+
+### Open follow-ups
+
+1. Confirm the remaining `mutation-gate` for PR #1401 concludes; if it fails,
+   assess the reported mutation before treating the merged source as clear.
+2. Run checks on the ledger-only follow-up PR. Merge it only after the effective
+   required checks and repository merge policy are confirmed; skipped checks
+   are not passes. Recheck the follow-up head SHA and current `main` SHA before
+   landing.
+
+## Checkpoint — CI follow-up, 2027-01-02T01:56:09Z
+
+### Findings and actions
+
+- The initial PR #1402 checks exposed that adding this tracked ledger also
+  changed Git-index-derived inventories. Ubuntu and macOS platform smoke plus
+  compactified preflight reported `Stale maps: monorepo_map.json`; the fast
+  batch had one divergence-ledger inventory mismatch (`tracked_files`).
+- Regenerated `COMPACTIFICATION/monorepo_map.json` and
+  `9-INFRASTRUCTURE/divergence_ledger.json` from the current Git index.
+- The initial `ledger-gate` rejected PR #1402's description because it omitted
+  the required honesty-gate fields. The description was amended to state the
+  score delta, open problems, verifiability limits, and residual unknowns.
+- PR #1401's previously pending `mutation-gate` subsequently passed in workflow
+  run `53223218063`, job `164818611778` (1h23m41s). This supersedes the pending
+  status in the earlier checkpoint; that earlier point-in-time receipt remains
+  unchanged.
+
+### Validation receipts
+
+- `python -m pytest tests/test_divergence_ledger.py COMPACTIFICATION/test_maps.py -q`
+  — **8 passed**.
+- `python COMPACTIFICATION/build_maps.py --check` — passed.
+- `python 9-INFRASTRUCTURE/generate_divergence_ledger.py --check` — passed.
+- `python TOOLS/audit/check_internal_links.py` — passed; 2,280 Markdown files
+  checked and all internal file links resolved.
+- `git diff --check` — passed.
+- The new generated inventory changes and PR-description correction have not yet
+  completed hosted CI on an updated PR head.
+
+### Remaining work
+
+1. Commit and push the refreshed inventories and this checkpoint to PR #1402;
+   then wait for its latest-head checks and address any independent failures.
+2. Confirm the effective merge policy and current `main`/PR head immediately
+   before landing; merge only after all required checks succeed.
+3. The 10 npm audit findings (7 moderate, 2 high, 1 critical) and live
+   Base44/Hugging Face parity remain separate, unresolved follow-ups. No
+   dependency manifests or external deployments were changed here.
+
 ## Continuation protocol
 
 For each subsequent session, append a timestamped checkpoint with the PR head
 and base SHAs, exact test commands and actual outcomes, CI states including
-skips/deselections, decisions made, and unresolved items. After landing, append
-the merge SHA and verify the recorded `main` state. Preserve earlier receipts
-as history rather than replacing them.
+skips/deselections, decisions made, and unresolved items. Record merge SHAs for
+the work being integrated and verify the resulting `main` state. The PR and
+commit containing this ledger are themselves the receipt for the ledger's
+revision; avoid a recursive update solely to record that final ledger merge.
+Preserve earlier receipts as history rather than replacing them.
 
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
