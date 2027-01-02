@@ -249,6 +249,66 @@ Preserve earlier receipts as history rather than replacing them.
   progress. The focused `Jekyll::EntryFilter` check passed, but there is still
   no full-build or post-merge deployment receipt.
 
+## Checkpoint — merge and local Pages build status, 2027-01-02T04:57:12Z
+
+- PR #1402's terminal check rollup is **100 successful, 3 skipped, 0 failed**.
+  Its `mutation-gate` passed in run `53236740302` (1h27m55s), and frozen
+  full-core collection/checkpoint execution passed in 47m1s. The main push at
+  `3255ee7` has successful CI, Tests, CodeQL, drift, registry, Lean, UM-ARTS,
+  and HF Spaces Canary runs; its GitHub Pages build remains the known failure
+  recorded above.
+- The full local Pages action was stopped after about 90 minutes at sustained
+  CPU use, before `_site` was produced. The command exited 137 because the
+  container was explicitly stopped; this is **unavailable**, not a build pass
+  or an observed Jekyll failure. The focused `Jekyll::EntryFilter` check did
+  pass. The post-merge GitHub Pages workflow is the authoritative full-build
+  validation and still needs to run.
+- PR #1404 merged at `2027-01-02T04:45:50Z` as
+  `7fe499bc386f49384207c9db60fc9ea9d635cc92`, from head
+  `c5aa98d0be1d8008c232f5d2ceff97685a937e76` and base
+  `3255ee7f5e81879491902fbe3f54ecb2094a4e22`. At this checkpoint it had 99
+  successful, 3 skipped, 0 failed checks; `mutation-gate`, frozen full-core,
+  and the ledger-gate rerun after the body edit were in progress. A later
+  check snapshot showed the ledger gate passing, with the two long-running
+  checks still pending. Its body was aligned to the repository template and
+  the exact honesty-gate phrases. The initial gate failure and correction are
+  recorded in the preceding checkpoint.
+- The post-merge Pages run `53249990222` was in progress; main `Tests` run
+  `53249990261` was in progress and UM-ARTS run `53249990208` was queued at
+  the contemporaneous snapshot. These workflows require terminal receipts.
+
+## Checkpoint — main test workflows complete, Pages pending, 2027-01-02T05:18:00Z
+
+- Post-merge `Tests` run `53249990261` and UM-ARTS run `53249990208` completed
+  successfully. The Tests run included the coverage gate and frozen full-core
+  collection/checkpoint execution; UM-ARTS completed its isolated product
+  suites and frozen full-core job.
+- GitHub Pages run `53249990222` remains in progress in `Build with Jekyll`;
+  the artifact upload has not started. The workflow has not yet supplied a
+  terminal build or deployment receipt.
+- Live Base44/Hugging Face deployment parity remains unverified. The
+  repository source contract does not establish runtime health or parity; npm
+  audit findings remain separately untriaged.
+
+## Checkpoint — PR checks terminal, Pages still building, 2027-01-02T05:30:00Z
+
+- PR #1404 now has 100 successful checks, 3 skipped, and 0 failed. Its
+  `mutation-gate` is terminal; the full check rollup no longer has pending
+  checks.
+- Post-merge `Tests` and UM-ARTS remain successful. GitHub Pages run
+  `53249990222` is still in progress in the Jekyll build step, which started
+  at `2027-01-02T04:46:26Z`; upload and deployment have not started.
+
+## Checkpoint — Pages build still active after 89 minutes, 2027-01-02T06:15:30Z
+
+- The merge-triggered Pages run `53249990222` remains in progress in its
+  Jekyll build step, approximately 89 minutes after the step began. The GitHub
+  Actions CLI reports logs are unavailable until the run completes; no
+  terminal build, artifact upload, or deployment result is available yet.
+- Do not infer success or failure from duration alone. The local build had
+  separately been stopped after about 90 minutes without producing `_site`;
+  that local interruption is not evidence about the still-running GitHub job.
+
 *Theory, framework, and scientific direction: **ThomasCory Walker-Pearson**.*
 
 *Code architecture, test suites, document engineering, and synthesis: **GitHub Copilot** (AI).*
