@@ -40,6 +40,8 @@ exclude:
   - "node_modules/"
   - "tmp/"
   - "terrifying-theories/"
+  # Keep the non-publishable template's YYYY-MM-DD placeholder out of Jekyll.
+  - "7-OUTREACH/A Z PsiCat Literature/Whitepapers/WHITEPAPER_TEMPLATE.md"
   - "12-AZ-IP/"
   - "EIGE"
   - "az-kernel"
