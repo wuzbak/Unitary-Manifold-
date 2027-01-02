@@ -100,7 +100,8 @@ def _extract_lean4_theorems() -> str:
 
     if not names:
         return "_No Lean4 theorems found._\n"
-    return ", ".join(names) + "\n"
+    paragraphs = [", ".join(names[i:i + 20]) for i in range(0, len(names), 20)]
+    return ",\n\n".join(paragraphs) + "\n"
 
 
 # ── Key predictions block ──────────────────────────────────────────────────────

@@ -120,6 +120,21 @@ class TestContextPackModule:
         result = ox_context_pack_module._extract_lean4_theorems()
         assert isinstance(result, str)
 
+    def test_extract_lean4_theorems_chunks_without_losing_names(
+        self, ox_context_pack_module, tmp_path, monkeypatch
+    ):
+        names = [f"theorem_{i}" for i in range(45)]
+        (tmp_path / "Example.lean").write_text(
+            "\n".join(f"theorem {name} : True := by trivial" for name in names),
+            encoding="utf-8",
+        )
+        monkeypatch.setattr(ox_context_pack_module, "LEAN4_DIR", tmp_path)
+        result = ox_context_pack_module._extract_lean4_theorems()
+        paragraphs = result.strip().split("\n\n")
+        assert len(paragraphs) == 3
+        assert re.split(r",\s*", result.strip()) == [f"Example::{name}" for name in names]
+        assert all(len(re.split(r",\s*", paragraph.strip().rstrip(","))) <= 20 for paragraph in paragraphs)
+
     def test_stats_flag_no_write(self, ox_context_pack_module, tmp_path):
         # --stats should not write any file
         out = tmp_path / "should_not_exist.md"
@@ -168,6 +183,14 @@ class TestContextPackOutputFile:
     def test_output_contains_lean4_section(self):
         text = self.OUTPUT.read_text(encoding="utf-8")
         assert "Lean4 Theorem Names" in text
+
+    def test_checked_in_theorem_names_are_chunked(self):
+        text = self.OUTPUT.read_text(encoding="utf-8")
+        section = text.split("## Lean4 Theorem Names (lean4/UnitaryManifold/*.lean)\n\n", 1)[1]
+        assert all(
+            len(re.split(r",\s*", paragraph.strip().rstrip(","))) <= 20
+            for paragraph in section.strip().split("\n\n")
+        )
 
     def test_output_no_api_keys(self):
         text = self.OUTPUT.read_text(encoding="utf-8")
